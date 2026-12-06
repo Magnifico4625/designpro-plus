@@ -1,0 +1,12 @@
+{
+  "schema_version":"1.0.0",
+  "intent":{"question":"Which regions have the highest normalized demand?","pattern_id":"projected-thematic-map","rejected_alternatives":["static ranked list only"]},
+  "stack":{"renderer":"svg","framework":"react","d3_version":"7.9.0","d3_modules":["d3-geo","d3-scale","d3-zoom"],"source_ids":["OFF-D3","OFF-D3-GEO","OFF-D3-ZOOM","OFF-REACT-EFFECT"],"ownership":"React owns DOM; D3 owns projection and namespaced zoom behavior"},
+  "data":{"provenance":"project dataset manifest","license":"declared project license","attribution":"visible source note","freshness":"captured date shown","missing_values":"explicit unknown key"},
+  "interaction":{"modes":["pointer","touch","keyboard"],"native_scroll_preserved":true,"reset":true,"deep_links":true},
+  "performance":{"target_devices":["mid-range Android","modern laptop"],"data_rows":250,"visible_marks":120,"measurements":["update-p95","long-tasks","dom-nodes"],"budget":"No long task over 50ms during ordinary selection"},
+  "accessibility":{"source_html":true,"table_or_list":true,"keyboard":true,"status_text":true,"non_color_encoding":true,"no_js_route":true},
+  "mobile":{"renderer":"svg","simplification":"fewer labels and simplified geometry","hover_replacement":"tap and select control"},
+  "lifecycle":{"resize":"container observer","pause":"stop unnecessary transitions when hidden","cleanup":"remove namespaced zoom listeners"},
+  "qa":{"desktop":["loading","ready","selected","error"],"mobile":["ready","selected","error"],"data_states":["empty","missing","stale"]}
+}

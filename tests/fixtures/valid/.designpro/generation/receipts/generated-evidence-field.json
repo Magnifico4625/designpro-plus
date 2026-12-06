@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "receipt_id": "generated-evidence-field-receipt",
+  "brief_id": "generated-evidence-field-brief",
+  "brief_revision": "gbrief1",
+  "project_id": "proof-studio",
+  "project_revision": "p1",
+  "direction_id": "evidence-editorial",
+  "direction_revision": "d1",
+  "asset_id": "generated-evidence-field",
+  "generated_at": "2026-07-27T14:30:00+03:00",
+  "mode": "delegated",
+  "agent_model": "gpt-5.6-sol",
+  "reasoning_effort": "medium",
+  "image_tool": "deterministic fixture renderer standing in for imagegen",
+  "prompt_sha256": "b7bb3f8a705e14516c270edf95830f8a1d35c1471526378ca3413ff7d34b1475",
+  "outputs": [
+    {
+      "candidate_id": "generated-evidence-field-candidate",
+      "path": "assets/generated-evidence-field.svg",
+      "sha256": "47ce3b7c6985b9f6b890fcfcbd95baea439d8b42f6df111e890a446de68e66e9",
+      "width_px": 1200,
+      "height_px": 800,
+      "format": "svg",
+      "verdict": "approved",
+      "findings": [
+        "Approved as atmosphere only; it carries no factual claim",
+        "The open copy zone and semantic fallback remain viable"
+      ]
+    }
+  ],
+  "parent_review": {
+    "reviewer": "Parent DesignPro+ agent",
+    "verdict": "approved",
+    "brand_specificity": "The field supports the evidence-index composition instead of imitating a generic technology hero",
+    "truthfulness": "It is explicitly disclosed and never used as proof",
+    "composition": "The focal marker stays outside the primary copy-safe region",
+    "responsive_viability": "The path may crop while the semantic evidence index remains complete",
+    "notes": [
+      "The fixture tests provenance and approval gates, not image-model quality"
+    ]
+  },
+  "approval_scope": "production",
+  "disclosure": "Synthetic atmosphere fixture; not project proof or a depiction of a delivered result",
+  "status": "approved"
+}

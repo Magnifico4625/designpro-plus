@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "finding_id": "finding-mobile-proof-order",
+  "run_id": "proof-studio-qa-one",
+  "cell": {
+    "route": "/",
+    "viewport": "mobile-320",
+    "state": "focus-visible",
+    "input_mode": "keyboard",
+    "motion_mode": "static-or-no-js",
+    "theme": "default",
+    "locale": "en-US",
+    "network_profile": "normal"
+  },
+  "affected_cells": [
+    {
+      "route": "/",
+      "viewport": "mobile-320",
+      "state": "focus-visible",
+      "input_mode": "keyboard",
+      "motion_mode": "static-or-no-js",
+      "theme": "default",
+      "locale": "en-US",
+      "network_profile": "normal"
+    }
+  ],
+  "retest_scope": [
+    {
+      "route": "/",
+      "viewport": "mobile-320",
+      "state": "focus-visible",
+      "input_mode": "keyboard",
+      "motion_mode": "static-or-no-js",
+      "theme": "default",
+      "locale": "en-US",
+      "network_profile": "normal"
+    }
+  ],
+  "lane": "responsive",
+  "severity": "high",
+  "confidence": "high",
+  "status": "verified",
+  "claim": "The mobile focus correction preserves proof context before the action",
+  "expected": "Thesis, proof context and action remain in the approved order",
+  "actual": "The action precedes the label that establishes the evidence scope",
+  "evidence": [
+    {
+      "kind": "report",
+      "artifact": "evidence/fixture-qa-report.json",
+      "anchor": "Synthetic fixture record for the corrected focus-visible cell"
+    }
+  ],
+  "correction": {
+    "owner": "Implementation agent",
+    "action": "Restore semantic proof context before the action at narrow widths",
+    "verification": "Repeat the same QA cell and inspect DOM order"
+  },
+  "review": {
+    "reviewer": "Independent design reviewer",
+    "decision": "confirmed",
+    "rationale": "The evidence shows a direction-contract ordering violation"
+  }
+}

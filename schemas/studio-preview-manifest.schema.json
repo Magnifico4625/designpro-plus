@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://designpro.plus/schemas/studio-preview-manifest.schema.json",
+  "title": "Studio Preview Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "preview_id", "plan_id", "plan_revision", "project_id", "project_revision", "revision", "generated_at", "server", "interaction_policy", "variants", "viewports", "health", "stop_receipt", "status"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "preview_id": { "$ref": "#/$defs/id" },
+    "plan_id": { "$ref": "#/$defs/id" },
+    "plan_revision": { "$ref": "#/$defs/revision" },
+    "project_id": { "$ref": "#/$defs/id" },
+    "project_revision": { "$ref": "#/$defs/revision" },
+    "revision": { "$ref": "#/$defs/revision" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "server": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["host", "port", "base_url", "root", "handle"],
+      "properties": {
+        "host": { "const": "127.0.0.1" },
+        "port": { "type": "integer", "minimum": 1024, "maximum": 65535 },
+        "base_url": { "type": "string", "pattern": "^http://127\\.0\\.0\\.1:[0-9]+/$" },
+        "root": { "$ref": "#/$defs/path" },
+        "handle": { "$ref": "#/$defs/text" }
+      }
+    },
+    "interaction_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["read_only", "selection_writeback", "canonical_artifact_mutation"],
+      "properties": {
+        "read_only": { "const": true },
+        "selection_writeback": { "const": "none" },
+        "canonical_artifact_mutation": { "const": false }
+      }
+    },
+    "variants": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["direction_id", "direction_revision", "route", "artifact_path", "artifact_sha256", "creator_agent_id", "reviewer_agent_id"],
+        "properties": {
+          "direction_id": { "$ref": "#/$defs/id" },
+          "direction_revision": { "$ref": "#/$defs/revision" },
+          "route": { "type": "string", "pattern": "^/directions/[a-z0-9]+(?:-[a-z0-9]+)*/$" },
+          "artifact_path": { "$ref": "#/$defs/path" },
+          "artifact_sha256": { "$ref": "#/$defs/sha256" },
+          "creator_agent_id": { "$ref": "#/$defs/id" },
+          "reviewer_agent_id": { "$ref": "#/$defs/id" }
+        }
+      }
+    },
+    "viewports": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "width_px", "height_px"],
+        "properties": {
+          "id": { "enum": ["desktop", "tablet", "mobile"] },
+          "width_px": { "type": "integer", "minimum": 320 },
+          "height_px": { "type": "integer", "minimum": 480 }
+        }
+      }
+    },
+    "health": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "healthy", "checked_at", "all_variant_routes_responded"],
+      "properties": {
+        "url": { "type": "string", "pattern": "^http://127\\.0\\.0\\.1:[0-9]+/(?:health)?$" },
+        "healthy": { "const": true },
+        "checked_at": { "type": "string", "format": "date-time" },
+        "all_variant_routes_responded": { "const": true }
+      }
+    },
+    "stop_receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "attempted", "stopped", "port_released", "evidence"],
+      "properties": {
+        "required": { "const": true },
+        "attempted": { "const": true },
+        "stopped": { "const": true },
+        "port_released": { "const": true },
+        "evidence": { "$ref": "#/$defs/text" }
+      }
+    },
+    "status": { "const": "verified" }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "revision": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$" },
+    "text": { "type": "string", "minLength": 1 },
+    "path": { "type": "string", "minLength": 1, "pattern": "^(?![A-Za-z]:)(?![\\\\/])(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$))(?!.*\\\\).+$" },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0.0",
+  "build_id": "proof-studio-build-one",
+  "revision": "b2",
+  "source_revision": "fixture-r2",
+  "project_id": "proof-studio",
+  "project_revision": "p1",
+  "direction_id": "evidence-editorial",
+  "direction_revision": "d1",
+  "asset_plan_revision": "assets1",
+  "adapter": {
+    "id": "generic-static",
+    "version": "1.0.0",
+    "manifest_revision": "a1",
+    "detection_evidence": "Explicit static output manifest"
+  },
+  "execution_packs": [
+    {
+      "id": "semantic-css-foundation",
+      "status": "guidance",
+      "admission": "baseline",
+      "evidence": [
+        "Semantic content and proof remain available without optional motion"
+      ]
+    }
+  ],
+  "environment": {
+    "os": "Windows 11",
+    "node": "25.2.1",
+    "package_manager": "npm 11.17.0",
+    "redacted_variables": ["Environment values omitted; names only"]
+  },
+  "commands": [
+    {
+      "id": "build-static-site",
+      "kind": "build",
+      "command": "npm run build",
+      "started_at": "2026-07-27T12:00:00+03:00",
+      "exit_code": 0,
+      "outcome": "passed"
+    }
+  ],
+  "files_changed": [
+    "src/index.html",
+    "src/styles.css"
+  ],
+  "outputs": [
+    {
+      "path": "dist",
+      "kind": "directory"
+    }
+  ],
+  "budgets": [
+    {
+      "metric": "optional-continuous-loops",
+      "limit": 0,
+      "actual": 0,
+      "unit": "count",
+      "outcome": "passed"
+    },
+    {
+      "metric": "primary-content-requires-javascript",
+      "limit": false,
+      "actual": false,
+      "unit": "boolean",
+      "outcome": "passed"
+    }
+  ],
+  "fallbacks": [
+    "All proof and primary actions remain available without motion"
+  ],
+  "cleanup_obligations": [],
+  "known_limitations": [
+    "Final locale count remains unresolved"
+  ],
+  "preview": {
+    "mode": "server",
+    "handle": "local-preview-proof-studio",
+    "health_url": "http://127.0.0.1:4173/",
+    "healthy": true,
+    "routes": ["/"]
+  },
+  "stop_receipt": {
+    "attempted": true,
+    "stopped": true,
+    "evidence": "Preview process exited and port no longer accepted connections"
+  },
+  "outcome": "passed"
+}

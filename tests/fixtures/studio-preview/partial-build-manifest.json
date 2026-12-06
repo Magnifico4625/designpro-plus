@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "session_id": "partial-build",
+  "title": "Deliberately incomplete fixture",
+  "options": [
+    {
+      "id": "route-led",
+      "title": "Route led",
+      "summary": "Present fixture.",
+      "preview_path": "options/route-led/index.html"
+    },
+    {
+      "id": "proof-led",
+      "title": "Proof led",
+      "summary": "Present fixture.",
+      "preview_path": "options/proof-led/index.html"
+    },
+    {
+      "id": "editorial-led",
+      "title": "Editorial led",
+      "summary": "Present fixture.",
+      "preview_path": "options/editorial-led/index.html"
+    },
+    {
+      "id": "missing-option",
+      "title": "Missing option",
+      "summary": "The source file is intentionally absent.",
+      "preview_path": "options/missing-option/index.html"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://designpro.plus/schemas/agent-run-receipt.schema.json",
+  "title": "Agent Run Receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "plan_id", "plan_revision", "project_id", "project_revision", "role_id", "role_kind", "agent_id", "runtime_agent_ref", "requested_profile", "actual_profile", "profile_exception", "authority", "write_scope", "inputs", "outputs", "review_separation", "started_at", "completed_at", "timing_note", "status"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "run_id": { "$ref": "#/$defs/id" },
+    "plan_id": { "$ref": "#/$defs/id" },
+    "plan_revision": { "$ref": "#/$defs/revision" },
+    "project_id": { "$ref": "#/$defs/id" },
+    "project_revision": { "$ref": "#/$defs/revision" },
+    "role_id": { "$ref": "#/$defs/id" },
+    "role_kind": { "enum": ["strategist", "creator", "architect", "visual-producer", "prototype-engineer", "reviewer", "qa", "correction"] },
+    "agent_id": { "$ref": "#/$defs/id" },
+    "runtime_agent_ref": { "$ref": "#/$defs/text" },
+    "requested_profile": { "$ref": "#/$defs/profile" },
+    "actual_profile": { "$ref": "#/$defs/profile" },
+    "profile_exception": { "type": ["string", "null"], "minLength": 1 },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["can_propose", "can_write_drafts", "can_block_gate", "can_ask_user", "can_select_direction", "can_final_approve"],
+      "properties": {
+        "can_propose": { "type": "boolean" },
+        "can_write_drafts": { "type": "boolean" },
+        "can_block_gate": { "type": "boolean" },
+        "can_ask_user": { "const": false },
+        "can_select_direction": { "const": false },
+        "can_final_approve": { "const": false }
+      }
+    },
+    "write_scope": { "$ref": "#/$defs/pathList" },
+    "inputs": { "$ref": "#/$defs/nonEmptyArtifacts" },
+    "outputs": { "$ref": "#/$defs/artifacts" },
+    "review_separation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["creator_agent_id", "reviewer_agent_id", "self_review"],
+      "properties": {
+        "creator_agent_id": { "$ref": "#/$defs/id" },
+        "reviewer_agent_id": { "$ref": "#/$defs/id" },
+        "self_review": { "const": false }
+      }
+    },
+    "started_at": { "type": ["string", "null"], "format": "date-time" },
+    "completed_at": { "type": ["string", "null"], "format": "date-time" },
+    "timing_note": { "$ref": "#/$defs/text" },
+    "status": { "enum": ["completed", "rejected", "blocked", "superseded"] }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "revision": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$" },
+    "text": { "type": "string", "minLength": 1 },
+    "path": { "type": "string", "minLength": 1, "pattern": "^(?![A-Za-z]:)(?![\\\\/])(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$))(?!.*\\\\).+$" },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "pathList": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/path" }, "uniqueItems": true },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "reasoning_effort"],
+      "properties": {
+        "model": { "$ref": "#/$defs/text" },
+        "reasoning_effort": { "enum": ["low", "medium", "high", "xhigh", "max", "ultra", "unknown"] }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256", "revision"],
+        "properties": {
+          "path": { "$ref": "#/$defs/path" },
+          "sha256": { "$ref": "#/$defs/sha256" },
+          "revision": { "$ref": "#/$defs/revision" }
+        }
+      }
+    },
+    "nonEmptyArtifacts": {
+      "allOf": [
+        { "$ref": "#/$defs/artifacts" },
+        { "minItems": 1 }
+      ]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "adapter_id": "generic-static",
+  "revision": "a1",
+  "mode": "explicit-command",
+  "source_dir": "src",
+  "output_dir": "dist",
+  "routes": [
+    {
+      "path": "/",
+      "entry": "index.html"
+    }
+  ],
+  "commands": {
+    "build": ["npm", "run", "build"],
+    "preview": ["npm", "run", "preview", "--", "--host", "127.0.0.1"],
+    "stop": null
+  },
+  "collect": ["dist", ".designpro"]
+}

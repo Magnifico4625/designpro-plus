@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "captured_at": "2026-08-05",
+  "sources": [
+    {"id":"OFF-THREE-WEBGL","kind":"official-doc","title":"Three.js WebGLRenderer","url":"https://threejs.org/docs/pages/WebGLRenderer.html"},
+    {"id":"OFF-THREE-KTX2","kind":"official-doc","title":"Three.js KTX2Loader","url":"https://threejs.org/docs/pages/KTX2Loader.html"},
+    {"id":"OFF-THREE-DISPOSE","kind":"official-doc","title":"Three.js disposal guide","url":"https://threejs.org/manual/en/how-to-dispose-of-objects.html"},
+    {"id":"OFF-R3F-SCALE","kind":"official-doc","title":"R3F scaling performance","url":"https://r3f.docs.pmnd.rs/advanced/scaling-performance"},
+    {"id":"OFF-GSAP-SCROLL","kind":"official-doc","title":"GSAP ScrollTrigger","url":"https://gsap.com/docs/v3/Plugins/ScrollTrigger/"},
+    {"id":"OFF-MDN-WEBGL","kind":"official-doc","title":"MDN WebGL best practices","url":"https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices"},
+    {"id":"OFF-CONTEXT-LOSS","kind":"official-doc","title":"WEBGL_lose_context","url":"https://registry.khronos.org/webgl/extensions/WEBGL_lose_context/"},
+    {"id":"SRC-POST","kind":"source-code","title":"postprocessing","url":"https://github.com/pmndrs/postprocessing"},
+    {"id":"SRC-BRUNO","kind":"source-code","title":"Bruno Simon Folio 2025","url":"https://github.com/brunosimon/folio-2025"},
+    {"id":"SRC-MODELVIEWER","kind":"source-code","title":"Google model-viewer","url":"https://github.com/google/model-viewer"},
+    {"id":"SRC-GLTF-VIEWER","kind":"source-code","title":"Khronos glTF Sample Viewer","url":"https://github.com/KhronosGroup/glTF-Sample-Viewer"},
+    {"id":"SRC-PAGEFLIP","kind":"source-code","title":"StPageFlip","url":"https://github.com/Nodlik/StPageFlip"},
+    {"id":"SRC-MAPLIBRE","kind":"source-code","title":"MapLibre GL JS","url":"https://github.com/maplibre/maplibre-gl-js"},
+    {"id":"SRC-DECKGL","kind":"source-code","title":"deck.gl","url":"https://github.com/visgl/deck.gl"},
+    {"id":"CASE-ERA","kind":"production-case","title":"ERA WebGL map case","url":"https://videinfra.com/blog/case-study-a-triple-site-of-the-day-winner-powered-by-webgl"},
+    {"id":"CASE-AUREL","kind":"production-case","title":"Aurel's Grand Theater making-of","url":"https://tympanus.net/codrops/2025/05/20/behind-the-curtain-building-aurels-grand-theater-from-design-to-code/"},
+    {"id":"CASE-IFB","kind":"production-case","title":"IFB appliance configurator","url":"https://djxlabs.co/project/3d-web-based-configurator-for-ifb-appliances.html"},
+    {"id":"CASE-TECHNE","kind":"production-case","title":"Techne furniture CPQ","url":"https://digital-tails.group/techne-case-study"},
+    {"id":"CASE-KINGSLEY","kind":"production-case","title":"Kingsley configurator","url":"https://sketchfab.com/blogs/community/creating-futuristic-3d-configurator-old-fashion-handcrafted-production/"}
+  ]
+}

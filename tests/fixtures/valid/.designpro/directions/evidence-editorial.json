@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0.0",
+  "direction_id": "evidence-editorial",
+  "project_id": "proof-studio",
+  "project_revision": "p1",
+  "revision": "d1",
+  "title": "Evidence-led editorial system",
+  "status": "selected",
+  "requires": ["Rights-approved case evidence", "Semantic proof summary"],
+  "blocks_when": ["Primary proof cannot remain available without optional motion"],
+  "protected_signatures": ["Source-specific image sequences and brand identity"],
+  "thesis": {
+    "product_tension": "High craft is difficult to trust without delivery evidence",
+    "intended_effect": "Calm authority followed by inspectable proof",
+    "primary_proof_carrier": "Case study outputs and constraints",
+    "visual_mechanism": "Unequal editorial frames governed by one reading grid",
+    "deliberate_contrast": "Quiet navigation against dense case evidence",
+    "exclusions": ["Decorative 3D", "Invented metrics"]
+  },
+  "creative_reasoning": {
+    "business_logic_link": "The composition makes shipped evidence inspectable before asking for trust.",
+    "audience_calibration": {
+      "intent": "Evaluate specialist production capability quickly.",
+      "anxiety": "Avoid selecting a studio whose visual promise exceeds delivery evidence.",
+      "digital_literacy": "High product and interface literacy.",
+      "task_frequency": "Occasional high-consideration evaluation.",
+      "exploration_tolerance": "medium",
+      "design_response": "Use authored editorial tension while keeping cases direct and inspectable."
+    },
+    "authored_anchor": {
+      "kind": "editorial-logic",
+      "statement": "Each expressive frame is governed by the evidence hierarchy of the case it contains.",
+      "business_link": "Visual authorship demonstrates craft while the case record demonstrates delivery.",
+      "recognizable_without_brand": "Unequal evidence frames remain tied to case scope, constraints and shipped output.",
+      "why_not_gimmick": "The layout changes only when proof priority changes."
+    },
+    "expressive_technology": {
+      "decision": "optional",
+      "intensity": "subtle",
+      "audience_fit": "Product leaders reward polish but need fast evidence access.",
+      "meaning": "Bounded reveal can preserve attention between thesis and proof.",
+      "quiet_alternative": "Immediate static editorial frames.",
+      "more_expressive_alternative": "Cinematic spatial exploration of project artifacts.",
+      "fallback": "Static semantic evidence sequence."
+    },
+    "specificity_test": {
+      "brand_removal_result": "Case constraints and shipped outputs still govern the visual hierarchy.",
+      "unrelated_business_test": "The direction would fail for a business without inspectable project evidence.",
+      "genericity_risks": [
+        "Unequal editorial frames can become a generic portfolio treatment"
+      ]
+    },
+    "visual_prototype": {
+      "status": "reviewed",
+      "evidence": [
+        {
+          "kind": "html-prototype",
+          "path": "evidence/visuals/evidence-editorial.html",
+          "sha256": "bb757b3feeb9dc3aed2cacc0d9058ebabb8873bb73d7f0908ec06df704019a86"
+        }
+      ],
+      "review": "The key frame preserves proof-first hierarchy and avoids an interchangeable studio hero."
+    }
+  },
+  "contributions": [
+    {
+      "source_id": "lbmsolution-com",
+      "capture_date": "2026-07-20",
+      "contributes": ["Proof appears before broad studio claims"],
+      "protected_signatures": ["Brand-specific image sequence"],
+      "replacement_strategy": "Use owned work and a project-specific sequence"
+    }
+  ],
+  "system": {
+    "narrative_model": "Thesis to evidence to delivery to contact",
+    "composition_model": "Editorial grid with bounded unequal media",
+    "typography_roles": ["Display", "Reading", "Metadata"],
+    "color_roles": ["Canvas", "Primary ink", "Evidence surface", "Signal"],
+    "geometry_rules": ["One reading grid controls unequal evidence frames"],
+    "material_rules": ["One paper-like base and one evidence surface"],
+    "imagery_rules": ["Owned case evidence keeps project context and semantic caption"],
+    "interaction_grammar": ["Direct navigation with optional restrained reveal"],
+    "motion_rules": ["Motion is optional and never owns proof or navigation"],
+    "responsive_transformations": ["Mobile preserves thesis, proof and action order"]
+  },
+  "execution": {
+    "implementation_profile": "semantic-css-foundation",
+    "required_packs": [
+      {
+        "id": "semantic-css-foundation",
+        "version": "1.0.0"
+      }
+    ],
+    "asset_dependencies": ["proof-case-one"],
+    "implementation_cost": "medium",
+    "operating_cost": "low",
+    "originality_risks": ["Editorial asymmetry can become generic without product-specific proof"],
+    "budgets": [
+      {
+        "metric": "optional-continuous-loops",
+        "limit": 0,
+        "unit": "count",
+        "fallback": "Static semantic composition"
+      }
+    ],
+    "adapter_capabilities": ["static route capture"],
+    "fallbacks": ["All content remains visible without motion"]
+  },
+  "constraints": {
+    "passed": ["constraint-semantic"],
+    "conditional": [],
+    "failed": []
+  },
+  "asset_feasibility_ref": "assets1",
+  "verification": {
+    "falsifiable_claims": ["Case proof is understood before the studio claim"],
+    "required_states": ["default", "focus-visible"],
+    "required_viewports": [320, 1440],
+    "critique_questions": ["Does every expressive exception strengthen proof?"]
+  }
+}

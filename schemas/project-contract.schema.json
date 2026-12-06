@@ -1,0 +1,419 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://designpro.plus/schemas/project-contract.schema.json",
+  "title": "Project Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "revision",
+    "audience",
+    "autonomy",
+    "business_logic",
+    "creative_policy",
+    "business_goals",
+    "scope",
+    "content",
+    "constraints",
+    "targets",
+    "ownership",
+    "references",
+    "unknowns"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "project_id": { "$ref": "#/$defs/id" },
+    "revision": { "$ref": "#/$defs/revision" },
+    "audience": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary", "primary_action"],
+      "properties": {
+        "primary": { "$ref": "#/$defs/text" },
+        "primary_action": { "$ref": "#/$defs/text" },
+        "secondary": { "$ref": "#/$defs/stringList" }
+      }
+    },
+    "autonomy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "authorized_by",
+        "authorized_at",
+        "scope",
+        "allow_business_logic_deferral"
+      ],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "authorized_by": { "type": ["string", "null"], "minLength": 1 },
+        "authorized_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "scope": { "$ref": "#/$defs/stringList" },
+        "allow_business_logic_deferral": { "type": "boolean" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "enabled": { "const": true } },
+            "required": ["enabled"]
+          },
+          "then": {
+            "properties": {
+              "authorized_by": { "type": "string", "minLength": 1 },
+              "authorized_at": { "type": "string", "format": "date-time" },
+              "scope": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "$ref": "#/$defs/text" },
+                "uniqueItems": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "business_logic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value_exchange",
+        "business_model",
+        "primary_user_problem",
+        "primary_decision",
+        "decision_drivers",
+        "trust_requirements",
+        "category_native_signals",
+        "audience_sensitivities",
+        "misleading_signals",
+        "understanding_status",
+        "confirmation"
+      ],
+      "properties": {
+        "value_exchange": { "$ref": "#/$defs/text" },
+        "business_model": { "$ref": "#/$defs/text" },
+        "primary_user_problem": { "$ref": "#/$defs/text" },
+        "primary_decision": { "$ref": "#/$defs/text" },
+        "decision_drivers": { "$ref": "#/$defs/nonEmptyList" },
+        "trust_requirements": { "$ref": "#/$defs/nonEmptyList" },
+        "category_native_signals": { "$ref": "#/$defs/nonEmptyList" },
+        "audience_sensitivities": { "$ref": "#/$defs/nonEmptyList" },
+        "misleading_signals": { "$ref": "#/$defs/stringList" },
+        "understanding_status": {
+          "enum": ["pending", "agent-stated", "user-provided", "user-confirmed", "deferred"]
+        },
+        "confirmation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["prompt", "response", "deferred_reason"],
+          "properties": {
+            "prompt": { "$ref": "#/$defs/text" },
+            "response": { "type": ["string", "null"], "minLength": 1 },
+            "deferred_reason": { "type": ["string", "null"], "minLength": 1 }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "understanding_status": {
+                "enum": ["user-provided", "user-confirmed"]
+              }
+            },
+            "required": ["understanding_status"]
+          },
+          "then": {
+            "properties": {
+              "confirmation": {
+                "properties": {
+                  "response": { "type": "string", "minLength": 1 }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "understanding_status": { "const": "user-provided" }
+            },
+            "required": ["understanding_status"]
+          },
+          "then": {
+            "properties": {
+              "confirmation": {
+                "properties": {
+                  "response": { "type": "string", "minLength": 20 }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "understanding_status": { "const": "deferred" }
+            },
+            "required": ["understanding_status"]
+          },
+          "then": {
+            "properties": {
+              "confirmation": {
+                "properties": {
+                  "deferred_reason": { "type": "string", "minLength": 1 }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "creative_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "generative_assets",
+        "generation_delegation",
+        "expressive_technology"
+      ],
+      "properties": {
+        "generative_assets": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "preserve_user_assets",
+            "allowed_roles",
+            "forbidden_uses"
+          ],
+          "properties": {
+            "mode": {
+              "enum": ["auto-when-needed", "approval-required", "forbidden"]
+            },
+            "preserve_user_assets": { "type": "boolean" },
+            "allowed_roles": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": ["identity", "explanation", "atmosphere", "utility"]
+              }
+            },
+            "forbidden_uses": { "$ref": "#/$defs/nonEmptyList" }
+          }
+        },
+        "generation_delegation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "allowed",
+            "preferred_model",
+            "reasoning_effort",
+            "parent_review_required"
+          ],
+          "properties": {
+            "allowed": { "type": "boolean" },
+            "preferred_model": {
+              "type": ["string", "null"],
+              "minLength": 1
+            },
+            "reasoning_effort": {
+              "enum": ["low", "medium", "high", "xhigh", "unknown"]
+            },
+            "parent_review_required": { "const": true }
+          }
+        },
+        "expressive_technology": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "selection_mode",
+            "audience_tolerance",
+            "default_intensity",
+            "assessment_factors"
+          ],
+          "properties": {
+            "selection_mode": { "const": "audience-calibrated" },
+            "audience_tolerance": {
+              "enum": ["quiet", "balanced", "expressive", "experimental", "unknown"]
+            },
+            "default_intensity": {
+              "enum": ["none", "subtle", "enhanced", "immersive", "experimental"]
+            },
+            "assessment_factors": { "$ref": "#/$defs/nonEmptyList" }
+          }
+        }
+      }
+    },
+    "business_goals": { "$ref": "#/$defs/nonEmptyList" },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["routes", "included", "excluded"],
+      "properties": {
+        "routes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^/" }
+        },
+        "included": { "$ref": "#/$defs/nonEmptyList" },
+        "excluded": { "$ref": "#/$defs/stringList" }
+      }
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "claims", "proof_inventory"],
+      "properties": {
+        "required": { "$ref": "#/$defs/nonEmptyList" },
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "statement", "proof_ids", "status"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "statement": { "$ref": "#/$defs/text" },
+              "proof_ids": {
+                "type": "array",
+                "items": { "$ref": "#/$defs/id" },
+                "uniqueItems": true
+              },
+              "status": {
+                "enum": ["supported", "sample", "unsupported", "unknown"]
+              }
+            }
+          }
+        },
+        "proof_inventory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "role", "availability"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "role": { "$ref": "#/$defs/text" },
+              "availability": {
+                "enum": ["ready", "conditional", "missing", "unknown"]
+              }
+            }
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hard", "soft_preferences", "adoption_risks"],
+      "properties": {
+        "hard": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "statement", "verification"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "statement": { "$ref": "#/$defs/text" },
+              "verification": { "$ref": "#/$defs/text" }
+            }
+          }
+        },
+        "soft_preferences": { "$ref": "#/$defs/stringList" },
+        "adoption_risks": { "$ref": "#/$defs/stringList" }
+      }
+    },
+    "targets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["accessibility", "performance"],
+      "properties": {
+        "accessibility": { "$ref": "#/$defs/text" },
+        "performance": { "$ref": "#/$defs/nonEmptyList" }
+      }
+    },
+    "ownership": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["delivery", "maintenance"],
+      "properties": {
+        "delivery": { "$ref": "#/$defs/text" },
+        "maintenance": { "$ref": "#/$defs/text" }
+      }
+    },
+    "references": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["library_revision", "allowed_ids", "exclusions"],
+      "properties": {
+        "library_revision": { "$ref": "#/$defs/revision" },
+        "allowed_ids": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/id" },
+          "uniqueItems": true
+        },
+        "exclusions": { "$ref": "#/$defs/stringList" }
+      }
+    },
+    "workflow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "required_artifacts"],
+      "properties": {
+        "mode": { "enum": ["direct", "governed", "studio"] },
+        "required_artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["artifact", "risk"],
+            "properties": {
+              "artifact": {
+                "enum": [
+                  "direction-contract",
+                  "direction-decision",
+                  "asset-plan",
+                  "build-receipt",
+                  "qa-manifest",
+                  "design-critique",
+                  "correction-receipt",
+                  "page-architecture",
+                  "visual-iteration",
+                  "studio-plan",
+                  "studio-preview"
+                ]
+              },
+              "risk": { "$ref": "#/$defs/text" }
+            }
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "unknowns": { "$ref": "#/$defs/stringList" }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "revision": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$" },
+    "text": { "type": "string", "minLength": 1 },
+    "stringList": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/text" },
+      "uniqueItems": true
+    },
+    "nonEmptyList": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/text" },
+      "uniqueItems": true
+    }
+  }
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" role="img" aria-label="Desktop critique fixture">
+  <rect width="1440" height="1000" fill="#f3f0e9"/>
+  <rect x="64" y="52" width="1312" height="74" fill="#1b1b1b"/>
+  <rect x="64" y="190" width="520" height="220" fill="#1b1b1b"/>
+  <rect x="640" y="190" width="736" height="500" fill="#d84b38"/>
+  <rect x="64" y="470" width="520" height="32" fill="#6a6862"/>
+  <rect x="64" y="536" width="400" height="24" fill="#aaa59b"/>
+  <rect x="64" y="760" width="1312" height="168" fill="#ded9cf"/>
+</svg>

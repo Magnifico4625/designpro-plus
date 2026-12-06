@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://designpro.plus/schemas/learning-proposal.schema.json",
+  "title": "Learning Proposal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "proposal_id",
+    "created_at",
+    "status",
+    "target",
+    "source_findings",
+    "claim",
+    "applies_when",
+    "blocks_when",
+    "counterevidence",
+    "validation_plan",
+    "independent_review"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "proposal_id": { "$ref": "#/$defs/id" },
+    "created_at": { "type": "string", "format": "date" },
+    "status": {
+      "enum": ["proposal", "independently-reviewed", "rejected", "superseded"]
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id", "base_revision"],
+      "properties": {
+        "kind": { "enum": ["capability", "pattern", "rule", "execution-pack"] },
+        "id": { "$ref": "#/$defs/id" },
+        "base_revision": { "$ref": "#/$defs/revision" }
+      }
+    },
+    "source_findings": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/id" },
+      "uniqueItems": true
+    },
+    "claim": { "$ref": "#/$defs/text" },
+    "applies_when": { "$ref": "#/$defs/nonEmptyList" },
+    "blocks_when": { "$ref": "#/$defs/nonEmptyList" },
+    "counterevidence": { "$ref": "#/$defs/stringList" },
+    "validation_plan": { "$ref": "#/$defs/nonEmptyList" },
+    "independent_review": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["reviewer", "decision", "evidence"],
+      "properties": {
+        "reviewer": { "$ref": "#/$defs/text" },
+        "decision": { "enum": ["approved", "rejected", "needs-evidence"] },
+        "evidence": { "$ref": "#/$defs/text" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "status": { "const": "independently-reviewed" } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "independent_review": {
+            "type": "object",
+            "properties": { "decision": { "const": "approved" } }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "revision": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$" },
+    "text": { "type": "string", "minLength": 1 },
+    "stringList": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/text" },
+      "uniqueItems": true
+    },
+    "nonEmptyList": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/text" },
+      "uniqueItems": true
+    }
+  }
+}

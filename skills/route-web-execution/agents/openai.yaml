@@ -1,0 +1,4 @@
+interface:
+  display_name: "Route Web Execution"
+  short_description: "Translate selected visuals into responsive code"
+  default_prompt: "Use $route-web-execution to translate the selected visual into a critical coded slice, compare desktop and mobile, then complete the website."

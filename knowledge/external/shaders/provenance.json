@@ -1,0 +1,11 @@
+{
+  "revision": "9435282c29d3505c67eef427470c8d835095a199",
+  "version": "4.0.2",
+  "source": "https://github.com/shader-effects-inc/shaders/tree/9435282c29d3505c67eef427470c8d835095a199",
+  "date": "2026-10-08",
+  "component_count": 199,
+  "catalog_sha256": "d57b5497a85f603fe052377adf834c7084986478ab4cdd63c54e3da93cc6bffe",
+  "license_sha256": "3746c53be86a03a89eb34b9771fc72e2f7d8a8d4da0607316802d274e2dabcd6",
+  "archive_sha256": "fd01d7aa6446b2aea20e3e6526c5719b5aff42d4a0fcab8da4eddcae14963353",
+  "evidence_status": "external_unverified"
+}

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Cinematic Scroll Director"
+  short_description: "Direct cinematic scroll stories with guardrails"
+  default_prompt: "Use $cinematic-scroll-director to decide and plan an image-first cinematic storytelling section before implementation."
+
+policy:
+  allow_implicit_invocation: true

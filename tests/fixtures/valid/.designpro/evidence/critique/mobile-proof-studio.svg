@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="720" viewBox="0 0 320 720" role="img" aria-label="Mobile critique fixture">
+  <rect width="320" height="720" fill="#f3f0e9"/>
+  <rect x="20" y="20" width="280" height="48" fill="#1b1b1b"/>
+  <rect x="20" y="108" width="230" height="116" fill="#1b1b1b"/>
+  <rect x="20" y="260" width="280" height="210" fill="#d84b38"/>
+  <rect x="20" y="510" width="280" height="24" fill="#6a6862"/>
+  <rect x="20" y="568" width="240" height="18" fill="#aaa59b"/>
+  <rect x="20" y="630" width="280" height="70" fill="#ded9cf"/>
+</svg>

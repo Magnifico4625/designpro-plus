@@ -1,0 +1,31 @@
+{
+  "name": "designpro-plus",
+  "displayName": "DesignPro+",
+  "version": "1.3.1",
+  "description": "Visual-first web design with Direct Build craft, diverse hero geometries, legal local stock media (fetch_media.mjs), deterministic static/rendered linting (design_lint.mjs), scoped knowledge, shaders, and optional Figma collaboration.",
+  "logo": "assets/designpro-plus-icon.png",
+  "author": {
+    "name": "DesignPro+ Team"
+  },
+  "keywords": [
+    "web-design",
+    "creative-development",
+    "cinematic-scroll",
+    "three-js",
+    "webgl",
+    "webgpu",
+    "shader-effects",
+    "d3",
+    "data-visualization",
+    "frontend",
+    "visual-qa"
+  ],
+  "suggestedPrompts": [
+    "Design and build a distinctive premium website from this brief.",
+    "Explore a new website as a generated north-star concept, then turn the selected visual into responsive code.",
+    "Explore the website design together in an editable Figma draft, then implement the selected direction.",
+    "Create an image-first cinematic storytelling landing page.",
+    "Create and verify a meaningful production-quality interactive 3D website experience.",
+    "Audit and improve this website without making it generic."
+  ]
+}

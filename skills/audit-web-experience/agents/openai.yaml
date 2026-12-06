@@ -1,0 +1,4 @@
+interface:
+  display_name: "Audit Web Experience"
+  short_description: "Run reproducible responsive and runtime QA"
+  default_prompt: "Use $audit-web-experience to test this website across routes, states, viewports, and motion modes."

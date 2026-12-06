@@ -1,0 +1,5 @@
+{
+  "scenario": "occupied-port",
+  "expected_state": "start-failed",
+  "expected_error_code": "occupied-port"
+}

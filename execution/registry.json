@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0.0",
+  "knowledge_snapshot": "2026-07-27",
+  "packs": [
+    {
+      "id": "semantic-css-foundation",
+      "kind": "baseline-guidance",
+      "status": "guidance",
+      "automatic_selection": true,
+      "use_when": [
+        "Semantic HTML, resilient CSS, optimized owned media, and bounded native behavior satisfy the approved direction."
+      ],
+      "block_when": [
+        "The proposed structure cannot preserve required semantics, reading order, proof, or static fallback."
+      ],
+      "verification": [
+        "Generic-static adapter manifest inspection",
+        "Project build or static output inspection",
+        "Rendered route, responsive, accessibility, and evidence-backed QA"
+      ]
+    },
+    {
+      "id": "studio-preview-server",
+      "kind": "preview-server",
+      "status": "eligible-for-plugin",
+      "automatic_selection": false,
+      "entrypoint": "scripts/studio_preview.py",
+      "spec": "execution/studio-preview-server.md",
+      "use_when": [
+        "Studio Mode has exactly four self-contained HTML direction slices bound to immutable Direction Contract revisions.",
+        "The parent can start and stop a loopback-only comparison before direction selection."
+      ],
+      "block_when": [
+        "A candidate requires a framework development server, credentials, production data, remote access, or a multi-file asset namespace.",
+        "Health, route inventory, read-only behavior, and confirmed port release cannot be recorded."
+      ],
+      "verification": [
+        "Revision-bound v2 source manifest validation",
+        "Deterministic transactional build",
+        "Loopback health and route inventory",
+        "Keyboard and no-JavaScript comparison links",
+        "Machine-readable stop receipt and port-release probe"
+      ],
+      "limitations": [
+        "Exactly four self-contained HTML candidates only.",
+        "No persisted selection, detached-process recovery, public binding, arbitrary framework isolation, or production serving."
+      ]
+    },
+    {
+      "id": "cinematic-scroll-experience",
+      "kind": "cinematic-direction-and-execution",
+      "status": "eligible-for-plugin",
+      "automatic_selection": false,
+      "entrypoint": "skills/cinematic-scroll-director/SKILL.md",
+      "spec": "execution/cinematic-scroll-experience.md",
+      "use_when": [
+        "The user explicitly requests cinematic or scroll-directed storytelling, or an approved Direction Contract justifies it through product meaning and audience fit.",
+        "Semantic content, coherent rights-cleared assets, adaptive routes, lifecycle ownership, budgets and verification are feasible."
+      ],
+      "block_when": [
+        "The effect has no business or narrative role, obstructs an urgent scanning task, or depends on incoherent or unlicensed media.",
+        "A semantic/static route, mobile recomposition, reduced-motion behavior, failure fallback or deterministic cleanup cannot be supplied."
+      ],
+      "verification": [
+        "Cinematic scene and QA plan validation",
+        "Project build, type and console checks",
+        "Desktop/mobile and input-mode browser matrix with forward and reverse scene captures",
+        "Reduced-motion, no-JavaScript, missing-asset and WebGL/context-loss fallback checks",
+        "Measured performance profile, lifecycle disposal and DesignPro+ rendered critique"
+      ],
+      "limitations": [
+        "No universal React, GSAP or Three.js engine is bundled; each project owns its adapter and measurements.",
+        "Three.js and Lenis require project-specific justification. AI video and heavy frame sequences are not base strategies."
+      ]
+    },
+    {
+      "id": "production-3d-experience",
+      "kind": "production-3d-direction-and-execution",
+      "status": "eligible-for-plugin",
+      "automatic_selection": false,
+      "entrypoint": "skills/direct-production-3d/SKILL.md",
+      "spec": "execution/production-3d-experience.md",
+      "use_when": [
+        "The user explicitly requests Three.js, WebGL, R3F, an interactive 3D product, spatial map, configurator or authored 3D world.",
+        "An approved Direction Contract requires a spatial runtime and passes the 3D meaning, rights, semantic, device and fallback gates."
+      ],
+      "block_when": [
+        "Realtime 3D has no product or narrative job, or a static/native/dedicated engine route solves it with lower risk.",
+        "Essential meaning is Canvas-only, asset/data rights are unresolved, or mobile, reduced-motion, failure and semantic routes cannot be supplied."
+      ],
+      "verification": [
+        "Production 3D plan validation against schema 1.2 and catalog/source IDs",
+        "Project build, type, unit and browser checks",
+        "Desktop/mobile semantic, interaction, failure and terminal-fallback states",
+        "Physical-device frame distributions, thermal soak, lifecycle plateau and rendered visual QA"
+      ],
+      "limitations": [
+        "The plugin bundles a procedure and starter seams, not a universal scene engine or production asset pipeline.",
+        "WebGPU is not a baseline; laboratory Chromium evidence is not cross-browser or physical-device release evidence."
+      ]
+    },
+    {
+      "id": "data-visualization-experience",
+      "kind": "data-visualization-direction-and-execution",
+      "status": "eligible-for-plugin",
+      "automatic_selection": false,
+      "entrypoint": "skills/direct-data-visualization/SKILL.md",
+      "spec": "execution/data-visualization-experience.md",
+      "use_when": [
+        "The user explicitly requests D3, a bespoke thematic map, hierarchy, force/network, contour/density or dense custom data visualization.",
+        "An approved direction requires a data-driven visual interface and passes provenance, semantic, renderer, mobile and performance gates."
+      ],
+      "block_when": [
+        "A semantic table, small conventional chart or static map communicates the decision more clearly.",
+        "Data rights, attribution, freshness, semantic fallback, keyboard equivalence, mobile route or cleanup cannot be supplied."
+      ],
+      "verification": [
+        "Data visualization plan validation against bundled catalog and source IDs",
+        "Visible values compared with semantic table/list and data-state truth",
+        "Desktop/mobile pointer, touch, keyboard, zoom escape and reduced-motion checks",
+        "Measured renderer budget, resize/remount cleanup and attribution review"
+      ],
+      "limitations": [
+        "The plugin bundles a procedure, patterns and validator, not a chart runtime, tile service or geodata license.",
+        "Project-specific statistical correctness, cross-browser rendering and physical-device performance still require direct evidence."
+      ]
+    }
+  ],
+  "policy": {
+    "scope": "Tested reusable recipes, not a technology allowlist. Registry constraints describe use of these recipes only.",
+    "project_local": "Bounded project-local implementations may use other techniques after applicable project verification, without changing plugin admission status.",
+    "workflow": "Structured recipe plans and full matrices apply only when selected for a named governed risk; Direct retains relevant technical checks without mandatory serialization."
+  }
+}

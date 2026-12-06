@@ -1,0 +1,372 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://designpro.plus/schemas/qa-manifest.schema.json",
+  "title": "QA Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "project_id",
+    "project_revision",
+    "direction_id",
+    "direction_revision",
+    "asset_plan_revision",
+    "build_receipt",
+    "build_revision",
+    "adapter",
+    "environment",
+    "routes",
+    "viewports",
+    "input_modes",
+    "motion_modes",
+    "themes",
+    "locales",
+    "network_profiles",
+    "required_lanes",
+    "baseline",
+    "budgets",
+    "commands",
+    "artifacts",
+    "cells",
+    "finding_ids",
+    "blocked_evidence",
+    "outcome"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "run_id": { "$ref": "#/$defs/id" },
+    "project_id": { "$ref": "#/$defs/id" },
+    "project_revision": { "$ref": "#/$defs/revision" },
+    "direction_id": { "$ref": "#/$defs/id" },
+    "direction_revision": { "$ref": "#/$defs/revision" },
+    "asset_plan_revision": { "type": ["string", "null"], "pattern": "^[A-Za-z0-9._-]+$" },
+    "build_receipt": { "type": ["string", "null"], "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "build_revision": { "type": ["string", "null"], "pattern": "^[A-Za-z0-9._-]+$" },
+    "adapter": { "oneOf": [{ "$ref": "#/$defs/bundledAdapter" }, { "$ref": "#/$defs/projectLocalAdapter" }] },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "os",
+        "browser",
+        "browser_version",
+        "timezone",
+        "font_state"
+      ],
+      "properties": {
+        "os": { "$ref": "#/$defs/text" },
+        "browser": { "$ref": "#/$defs/text" },
+        "browser_version": { "$ref": "#/$defs/text" },
+        "timezone": { "$ref": "#/$defs/text" },
+        "font_state": {
+          "enum": ["bundled", "network", "system", "fallback"]
+        }
+      }
+    },
+    "routes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "required_states"],
+        "properties": {
+          "path": { "type": "string", "pattern": "^/" },
+          "required_states": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/text" },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "viewports": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "width", "height", "pixel_ratio"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "width": { "type": "integer", "minimum": 320 },
+          "height": { "type": "integer", "minimum": 400 },
+          "pixel_ratio": { "type": "number", "exclusiveMinimum": 0 }
+        }
+      }
+    },
+    "input_modes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": ["keyboard", "pointer", "touch", "screen-reader", "voice"]
+      },
+      "uniqueItems": true
+    },
+    "motion_modes": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "enum": ["full-motion", "reduced-motion", "static-or-no-js"]
+      },
+      "uniqueItems": true,
+      "allOf": [
+        { "contains": { "const": "full-motion" } },
+        { "contains": { "const": "reduced-motion" } },
+        { "contains": { "const": "static-or-no-js" } }
+      ]
+    },
+    "themes": { "$ref": "#/$defs/nonEmptyList" },
+    "locales": { "$ref": "#/$defs/nonEmptyList" },
+    "network_profiles": { "$ref": "#/$defs/nonEmptyList" },
+    "required_lanes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/lane" },
+      "uniqueItems": true
+    },
+    "baseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["revision", "environment_class", "mask_ledger"],
+      "properties": {
+        "revision": { "type": ["string", "null"] },
+        "environment_class": { "type": ["string", "null"] },
+        "mask_ledger": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["locator", "reason"],
+            "properties": {
+              "locator": { "$ref": "#/$defs/text" },
+              "reason": { "$ref": "#/$defs/text" }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "revision": { "type": "string", "minLength": 1 }
+            }
+          },
+          "then": {
+            "properties": {
+              "environment_class": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      ]
+    },
+    "budgets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["metric", "limit", "actual", "unit", "outcome"],
+        "properties": {
+          "metric": { "$ref": "#/$defs/id" },
+          "limit": { "type": ["number", "integer", "boolean", "string"] },
+          "actual": { "type": ["number", "integer", "boolean", "string", "null"] },
+          "unit": { "$ref": "#/$defs/text" },
+          "outcome": { "enum": ["passed", "failed", "blocked"] }
+        }
+      }
+    },
+    "commands": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "command",
+          "started_at",
+          "exit_code",
+          "outcome",
+          "artifact_refs"
+        ],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "command": { "$ref": "#/$defs/text" },
+          "started_at": { "type": "string", "format": "date-time" },
+          "exit_code": { "type": ["integer", "null"] },
+          "outcome": { "enum": ["passed", "failed", "blocked"] },
+          "artifact_refs": { "$ref": "#/$defs/pathList" }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "kind", "captured_at", "sha256"],
+        "properties": {
+          "path": { "$ref": "#/$defs/path" },
+          "kind": {
+            "enum": [
+              "screenshot",
+              "diff",
+              "trace",
+              "measurement",
+              "dom-snapshot",
+              "report"
+            ]
+          },
+          "captured_at": { "type": "string", "format": "date-time" },
+          "sha256": { "$ref": "#/$defs/sha256" }
+        }
+      }
+    },
+    "cells": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "route",
+          "viewport",
+          "state",
+          "input_mode",
+          "motion_mode",
+          "theme",
+          "locale",
+          "network_profile",
+          "status",
+          "lanes",
+          "evidence"
+        ],
+        "properties": {
+          "route": { "type": "string", "pattern": "^/" },
+          "viewport": { "$ref": "#/$defs/id" },
+          "state": { "$ref": "#/$defs/text" },
+          "input_mode": {
+            "enum": ["keyboard", "pointer", "touch", "screen-reader", "voice"]
+          },
+          "motion_mode": {
+            "enum": ["full-motion", "reduced-motion", "static-or-no-js"]
+          },
+          "theme": { "$ref": "#/$defs/text" },
+          "locale": { "$ref": "#/$defs/text" },
+          "network_profile": { "$ref": "#/$defs/text" },
+          "status": {
+            "enum": ["passed", "failed", "blocked", "not-applicable"]
+          },
+          "lanes": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/lane" },
+            "uniqueItems": true
+          },
+          "evidence": { "$ref": "#/$defs/pathList" },
+          "reason": { "$ref": "#/$defs/text" }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": { "enum": ["passed", "failed"] }
+              },
+              "required": ["status"]
+            },
+            "then": {
+              "properties": { "evidence": { "minItems": 1 } }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": { "enum": ["blocked", "not-applicable"] }
+              },
+              "required": ["status"]
+            },
+            "then": { "required": ["reason"] }
+          }
+        ]
+      }
+    },
+    "finding_ids": { "$ref": "#/$defs/idList" },
+    "blocked_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["dimension", "reason"],
+        "properties": {
+          "dimension": { "$ref": "#/$defs/text" },
+          "reason": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+    "outcome": { "enum": ["passed", "failed", "blocked", "partial"] }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "revision": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$" },
+    "text": { "type": "string", "minLength": 1 },
+    "bundledAdapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version", "manifest_revision"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "version": { "$ref": "#/$defs/revision" },
+        "manifest_revision": { "$ref": "#/$defs/revision" }
+      }
+    },
+    "projectLocalAdapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "project_root", "health_url"],
+      "properties": {
+        "kind": { "const": "project-local" },
+        "project_root": { "$ref": "#/$defs/path" },
+        "health_url": { "type": ["string", "null"], "format": "uri" }
+      }
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?![A-Za-z]:)(?![\\\\/])(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$))(?!.*\\\\).+$"
+    },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "nonEmptyList": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/text" },
+      "uniqueItems": true
+    },
+    "pathList": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/path" },
+      "uniqueItems": true
+    },
+    "idList": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/id" },
+      "uniqueItems": true
+    },
+    "lane": {
+      "enum": [
+        "build",
+        "semantic",
+        "accessibility",
+        "responsive",
+        "visual-direction",
+        "asset-integrity",
+        "runtime",
+        "performance",
+        "visual-regression",
+        "design-critique"
+      ]
+    }
+  }
+}

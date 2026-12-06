@@ -1,0 +1,75 @@
+{
+  "schema_version": "0.1.0",
+  "default_profile": "balanced",
+  "profiles": [
+    {
+      "id": "conservative",
+      "intent": "Unknown or weak devices, strict conversion and limited optimization budget.",
+      "budgets": {
+        "initial_media": {"value": 25, "unit": "percent-of-LCP-time-budget", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "critical media transfer plus decode on target network"},
+        "total_media": {"value": 2, "unit": "MB-transferred-per-cinematic-experience", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "cold-cache transfer for the complete cinematic scope"},
+        "preload_resources": {"value": 1, "unit": "resources", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "preload link and high-priority request inventory"},
+        "image_resolution": {"value": 2, "unit": "megapixels-per-raster-layer", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "decoded source dimensions for active layers"},
+        "concurrent_layers": {"value": 3, "unit": "active-visual-layers", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "runtime active-layer inspection"},
+        "active_filters": {"value": 0, "unit": "large-live-filter-layers", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "render tree and trace inspection"},
+        "will_change": {"value": 2, "unit": "simultaneous-elements", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "computed-style inventory while active"},
+        "pinned_sections": {"value": 1, "unit": "sections-per-page", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "page architecture inventory"},
+        "scroll_distance": {"value": 2, "unit": "viewport-heights-per-pin", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "layout geometry at target viewports"},
+        "main_thread": {"value": 50, "unit": "ms-long-task-threshold", "authority": "external-threshold", "provenance": "https://w3c.github.io/longtasks/", "maturity": "published-external", "measurement": "PerformanceObserver longtask entries"},
+        "react_renders": {"value": 0, "unit": "component-renders-per-animation-frame", "authority": "internal-policy", "provenance": "architecture invariant", "maturity": "provisional-stage19", "measurement": "React profiler during scrub"},
+        "gpu_memory": {"value": 64, "unit": "MB-estimated-active-raster-memory", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "decoded dimensions times channels plus renderer inspection"},
+        "mobile_memory": {"value": 48, "unit": "MB-estimated-active-scene-memory", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "target-mobile memory and decoded asset estimate"},
+        "lcp": {"value": 2500, "unit": "ms-p75", "authority": "external-threshold", "provenance": "https://web.dev/articles/lcp", "maturity": "published-external", "measurement": "field data or lab proxy with declared limits"},
+        "cls": {"value": 0.1, "unit": "score-p75", "authority": "external-threshold", "provenance": "https://web.dev/articles/cls", "maturity": "published-external", "measurement": "field data or lab layout-shift entries"},
+        "inp": {"value": 200, "unit": "ms-p75", "authority": "external-threshold", "provenance": "https://web.dev/articles/inp", "maturity": "published-external", "measurement": "field data or interaction lab proxy"},
+        "frame_pacing": {"value": 16.7, "unit": "ms-target-at-60Hz", "authority": "internal-policy", "provenance": "target-refresh-frame-interval", "maturity": "provisional-stage19", "measurement": "browser trace on declared target device"}
+      }
+    },
+    {
+      "id": "balanced",
+      "intent": "Default bounded cinematic hero or storytelling section on mixed modern devices.",
+      "budgets": {
+        "initial_media": {"value": 35, "unit": "percent-of-LCP-time-budget", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "critical media transfer plus decode on target network"},
+        "total_media": {"value": 4, "unit": "MB-transferred-per-cinematic-experience", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "cold-cache transfer for the complete cinematic scope"},
+        "preload_resources": {"value": 2, "unit": "resources", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "preload link and high-priority request inventory"},
+        "image_resolution": {"value": 3, "unit": "megapixels-per-raster-layer", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "decoded source dimensions for active layers"},
+        "concurrent_layers": {"value": 5, "unit": "active-visual-layers", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "runtime active-layer inspection"},
+        "active_filters": {"value": 1, "unit": "large-live-filter-layers", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "render tree and trace inspection"},
+        "will_change": {"value": 4, "unit": "simultaneous-elements", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "computed-style inventory while active"},
+        "pinned_sections": {"value": 2, "unit": "sections-per-page", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "page architecture inventory"},
+        "scroll_distance": {"value": 4, "unit": "viewport-heights-per-pin", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "layout geometry at target viewports"},
+        "main_thread": {"value": 50, "unit": "ms-long-task-threshold", "authority": "external-threshold", "provenance": "https://w3c.github.io/longtasks/", "maturity": "published-external", "measurement": "PerformanceObserver longtask entries"},
+        "react_renders": {"value": 0, "unit": "component-renders-per-animation-frame", "authority": "internal-policy", "provenance": "architecture invariant", "maturity": "provisional-stage19", "measurement": "React profiler during scrub"},
+        "gpu_memory": {"value": 96, "unit": "MB-estimated-active-raster-memory", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "decoded dimensions times channels plus renderer inspection"},
+        "mobile_memory": {"value": 64, "unit": "MB-estimated-active-scene-memory", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "target-mobile memory and decoded asset estimate"},
+        "lcp": {"value": 2500, "unit": "ms-p75", "authority": "external-threshold", "provenance": "https://web.dev/articles/lcp", "maturity": "published-external", "measurement": "field data or lab proxy with declared limits"},
+        "cls": {"value": 0.1, "unit": "score-p75", "authority": "external-threshold", "provenance": "https://web.dev/articles/cls", "maturity": "published-external", "measurement": "field data or lab layout-shift entries"},
+        "inp": {"value": 200, "unit": "ms-p75", "authority": "external-threshold", "provenance": "https://web.dev/articles/inp", "maturity": "published-external", "measurement": "field data or interaction lab proxy"},
+        "frame_pacing": {"value": 16.7, "unit": "ms-target-at-60Hz", "authority": "internal-policy", "provenance": "target-refresh-frame-interval", "maturity": "provisional-stage19", "measurement": "browser trace on declared target device"}
+      }
+    },
+    {
+      "id": "showcase",
+      "intent": "Explicit high-ambition experience with known target devices and optimization time.",
+      "budgets": {
+        "initial_media": {"value": 45, "unit": "percent-of-LCP-time-budget", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "critical media transfer plus decode on target network"},
+        "total_media": {"value": 8, "unit": "MB-transferred-per-cinematic-experience", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "cold-cache transfer for the complete cinematic scope"},
+        "preload_resources": {"value": 3, "unit": "resources", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "preload link and high-priority request inventory"},
+        "image_resolution": {"value": 5, "unit": "megapixels-per-raster-layer", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "decoded source dimensions for active layers"},
+        "concurrent_layers": {"value": 7, "unit": "active-visual-layers", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "runtime active-layer inspection"},
+        "active_filters": {"value": 2, "unit": "large-live-filter-layers", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "render tree and trace inspection"},
+        "will_change": {"value": 6, "unit": "simultaneous-elements", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "computed-style inventory while active"},
+        "pinned_sections": {"value": 3, "unit": "sections-per-page", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "page architecture inventory"},
+        "scroll_distance": {"value": 6, "unit": "viewport-heights-per-pin", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "layout geometry at target viewports"},
+        "main_thread": {"value": 50, "unit": "ms-long-task-threshold", "authority": "external-threshold", "provenance": "https://w3c.github.io/longtasks/", "maturity": "published-external", "measurement": "PerformanceObserver longtask entries"},
+        "react_renders": {"value": 0, "unit": "component-renders-per-animation-frame", "authority": "internal-policy", "provenance": "architecture invariant", "maturity": "provisional-stage19", "measurement": "React profiler during scrub"},
+        "gpu_memory": {"value": 128, "unit": "MB-estimated-active-raster-memory", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "decoded dimensions times channels plus renderer inspection"},
+        "mobile_memory": {"value": 96, "unit": "MB-estimated-active-scene-memory", "authority": "internal-policy", "provenance": "stage19-calibration-required", "maturity": "provisional-stage19", "measurement": "target-mobile memory and decoded asset estimate"},
+        "lcp": {"value": 2500, "unit": "ms-p75", "authority": "external-threshold", "provenance": "https://web.dev/articles/lcp", "maturity": "published-external", "measurement": "field data or lab proxy with declared limits"},
+        "cls": {"value": 0.1, "unit": "score-p75", "authority": "external-threshold", "provenance": "https://web.dev/articles/cls", "maturity": "published-external", "measurement": "field data or lab layout-shift entries"},
+        "inp": {"value": 200, "unit": "ms-p75", "authority": "external-threshold", "provenance": "https://web.dev/articles/inp", "maturity": "published-external", "measurement": "field data or interaction lab proxy"},
+        "frame_pacing": {"value": 16.7, "unit": "ms-target-at-60Hz", "authority": "internal-policy", "provenance": "target-refresh-frame-interval", "maturity": "provisional-stage19", "measurement": "browser trace on declared target device"}
+      }
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://designpro.plus/schemas/cinematic-scene-plan-0.1.0.json",
+  "title": "Cinematic scene plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "intensity",
+    "performance_profile",
+    "semantic_story",
+    "visual_continuity_ref",
+    "scenes",
+    "runtime",
+    "qa_ref"
+  ],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "project_id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "intensity": {
+      "enum": [
+        "light-cinematic-accents",
+        "cinematic-hero-only",
+        "one-cinematic-storytelling-section",
+        "full-cinematic-landing-experience"
+      ]
+    },
+    "performance_profile": {
+      "enum": ["conservative", "balanced", "showcase"]
+    },
+    "semantic_story": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "thesis",
+        "primary_action",
+        "cta_available_without_timeline",
+        "proof_ids"
+      ],
+      "properties": {
+        "thesis": {"type": "string", "minLength": 8},
+        "primary_action": {"type": "string", "minLength": 3},
+        "cta_available_without_timeline": {"const": true},
+        "proof_ids": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "visual_continuity_ref": {"type": "string", "minLength": 3},
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/scene"}
+    },
+    "runtime": {"$ref": "#/$defs/runtime"},
+    "qa_ref": {"type": "string", "minLength": 3}
+  },
+  "$defs": {
+    "range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to"],
+      "properties": {
+        "from": {"type": "number"},
+        "to": {"type": "number"}
+      }
+    },
+    "opacityRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to"],
+      "properties": {
+        "from": {"type": "number", "minimum": 0, "maximum": 1},
+        "to": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "scaleRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to"],
+      "properties": {
+        "from": {"type": "number", "exclusiveMinimum": 0},
+        "to": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "blurRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to"],
+      "properties": {
+        "from": {"type": "number", "minimum": 0},
+        "to": {"type": "number", "minimum": 0}
+      }
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "mobile_source", "alt"],
+      "properties": {
+        "source": {"type": "string", "minLength": 1},
+        "mobile_source": {"type": ["string", "null"]},
+        "alt": {"type": "string"}
+      }
+    },
+    "layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "role",
+        "image",
+        "depth",
+        "transform_x",
+        "transform_y",
+        "scale",
+        "opacity",
+        "blur_px",
+        "mask",
+        "preload_priority",
+        "performance_cost"
+      ],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+        "role": {
+          "enum": [
+            "background",
+            "midground",
+            "subject",
+            "foreground",
+            "atmosphere"
+          ]
+        },
+        "image": {"$ref": "#/$defs/image"},
+        "depth": {"type": "number", "minimum": -1, "maximum": 1},
+        "transform_x": {"$ref": "#/$defs/range"},
+        "transform_y": {"$ref": "#/$defs/range"},
+        "scale": {"$ref": "#/$defs/scaleRange"},
+        "opacity": {"$ref": "#/$defs/opacityRange"},
+        "blur_px": {"$ref": "#/$defs/blurRange"},
+        "mask": {"type": ["string", "null"]},
+        "preload_priority": {"enum": ["critical", "near", "deferred"]},
+        "performance_cost": {"enum": ["low", "medium", "high"]}
+      }
+    },
+    "behavior": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "message_preserved", "cta_reachable"],
+      "properties": {
+        "mode": {"type": "string", "minLength": 3},
+        "message_preserved": {"const": true},
+        "cta_reachable": {"const": true}
+      }
+    },
+    "scene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "narrative_purpose",
+        "emotional_function",
+        "business_message",
+        "cta_relationship",
+        "scroll_range",
+        "pinned",
+        "layers",
+        "text_blocks",
+        "motion",
+        "transitions",
+        "desktop",
+        "mobile",
+        "reduced_motion",
+        "performance_cost"
+      ],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+        "narrative_purpose": {"type": "string", "minLength": 3},
+        "emotional_function": {"type": "string", "minLength": 3},
+        "business_message": {"type": "string", "minLength": 5},
+        "cta_relationship": {"type": "string", "minLength": 3},
+        "scroll_range": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "prefixItems": [
+            {"type": "number", "minimum": 0, "maximum": 1},
+            {"type": "number", "minimum": 0, "maximum": 1}
+          ],
+          "items": false
+        },
+        "pinned": {"type": "boolean"},
+        "layers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/layer"}
+        },
+        "text_blocks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "role", "text"],
+            "properties": {
+              "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+              "role": {"enum": ["heading", "body", "proof", "cta"]},
+              "text": {"type": "string", "minLength": 1}
+            }
+          }
+        },
+        "motion": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["primary", "secondary"],
+          "properties": {
+            "primary": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+            "secondary": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {"type": "string", "pattern": "^[a-z0-9-]+$"}
+            }
+          }
+        },
+        "transitions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enter", "exit"],
+          "properties": {
+            "enter": {"type": "string", "minLength": 3},
+            "exit": {"type": "string", "minLength": 3}
+          }
+        },
+        "desktop": {"$ref": "#/$defs/behavior"},
+        "mobile": {"$ref": "#/$defs/behavior"},
+        "reduced_motion": {"$ref": "#/$defs/behavior"},
+        "performance_cost": {"enum": ["low", "medium", "high"]}
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "renderer",
+        "scroll_source",
+        "owner",
+        "cleanup"
+      ],
+      "properties": {
+        "renderer": {
+          "enum": ["dom-css", "motion", "gsap", "canvas", "webgl"]
+        },
+        "scroll_source": {"const": "native-document-scroll"},
+        "owner": {"type": "string", "minLength": 3},
+        "cleanup": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 3}
+        }
+      }
+    }
+  }
+}

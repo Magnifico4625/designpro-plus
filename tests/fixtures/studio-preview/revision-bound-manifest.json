@@ -1,0 +1,53 @@
+{
+  "schema_version": "2.0.0",
+  "preview_id": "fixture-preview",
+  "plan_id": "fixture-plan",
+  "plan_revision": "plan-r3",
+  "project_id": "fixture-project",
+  "project_revision": "project-r7",
+  "revision": "preview-r2",
+  "session_id": "fixture-session",
+  "title": "Revision-bound direction fixture",
+  "options": [
+    {
+      "id": "route-led",
+      "title": "Route led",
+      "summary": "A linear service route makes progress and responsibility visible.",
+      "preview_path": "options/route-led/index.html",
+      "project_id": "fixture-project",
+      "project_revision": "project-r7",
+      "direction_id": "route-led",
+      "direction_revision": "direction-r1"
+    },
+    {
+      "id": "proof-led",
+      "title": "Proof led",
+      "summary": "Evidence arrives before explanation and controls the reading rhythm.",
+      "preview_path": "options/proof-led/index.html",
+      "project_id": "fixture-project",
+      "project_revision": "project-r7",
+      "direction_id": "proof-led",
+      "direction_revision": "direction-r2"
+    },
+    {
+      "id": "editorial-led",
+      "title": "Editorial led",
+      "summary": "A paced narrative uses contrast and chapters instead of a dashboard.",
+      "preview_path": "options/editorial-led/index.html",
+      "project_id": "fixture-project",
+      "project_revision": "project-r7",
+      "direction_id": "editorial-led",
+      "direction_revision": "direction-r3"
+    },
+    {
+      "id": "spatial-led",
+      "title": "Spatial led",
+      "summary": "A bounded spatial model explains relationships without claiming proof.",
+      "preview_path": "options/spatial-led/index.html",
+      "project_id": "fixture-project",
+      "project_revision": "project-r7",
+      "direction_id": "spatial-led",
+      "direction_revision": "direction-r4"
+    }
+  ]
+}

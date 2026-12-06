@@ -1,0 +1,435 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://designpro.plus/schemas/direction-contract.schema.json",
+  "title": "Direction Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "direction_id",
+    "project_id",
+    "project_revision",
+    "revision",
+    "title",
+    "status",
+    "requires",
+    "blocks_when",
+    "protected_signatures",
+    "thesis",
+    "creative_reasoning",
+    "contributions",
+    "system",
+    "execution",
+    "constraints",
+    "asset_feasibility_ref",
+    "verification"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "direction_id": { "$ref": "#/$defs/id" },
+    "project_id": { "$ref": "#/$defs/id" },
+    "project_revision": { "$ref": "#/$defs/revision" },
+    "revision": { "$ref": "#/$defs/revision" },
+    "title": { "$ref": "#/$defs/text" },
+    "status": {
+      "enum": [
+        "draft",
+        "asset-reviewed",
+        "feasible",
+        "selected",
+        "rejected",
+        "superseded"
+      ]
+    },
+    "requires": { "$ref": "#/$defs/stringList" },
+    "blocks_when": { "$ref": "#/$defs/stringList" },
+    "protected_signatures": { "$ref": "#/$defs/stringList" },
+    "rejection_reason": { "$ref": "#/$defs/text" },
+    "thesis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "product_tension",
+        "intended_effect",
+        "primary_proof_carrier",
+        "visual_mechanism",
+        "deliberate_contrast",
+        "exclusions"
+      ],
+      "properties": {
+        "product_tension": { "$ref": "#/$defs/text" },
+        "intended_effect": { "$ref": "#/$defs/text" },
+        "primary_proof_carrier": { "$ref": "#/$defs/text" },
+        "visual_mechanism": { "$ref": "#/$defs/text" },
+        "deliberate_contrast": { "$ref": "#/$defs/text" },
+        "exclusions": { "$ref": "#/$defs/stringList" }
+      }
+    },
+    "creative_reasoning": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "business_logic_link",
+        "audience_calibration",
+        "authored_anchor",
+        "expressive_technology",
+        "specificity_test",
+        "visual_prototype"
+      ],
+      "properties": {
+        "business_logic_link": { "$ref": "#/$defs/text" },
+        "audience_calibration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "intent",
+            "anxiety",
+            "digital_literacy",
+            "task_frequency",
+            "exploration_tolerance",
+            "design_response"
+          ],
+          "properties": {
+            "intent": { "$ref": "#/$defs/text" },
+            "anxiety": { "$ref": "#/$defs/text" },
+            "digital_literacy": { "$ref": "#/$defs/text" },
+            "task_frequency": { "$ref": "#/$defs/text" },
+            "exploration_tolerance": {
+              "enum": ["low", "medium", "high", "unknown"]
+            },
+            "design_response": { "$ref": "#/$defs/text" }
+          }
+        },
+        "authored_anchor": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "statement",
+            "business_link",
+            "recognizable_without_brand",
+            "why_not_gimmick"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "signature-mechanism",
+                "art-direction-system",
+                "editorial-logic",
+                "quiet-precision",
+                "spatial-demonstration",
+                "none-justified"
+              ]
+            },
+            "statement": { "$ref": "#/$defs/text" },
+            "business_link": { "$ref": "#/$defs/text" },
+            "recognizable_without_brand": { "$ref": "#/$defs/text" },
+            "why_not_gimmick": { "$ref": "#/$defs/text" }
+          }
+        },
+        "expressive_technology": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "decision",
+            "intensity",
+            "audience_fit",
+            "meaning",
+            "quiet_alternative",
+            "more_expressive_alternative",
+            "fallback"
+          ],
+          "properties": {
+            "decision": {
+              "enum": ["avoid", "optional", "recommended", "required"]
+            },
+            "intensity": {
+              "enum": ["none", "subtle", "enhanced", "immersive", "experimental"]
+            },
+            "audience_fit": { "$ref": "#/$defs/text" },
+            "meaning": { "$ref": "#/$defs/text" },
+            "quiet_alternative": { "$ref": "#/$defs/text" },
+            "more_expressive_alternative": { "$ref": "#/$defs/text" },
+            "fallback": { "$ref": "#/$defs/text" }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": { "decision": { "const": "avoid" } },
+                "required": ["decision"]
+              },
+              "then": {
+                "properties": { "intensity": { "const": "none" } }
+              }
+            },
+            {
+              "if": {
+                "properties": { "decision": { "const": "required" } },
+                "required": ["decision"]
+              },
+              "then": {
+                "properties": {
+                  "intensity": {
+                    "enum": [
+                      "subtle",
+                      "enhanced",
+                      "immersive",
+                      "experimental"
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "specificity_test": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "brand_removal_result",
+            "unrelated_business_test",
+            "genericity_risks"
+          ],
+          "properties": {
+            "brand_removal_result": { "$ref": "#/$defs/text" },
+            "unrelated_business_test": { "$ref": "#/$defs/text" },
+            "genericity_risks": { "$ref": "#/$defs/stringList" }
+          }
+        },
+        "visual_prototype": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "evidence", "review"],
+          "properties": {
+            "status": {
+              "enum": ["not-required", "planned", "generated", "reviewed", "rejected"]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["kind", "path", "sha256"],
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "visual-board",
+                      "key-frame",
+                      "rendered-preview",
+                      "html-prototype"
+                    ]
+                  },
+                  "path": { "$ref": "#/$defs/path" },
+                  "sha256": { "$ref": "#/$defs/sha256" }
+                }
+              }
+            },
+            "review": { "$ref": "#/$defs/text" }
+          }
+        }
+      }
+    },
+    "contributions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "capture_date",
+          "contributes",
+          "protected_signatures",
+          "replacement_strategy"
+        ],
+        "properties": {
+          "source_id": { "$ref": "#/$defs/id" },
+          "capture_date": { "type": "string", "format": "date" },
+          "contributes": { "$ref": "#/$defs/nonEmptyList" },
+          "protected_signatures": { "$ref": "#/$defs/stringList" },
+          "replacement_strategy": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+    "system": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "narrative_model",
+        "composition_model",
+        "typography_roles",
+        "color_roles",
+        "geometry_rules",
+        "material_rules",
+        "imagery_rules",
+        "interaction_grammar",
+        "motion_rules",
+        "responsive_transformations"
+      ],
+      "properties": {
+        "narrative_model": { "$ref": "#/$defs/text" },
+        "composition_model": { "$ref": "#/$defs/text" },
+        "typography_roles": { "$ref": "#/$defs/nonEmptyList" },
+        "color_roles": { "$ref": "#/$defs/nonEmptyList" },
+        "geometry_rules": { "$ref": "#/$defs/nonEmptyList" },
+        "material_rules": { "$ref": "#/$defs/nonEmptyList" },
+        "imagery_rules": { "$ref": "#/$defs/nonEmptyList" },
+        "interaction_grammar": { "$ref": "#/$defs/nonEmptyList" },
+        "motion_rules": { "$ref": "#/$defs/nonEmptyList" },
+        "responsive_transformations": { "$ref": "#/$defs/nonEmptyList" }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "implementation_profile",
+        "required_packs",
+        "asset_dependencies",
+        "implementation_cost",
+        "operating_cost",
+        "originality_risks",
+        "budgets",
+        "adapter_capabilities",
+        "fallbacks"
+      ],
+      "properties": {
+        "implementation_profile": { "$ref": "#/$defs/id" },
+        "required_packs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "version"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "version": { "$ref": "#/$defs/revision" }
+            }
+          }
+        },
+        "project_local_implementations": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/localImplementation" },
+          "uniqueItems": true
+        },
+        "asset_dependencies": { "$ref": "#/$defs/stringList" },
+        "implementation_cost": {
+          "enum": ["low", "medium", "high", "experimental", "unknown"]
+        },
+        "operating_cost": {
+          "enum": ["low", "medium", "high", "unknown"]
+        },
+        "originality_risks": { "$ref": "#/$defs/stringList" },
+        "budgets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["metric", "limit", "unit", "fallback"],
+            "properties": {
+              "metric": { "$ref": "#/$defs/id" },
+              "limit": { "type": ["string", "number", "integer", "boolean"] },
+              "unit": { "$ref": "#/$defs/text" },
+              "fallback": { "$ref": "#/$defs/text" }
+            }
+          }
+        },
+        "adapter_capabilities": { "$ref": "#/$defs/stringList" },
+        "fallbacks": { "$ref": "#/$defs/nonEmptyList" }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["passed", "conditional", "failed"],
+      "properties": {
+        "passed": { "$ref": "#/$defs/stringList" },
+        "conditional": { "$ref": "#/$defs/stringList" },
+        "failed": { "$ref": "#/$defs/stringList" }
+      }
+    },
+    "asset_feasibility_ref": {
+      "type": ["string", "null"],
+      "pattern": "^[A-Za-z0-9._-]+$"
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "falsifiable_claims",
+        "required_states",
+        "required_viewports",
+        "critique_questions"
+      ],
+      "properties": {
+        "falsifiable_claims": { "$ref": "#/$defs/nonEmptyList" },
+        "required_states": { "$ref": "#/$defs/nonEmptyList" },
+        "required_viewports": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "type": "integer", "minimum": 320 },
+          "uniqueItems": true
+        },
+        "critique_questions": { "$ref": "#/$defs/nonEmptyList" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "status": { "const": "rejected" } },
+        "required": ["status"]
+      },
+      "then": { "required": ["rejection_reason"] }
+    },
+    {
+      "if": {
+        "properties": { "status": { "const": "selected" } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "constraints": {
+            "properties": { "failed": { "maxItems": 0 } }
+          },
+          "creative_reasoning": {}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "revision": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$" },
+    "text": { "type": "string", "minLength": 1 },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?![A-Za-z]:)(?![\\\\/])(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$))(?!.*\\\\).+$"
+    },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "stringList": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/text" },
+      "uniqueItems": true
+    },
+    "localImplementation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "purpose", "semantic_contract", "fallback", "lifecycle", "project_verification"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "purpose": { "$ref": "#/$defs/text" },
+        "semantic_contract": { "$ref": "#/$defs/text" },
+        "fallback": { "$ref": "#/$defs/text" },
+        "lifecycle": { "$ref": "#/$defs/text" },
+        "project_verification": { "$ref": "#/$defs/text" }
+      }
+    },
+    "nonEmptyList": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/text" },
+      "uniqueItems": true
+    }
+  }
+}

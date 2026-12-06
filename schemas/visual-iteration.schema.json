@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://designpro.plus/schemas/visual-iteration.schema.json",
+  "title": "Visual Iteration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "iteration_id", "project_id", "project_revision", "direction_id", "direction_revision", "round_type", "iteration_number", "parent_iteration_id", "source_candidate", "edit_contract", "requested_profile", "actual_profile", "profile_exception", "creator_agent_id", "reviewer_agent_id", "self_review", "outputs", "selected_output", "parent_review", "created_at", "status"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "iteration_id": { "$ref": "#/$defs/id" },
+    "project_id": { "$ref": "#/$defs/id" },
+    "project_revision": { "$ref": "#/$defs/revision" },
+    "direction_id": { "$ref": "#/$defs/id" },
+    "direction_revision": { "$ref": "#/$defs/revision" },
+    "round_type": { "enum": ["exploration", "refinement"] },
+    "iteration_number": { "type": "integer", "minimum": 1 },
+    "parent_iteration_id": { "type": ["string", "null"], "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "source_candidate": {
+      "oneOf": [
+        { "type": "null" },
+        { "$ref": "#/$defs/sourceCandidate" }
+      ]
+    },
+    "edit_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["instruction", "instruction_sha256", "preserve", "change", "rejection_triggers"],
+      "properties": {
+        "instruction": { "$ref": "#/$defs/text" },
+        "instruction_sha256": { "$ref": "#/$defs/sha256" },
+        "preserve": { "$ref": "#/$defs/nonEmptyList" },
+        "change": { "$ref": "#/$defs/nonEmptyList" },
+        "rejection_triggers": { "$ref": "#/$defs/nonEmptyList" }
+      }
+    },
+    "requested_profile": { "$ref": "#/$defs/profile" },
+    "actual_profile": { "$ref": "#/$defs/profile" },
+    "profile_exception": { "type": ["string", "null"], "minLength": 1 },
+    "creator_agent_id": { "$ref": "#/$defs/id" },
+    "reviewer_agent_id": { "$ref": "#/$defs/id" },
+    "self_review": { "const": false },
+    "outputs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": { "$ref": "#/$defs/output" }
+    },
+    "selected_output": {
+      "oneOf": [
+        { "type": "null" },
+        { "$ref": "#/$defs/output" }
+      ]
+    },
+    "parent_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reviewer_agent_id", "verdict", "category_recognition", "role_legibility", "truthfulness", "composition", "responsive_viability", "notes"],
+      "properties": {
+        "reviewer_agent_id": { "$ref": "#/$defs/id" },
+        "verdict": { "enum": ["approved", "revise", "rejected"] },
+        "category_recognition": { "enum": ["pass", "fail", "not-run", "not-applicable"] },
+        "role_legibility": { "enum": ["pass", "fail", "not-run"] },
+        "truthfulness": { "$ref": "#/$defs/text" },
+        "composition": { "$ref": "#/$defs/text" },
+        "responsive_viability": { "$ref": "#/$defs/text" },
+        "notes": { "$ref": "#/$defs/nonEmptyList" }
+      }
+    },
+    "created_at": { "type": "string", "format": "date-time" },
+    "status": { "enum": ["proposed", "approved", "revise", "rejected", "superseded"] }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "round_type": { "const": "exploration" } },
+        "required": ["round_type"]
+      },
+      "then": {
+        "properties": {
+          "iteration_number": { "const": 1 },
+          "parent_iteration_id": { "type": "null" },
+          "source_candidate": { "type": "null" },
+          "outputs": { "minItems": 4, "maxItems": 4 }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "round_type": { "const": "refinement" } },
+        "required": ["round_type"]
+      },
+      "then": {
+        "properties": {
+          "iteration_number": { "minimum": 2 },
+          "parent_iteration_id": { "$ref": "#/$defs/id" },
+          "source_candidate": { "$ref": "#/$defs/sourceCandidate" }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "status": { "const": "approved" } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "selected_output": { "$ref": "#/$defs/output" },
+          "parent_review": {
+            "properties": {
+              "verdict": { "const": "approved" },
+              "role_legibility": { "const": "pass" }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "revision": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$" },
+    "text": { "type": "string", "minLength": 1 },
+    "path": { "type": "string", "minLength": 1, "pattern": "^(?![A-Za-z]:)(?![\\\\/])(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$))(?!.*\\\\).+$" },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "nonEmptyList": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" }, "uniqueItems": true },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "reasoning_effort"],
+      "properties": {
+        "model": { "$ref": "#/$defs/text" },
+        "reasoning_effort": { "enum": ["low", "medium", "high", "xhigh", "max", "ultra", "unknown"] }
+      }
+    },
+    "sourceCandidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["receipt_id", "candidate_id", "path", "sha256"],
+      "properties": {
+        "receipt_id": { "$ref": "#/$defs/id" },
+        "candidate_id": { "$ref": "#/$defs/id" },
+        "path": { "$ref": "#/$defs/path" },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidate_id", "concept_family", "path", "sha256", "width_px", "height_px", "format"],
+      "properties": {
+        "candidate_id": { "$ref": "#/$defs/id" },
+        "concept_family": { "$ref": "#/$defs/id" },
+        "path": { "$ref": "#/$defs/path" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "width_px": { "type": "integer", "minimum": 320 },
+        "height_px": { "type": "integer", "minimum": 320 },
+        "format": { "$ref": "#/$defs/text" }
+      }
+    }
+  }
+}

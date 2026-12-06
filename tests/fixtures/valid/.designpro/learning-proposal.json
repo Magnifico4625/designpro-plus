@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "proposal_id": "proposal-mobile-proof-order",
+  "created_at": "2026-07-27",
+  "status": "proposal",
+  "target": {
+    "kind": "rule",
+    "id": "responsive-media-removal-needs-proof-equivalence",
+    "base_revision": "library-2026-07-27"
+  },
+  "source_findings": ["finding-mobile-proof-order"],
+  "claim": "Long-copy fixtures should verify proof context before conversion action",
+  "applies_when": ["A responsive transformation changes proof and action layout"],
+  "blocks_when": ["The action precedes the context required to evaluate its claim"],
+  "counterevidence": [],
+  "validation_plan": [
+    "Test one additional product domain and one counterexample before promotion"
+  ],
+  "independent_review": null
+}

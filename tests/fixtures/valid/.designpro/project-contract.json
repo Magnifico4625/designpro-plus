@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "proof-studio",
+  "revision": "p1",
+  "audience": {
+    "primary": "Product leaders evaluating a specialist design studio",
+    "primary_action": "Open a relevant case study",
+    "secondary": ["Review delivery approach"]
+  },
+  "autonomy": {
+    "enabled": false,
+    "authorized_by": null,
+    "authorized_at": null,
+    "scope": [],
+    "allow_business_logic_deferral": false
+  },
+  "business_logic": {
+    "value_exchange": "The studio turns complex product requirements into shipped interfaces whose quality can be inspected.",
+    "business_model": "Qualified project engagements generated through demonstrated specialist delivery.",
+    "primary_user_problem": "Product leaders cannot distinguish visual promises from reliable production capability.",
+    "primary_decision": "Open a relevant case and decide whether the studio is credible enough to contact.",
+    "decision_drivers": [
+      "Relevant shipped evidence",
+      "Clear scope and delivery boundaries"
+    ],
+    "trust_requirements": [
+      "Claims map to owned case evidence",
+      "Optional motion never replaces proof"
+    ],
+    "category_native_signals": [
+      "Inspectability",
+      "Authored craft",
+      "Delivery precision"
+    ],
+    "audience_sensitivities": [
+      "Low tolerance for vague premium claims",
+      "Limited time for decorative exploration"
+    ],
+    "misleading_signals": [
+      "Generic speculative dashboards",
+      "Unowned project imagery"
+    ],
+    "understanding_status": "user-confirmed",
+    "confirmation": {
+      "prompt": "I understand the studio earns enquiries by proving shipped interface quality through inspectable cases. Is this correct?",
+      "response": "Yes, case evidence should lead.",
+      "deferred_reason": null
+    }
+  },
+  "creative_policy": {
+    "generative_assets": {
+      "mode": "auto-when-needed",
+      "preserve_user_assets": true,
+      "allowed_roles": [
+        "identity",
+        "explanation",
+        "atmosphere",
+        "utility"
+      ],
+      "forbidden_uses": [
+        "Generated media cannot impersonate cases, customers, staff, metrics, results, awards, or live product state"
+      ]
+    },
+    "generation_delegation": {
+      "allowed": true,
+      "preferred_model": "gpt-5.6-sol",
+      "reasoning_effort": "medium",
+      "parent_review_required": true
+    },
+    "expressive_technology": {
+      "selection_mode": "audience-calibrated",
+      "audience_tolerance": "balanced",
+      "default_intensity": "subtle",
+      "assessment_factors": [
+        "Audience intent, anxiety, digital literacy, task frequency, product meaning, accessibility, performance, and maintenance"
+      ]
+    }
+  },
+  "business_goals": ["Earn qualified project enquiries through real proof"],
+  "scope": {
+    "routes": ["/"],
+    "included": ["Homepage experience"],
+    "excluded": ["CMS implementation"]
+  },
+  "content": {
+    "required": ["Service thesis", "Case evidence", "Contact route"],
+    "claims": [
+      {
+        "id": "claim-delivery",
+        "statement": "The studio ships production-ready interfaces",
+        "proof_ids": ["proof-case-one"],
+        "status": "supported"
+      }
+    ],
+    "proof_inventory": [
+      {
+        "id": "proof-case-one",
+        "role": "Case study with scope and shipped output",
+        "availability": "ready"
+      }
+    ]
+  },
+  "constraints": {
+    "hard": [
+      {
+        "id": "constraint-semantic",
+        "statement": "Primary proof and action work without optional motion",
+        "verification": "Static-or-no-JS QA mode"
+      }
+    ],
+    "soft_preferences": ["Editorial composition"],
+    "adoption_risks": ["Limited capacity for new photography"]
+  },
+  "targets": {
+    "accessibility": "WCAG 2.2 AA target with manual keyboard review",
+    "performance": ["No optional runtime blocks the primary content"]
+  },
+  "ownership": {
+    "delivery": "Studio engineering lead",
+    "maintenance": "Studio content owner"
+  },
+  "references": {
+    "library_revision": "reference-library-v2-2026-07-26",
+    "allowed_ids": ["lbmsolution-com"],
+    "exclusions": ["No copied brand identity or signature composition"]
+  },
+  "unknowns": ["Final locale count"]
+}

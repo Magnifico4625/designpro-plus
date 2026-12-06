@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.2.0",
+  "admission": {
+    "meaning_statement": "The user must select a physical control and understand the resulting appliance state, which a static image cannot preserve.",
+    "lane": "central-product",
+    "rejected_alternatives": ["static product image", "pre-rendered video"]
+  },
+  "stack": {
+    "renderer": "three-webgl",
+    "framework": "vanilla",
+    "versions": {"three": "0.185.1"},
+    "pattern_ids": ["coordinated-part-selection", "one-loop-runtime-owner"],
+    "source_ids": ["OFF-THREE-WEBGL", "OFF-THREE-DISPOSE"],
+    "webgpu_pilot": {"measured": false, "forced_webgl_parity": false}
+  },
+  "scene": {
+    "complexity": "moderate",
+    "camera_states": ["overview", "selected-control"],
+    "material_roles": ["powder-coated-metal", "glass", "emissive-display"],
+    "lights": ["soft-key", "cool-rim", "contact"],
+    "effect_policy": {
+      "baseline_reviewed_without_effects": true,
+      "enable_all_available": false,
+      "effects": [],
+      "mobile_route": "No postprocessing; simpler reflections and fixed DPR ceiling"
+    }
+  },
+  "application_state": {
+    "owner": "serializable-domain-state",
+    "dom_equivalents": ["power", "temperature-up", "temperature-down", "heat"]
+  },
+  "assets": {
+    "format": "procedural",
+    "ownership": "project-owned",
+    "compression": "not-applicable",
+    "provenance": "generated in repository from procedural primitives",
+    "licenses": ["project-owned"],
+    "attribution": "not-required"
+  },
+  "performance": {
+    "profile": "mainstream-mobile",
+    "target_devices": ["declared mid-range Android", "modern laptop"],
+    "measurements": ["frame-time-p50", "frame-time-p95", "frame-time-p99", "draw-calls", "triangles", "estimated-texture-memory"],
+    "postprocess": {"passes": 0, "counting_rule": "each full-resolution render-target traversal counts; fused shader stages count as one pass but retain named effects"}
+  },
+  "accessibility": {
+    "canvas_owns_essential_content": false,
+    "keyboard_equivalents": true,
+    "status_text": true,
+    "indexable_source_html": true,
+    "no_js_route": true,
+    "deep_links": true
+  },
+  "fallbacks": ["poster", "reduced-motion", "no-webgl", "context-loss"],
+  "lifecycle": {
+    "start": ["compile representative materials", "render validation frame"],
+    "pause": ["hidden", "offscreen", "reduced-motion"],
+    "resize": ["container size", "drawing pixel ceiling"],
+    "context_loss": ["stop loop", "show semantic fallback", "fresh rebuild or terminal poster"],
+    "webgpu_device_loss": ["pilot only", "show semantic fallback", "create a fresh device or keep the terminal poster"],
+    "dispose": ["loop", "listeners", "observers", "geometry", "materials", "textures", "renderer"]
+  },
+  "qa": {
+    "desktop": ["ready", "selected", "active", "fallback"],
+    "mobile": ["ready", "selected", "active", "fallback"],
+    "physical_devices": ["required before production release"]
+  }
+}

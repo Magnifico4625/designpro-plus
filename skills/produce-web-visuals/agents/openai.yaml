@@ -1,0 +1,4 @@
+interface:
+  display_name: "Produce Web Visuals"
+  short_description: "Generate concept frames or production imagery"
+  default_prompt: "Use $produce-web-visuals in concept-frame or production-asset mode, inspect the actual images, and keep concept pixels out of production by default."

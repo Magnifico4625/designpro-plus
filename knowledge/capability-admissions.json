@@ -1,0 +1,311 @@
+{
+  "schema_version": "1.0.0",
+  "admitted_at": "2026-12-06",
+  "policy": {
+    "required_status": "eligible-for-plugin",
+    "runtime_implementation_admitted": true,
+    "admitted_runtime_ids": [
+      "studio-preview-server",
+      "cinematic-scroll-experience",
+      "production-3d-experience",
+      "data-visualization-experience"
+    ],
+    "review_rule": "Publishing reusable plugin capabilities requires eligible-for-plugin status. This registry records admitted recipes and their evidence limits; it does not restrict bounded project-local implementations."
+  },
+  "capabilities": [
+    {
+      "id": "business-audience-creative-calibration",
+      "kind": "strategy",
+      "status": "eligible-for-plugin",
+      "knowledge_note": "capabilities/business-audience-creative-calibration.md",
+      "knowledge_note_sha256": "15056d3ca3ddf1971cfa515ea148eb31a1287d060c60d393c362a423c3e3be97",
+      "integration_paths": [
+        "skills/orchestrate-premium-web-design/SKILL.md",
+        "skills/direct-web-design/SKILL.md",
+        "schemas/project-contract.schema.json",
+        "schemas/direction-contract.schema.json"
+      ],
+      "limitations": [
+        "Contract traceability cannot guarantee strategic correctness.",
+        "When a structured contract is used, business-logic deferral records its actual authorization; a sufficient supplied brief needs no repeated confirmation."
+      ]
+    },
+    {
+      "id": "generative-visual-production",
+      "kind": "procedure",
+      "status": "eligible-for-plugin",
+      "knowledge_note": "capabilities/generative-visual-production.md",
+      "knowledge_note_sha256": "98666a39d09f706ab2cf2fd7a27aa6762a58bbce3c95c9c7c2e534e840134ad2",
+      "integration_paths": [
+        "skills/orchestrate-premium-web-design/SKILL.md",
+        "skills/direct-web-design/SKILL.md",
+        "skills/produce-web-visuals/SKILL.md",
+        "skills/critique-web-design/SKILL.md",
+        "skills/route-web-execution/SKILL.md",
+        "schemas/direction-contract.schema.json",
+        "schemas/generation-brief.schema.json",
+        "schemas/generation-receipt.schema.json",
+        "schemas/asset-plan.schema.json"
+      ],
+      "limitations": [
+        "Synthetic media cannot satisfy proof requirements.",
+        "Prototype approval cannot authorize a production-ready asset.",
+        "A concept frame cannot prove responsive, semantic, interaction, accessibility, performance or implementation quality."
+      ]
+    },
+    {
+      "id": "audience-calibrated-expressive-effects",
+      "kind": "strategy",
+      "status": "eligible-for-plugin",
+      "knowledge_note": "capabilities/audience-calibrated-expressive-effects.md",
+      "knowledge_note_sha256": "14e008ea247d79adfbf564b62554cf6767d921ec976be1a6ba3bcfe003e97c03",
+      "integration_paths": [
+        "skills/direct-web-design/SKILL.md",
+        "skills/route-web-execution/SKILL.md",
+        "schemas/direction-contract.schema.json",
+        "execution/registry.json"
+      ],
+      "limitations": [
+        "This admission covers selection strategy, not a realtime implementation.",
+        "No WebGL, Three.js, 3D, canvas, globe or physics pack is admitted."
+      ]
+    },
+    {
+      "id": "rendered-specificity-critique",
+      "kind": "audit",
+      "status": "eligible-for-plugin",
+      "knowledge_note": "capabilities/rendered-specificity-critique.md",
+      "knowledge_note_sha256": "53cb04975b581d8372ae8415f2ab498bb56c8b3365577ca36842d4f954140066",
+      "integration_paths": [
+        "skills/critique-web-design/SKILL.md",
+        "skills/audit-web-experience/SKILL.md",
+        "schemas/design-critique.schema.json",
+        "schemas/qa-manifest.schema.json"
+      ],
+      "limitations": [
+        "Rendered critique remains a controlled human or agent judgment.",
+        "Critical-view evidence does not replace full cross-browser QA."
+      ]
+    },
+    {
+      "id": "studio-agent-orchestration",
+      "kind": "governance",
+      "status": "eligible-for-plugin",
+      "knowledge_note": "capabilities/studio-agent-orchestration.md",
+      "knowledge_note_sha256": "af4d828e59d9d9417931889fec83f4c82d977d6ebbf01858f97338977c3b3fc1",
+      "integration_paths": [
+        "skills/orchestrate-premium-web-design/SKILL.md",
+        "schemas/studio-plan.schema.json",
+        "schemas/agent-run-receipt.schema.json"
+      ],
+      "limitations": [
+        "The parent remains the only user-facing selection and release authority.",
+        "Cancellation is cooperative and actual provider billing identity is not attested."
+      ]
+    },
+    {
+      "id": "interactive-direction-preview",
+      "kind": "procedure",
+      "status": "eligible-for-plugin",
+      "knowledge_note": "capabilities/interactive-direction-preview.md",
+      "knowledge_note_sha256": "0cf58e4e996bc838f8e4b88c349cf9aca24aa0949e6bc8c3410d4b512e1ee2f3",
+      "integration_paths": [
+        "skills/orchestrate-premium-web-design/SKILL.md",
+        "schemas/studio-preview-manifest.schema.json",
+        "scripts/studio_preview.py",
+        "execution/registry.json"
+      ],
+      "limitations": [
+        "Exactly four self-contained HTML candidates are supported.",
+        "The preview does not persist selection or serve production traffic."
+      ]
+    },
+    {
+      "id": "multi-candidate-visual-selection-and-refinement",
+      "kind": "procedure",
+      "status": "eligible-for-plugin",
+      "knowledge_note": "capabilities/multi-candidate-visual-selection-and-refinement.md",
+      "knowledge_note_sha256": "12e5d040dcb3c83c27db3ed33451d26267d3ef8f78f511868b81d78bbb568f2c",
+      "integration_paths": [
+        "skills/produce-web-visuals/SKILL.md",
+        "schemas/visual-iteration.schema.json",
+        "schemas/generation-brief.schema.json",
+        "schemas/generation-receipt.schema.json"
+      ],
+      "limitations": [
+        "Synthetic media cannot satisfy proof duties or inherit production approval.",
+        "The parent must inspect actual files and may reject every candidate or edit."
+      ]
+    },
+    {
+      "id": "authored-page-architecture",
+      "kind": "strategy",
+      "status": "eligible-for-plugin",
+      "knowledge_note": "capabilities/authored-page-architecture.md",
+      "knowledge_note_sha256": "67fc8ba03cba0350acd245c742c4b5d70e0c7d57e5c66101b474d408d4cfd014",
+      "integration_paths": [
+        "skills/architect-web-experience/SKILL.md",
+        "schemas/page-architecture-contract.schema.json",
+        "scripts/structural_fingerprint.py"
+      ],
+      "limitations": [
+        "A structural fingerprint is a review signal, not an originality score.",
+        "A validated contract does not replace rendered desktop and mobile inspection."
+      ]
+    },
+    {
+      "id": "cross-project-template-convergence-audit",
+      "kind": "audit",
+      "status": "eligible-for-plugin",
+      "knowledge_note": "capabilities/cross-project-template-convergence-audit.md",
+      "knowledge_note_sha256": "239966fb17f7e170ca9a153266e2f8ae5ca62b3d4f769e265cba495e7b841851",
+      "integration_paths": [
+        "skills/critique-web-design/SKILL.md",
+        "schemas/cross-project-critique.schema.json",
+        "scripts/structural_fingerprint.py"
+      ],
+      "limitations": [
+        "Shared accessibility, legal, contact and utility conventions are excluded from originality findings.",
+        "Correction requires independent qualitative review; automatic scores are non-decisive."
+      ]
+    },
+    {
+      "id": "cinematic-scroll-direction-and-execution",
+      "kind": "procedure",
+      "status": "eligible-for-plugin",
+      "knowledge_note": "capabilities/cinematic-scroll-direction-and-execution.md",
+      "knowledge_note_sha256": "5271ba8d17d787322d4f35cf1cee83e8f426e8f8304e22b3adae310c284be426",
+      "integration_paths": [
+        "skills/cinematic-scroll-director/SKILL.md",
+        "skills/orchestrate-premium-web-design/SKILL.md",
+        "skills/direct-web-design/SKILL.md",
+        "skills/produce-web-visuals/SKILL.md",
+        "skills/plan-web-assets/SKILL.md",
+        "skills/route-web-execution/SKILL.md",
+        "skills/audit-web-experience/SKILL.md",
+        "execution/registry.json",
+        "execution/cinematic-scroll-experience.md"
+      ],
+      "limitations": [
+        "No universal scene engine or framework adapter is bundled; every project owns implementation and measured evidence.",
+        "Three.js and Lenis remain project-specific decisions, and AI video is not a base medium."
+      ]
+    },
+    {
+      "id": "production-3d-direction-and-execution",
+      "kind": "procedure",
+      "status": "eligible-for-plugin",
+      "knowledge_note": "capabilities/production-3d-direction-and-execution.md",
+      "knowledge_note_sha256": "a08780cebd5c2e78ad8345230b1ac76337f63364b035d4a160b207d6288a0cc8",
+      "integration_paths": [
+        "skills/direct-production-3d/SKILL.md",
+        "skills/orchestrate-premium-web-design/SKILL.md",
+        "skills/route-web-execution/SKILL.md",
+        "skills/audit-web-experience/SKILL.md",
+        "execution/registry.json",
+        "execution/production-3d-experience.md"
+      ],
+      "limitations": [
+        "The admitted capability is a procedure and starter seams, not a universal renderer, demo runtime, or production asset pipeline.",
+        "Chromium lab evidence does not replace project-specific rights, no-JavaScript, cross-browser, physical-device, thermal, lifecycle and leak verification."
+      ]
+    },
+    {
+      "id": "data-visualization-direction-and-execution",
+      "kind": "procedure",
+      "status": "eligible-for-plugin",
+      "knowledge_note": "capabilities/data-visualization-direction-and-execution.md",
+      "knowledge_note_sha256": "36481bac679256b577e1922614b616e0d244a2dcbef06b8ca944d2cbfb73bfd8",
+      "integration_paths": [
+        "skills/direct-data-visualization/SKILL.md",
+        "skills/orchestrate-premium-web-design/SKILL.md",
+        "skills/route-web-execution/SKILL.md",
+        "skills/audit-web-experience/SKILL.md",
+        "execution/registry.json",
+        "execution/data-visualization-experience.md"
+      ],
+      "limitations": [
+        "The admitted capability is a procedure, pattern catalog and validator, not a universal visualization runtime, tile service or licensed dataset.",
+        "Statistical correctness, projection suitability, cross-browser behavior and physical-device performance require project-specific evidence."
+      ]
+    },
+    {
+      "id": "bounded-procedural-surface-integration",
+      "kind": "procedure",
+      "status": "eligible-for-plugin",
+      "knowledge_note": "capabilities/bounded-procedural-surface-integration.md",
+      "knowledge_note_sha256": "baf9610087841cf333f1b6acdb7dba546e705dcc67ceafaf86c09269b42e5671",
+      "integration_paths": [
+        "skills/direct-web-design/SKILL.md",
+        "skills/route-web-execution/SKILL.md",
+        "references/shader-effects.md",
+        "scripts/search_shaders.py",
+        "scripts/validate_shader_catalog.py",
+        "knowledge/external/shaders/provenance.json"
+      ],
+      "limitations": [
+        "This admission covers a bounded integration procedure and portable lookup; it adds no runtime execution pack.",
+        "All 199 catalog records remain external_unverified.",
+        "Hardware recovery, Safari, physical-phone performance and complete shared GPU device release are unproven.",
+        "The measured JS registry chunk is substantial; target projects require lazy loading and their own budgets.",
+        "No hosted editor account, private preset or shader MCP was connected or tested."
+      ]
+    },
+    {
+      "id": "lean-direct-build-craft",
+      "kind": "procedure",
+      "status": "eligible-for-plugin",
+      "knowledge_note": "capabilities/lean-direct-build-craft.md",
+      "knowledge_note_sha256": "9702ae00267fbb0152a8f441fab049685b81bdc2bcfef1fed444feb3668a1909",
+      "integration_paths": [
+        "references/direct-build-craft.md",
+        "references/media-sourcing.md",
+        "skills/orchestrate-premium-web-design/SKILL.md",
+        "skills/direct-web-design/SKILL.md",
+        "skills/critique-web-design/SKILL.md",
+        "skills/route-web-execution/references/visual-foundations.md"
+      ],
+      "limitations": [
+        "Governed Production, Studio, 3D, D3, Cinematic Scroll, Shaders, and Figma gates remain unchanged when triggered.",
+        "Evaluating v1.3.1 decoding=sync, Full-Bleed anti-convergence, and SVG restraint on fresh builds awaits a subsequent control run."
+      ]
+    },
+    {
+      "id": "deterministic-design-lint",
+      "kind": "audit",
+      "status": "eligible-for-plugin",
+      "knowledge_note": "capabilities/deterministic-design-lint.md",
+      "knowledge_note_sha256": "8f44f813544a4acbc4c57898a74a26e0453d5c05c72c6b7cbe047bd6457ff02a",
+      "integration_paths": [
+        "scripts/design_lint.mjs",
+        "skills/audit-web-experience/SKILL.md",
+        "skills/orchestrate-premium-web-design/SKILL.md",
+        "references/direct-build-craft.md"
+      ],
+      "limitations": [
+        "Headless Chromium and axe-core checks do not replace physical iOS/Android Safari testing, screen-reader traversal, or field Web Vitals.",
+        "When Playwright is unavailable in an environment, render checks report skipped and never claim a browser pass."
+      ]
+    },
+    {
+      "id": "licensed-media-acquisition",
+      "kind": "procedure",
+      "status": "eligible-for-plugin",
+      "knowledge_note": "capabilities/licensed-media-acquisition.md",
+      "knowledge_note_sha256": "36f60f53aa4b47e451593f67807f3a149807441871852aa2b50ca94c9d2cd9f5",
+      "integration_paths": [
+        "scripts/fetch_media.mjs",
+        "references/media-sourcing.md",
+        "skills/plan-web-assets/SKILL.md",
+        "skills/produce-web-visuals/SKILL.md",
+        "skills/direct-web-design/SKILL.md",
+        "scripts/design_lint.mjs",
+        "rules/AGENTS.md"
+      ],
+      "limitations": [
+        "Live Unsplash and Pexels searches require configured UNSPLASH_ACCESS_KEY or PEXELS_API_KEY; otherwise search gracefully uses keyless Wikimedia Commons.",
+        "Visual fit, crop, and freedom from baked-in watermarks remain verified manually via read_file on downloaded images and rendered screenshots."
+      ]
+    }
+  ]
+}

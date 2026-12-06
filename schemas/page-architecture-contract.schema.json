@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://designpro.plus/schemas/page-architecture-contract.schema.json",
+  "title": "Page Architecture Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "architecture_id", "project_id", "project_revision", "direction_id", "direction_revision", "revision", "creator_agent_id", "reviewer_agent_id", "self_review", "entry_model", "governing_relationship", "cta_rhythm", "sections", "section_graph", "reading_orders", "responsive_transformations", "structural_fingerprint", "verification"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "architecture_id": { "$ref": "#/$defs/id" },
+    "project_id": { "$ref": "#/$defs/id" },
+    "project_revision": { "$ref": "#/$defs/revision" },
+    "direction_id": { "$ref": "#/$defs/id" },
+    "direction_revision": { "$ref": "#/$defs/revision" },
+    "revision": { "$ref": "#/$defs/revision" },
+    "creator_agent_id": { "$ref": "#/$defs/id" },
+    "reviewer_agent_id": { "$ref": "#/$defs/id" },
+    "self_review": { "const": false },
+    "entry_model": { "$ref": "#/$defs/id" },
+    "governing_relationship": { "$ref": "#/$defs/text" },
+    "cta_rhythm": { "$ref": "#/$defs/nonEmptyIdList" },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["section_id", "role", "purpose", "business_link", "claim_ids", "proof_ids", "proof_duty", "action_duty", "layout_family", "rhythm", "transition_in", "transition_out", "mobile_transformation", "desktop_order", "mobile_order"],
+        "properties": {
+          "section_id": { "$ref": "#/$defs/id" },
+          "role": { "enum": ["orientation", "thesis", "offer", "mechanism", "proof", "process", "comparison", "trust", "qualification", "conversion", "release", "continuation", "closure", "footer"] },
+          "purpose": { "$ref": "#/$defs/text" },
+          "business_link": { "$ref": "#/$defs/text" },
+          "claim_ids": { "$ref": "#/$defs/idList" },
+          "proof_ids": { "$ref": "#/$defs/idList" },
+          "proof_duty": { "type": ["string", "null"], "minLength": 1 },
+          "action_duty": { "type": ["string", "null"], "minLength": 1 },
+          "layout_family": { "$ref": "#/$defs/id" },
+          "rhythm": { "enum": ["compressed", "steady", "expansive", "interrupted", "climactic"] },
+          "transition_in": { "$ref": "#/$defs/text" },
+          "transition_out": { "$ref": "#/$defs/text" },
+          "mobile_transformation": { "$ref": "#/$defs/text" },
+          "desktop_order": { "type": "integer", "minimum": 1 },
+          "mobile_order": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "section_graph": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "to", "relationship"],
+        "properties": {
+          "from": { "$ref": "#/$defs/id" },
+          "to": { "$ref": "#/$defs/id" },
+          "relationship": { "enum": ["introduces", "proves", "explains", "contrasts", "resolves", "converts", "closes"] }
+        }
+      }
+    },
+    "reading_orders": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["desktop", "mobile"],
+      "properties": {
+        "desktop": { "$ref": "#/$defs/nonEmptyIdList" },
+        "mobile": { "$ref": "#/$defs/nonEmptyIdList" }
+      }
+    },
+    "responsive_transformations": { "$ref": "#/$defs/nonEmptyList" },
+    "structural_fingerprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "canonical_signature", "sha256", "entry_model", "governing_relationship", "section_roles", "layout_families", "proof_sequence", "rhythm_pattern", "responsive_modes", "cta_rhythm", "closure_model", "footer_model"],
+      "properties": {
+        "algorithm": { "const": "designpro-structural-v1" },
+        "canonical_signature": { "$ref": "#/$defs/text" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "entry_model": { "$ref": "#/$defs/id" },
+        "governing_relationship": { "$ref": "#/$defs/text" },
+        "section_roles": { "$ref": "#/$defs/idSequence" },
+        "layout_families": { "$ref": "#/$defs/idSequence" },
+        "proof_sequence": { "$ref": "#/$defs/idList" },
+        "rhythm_pattern": { "$ref": "#/$defs/sequenceList" },
+        "responsive_modes": { "$ref": "#/$defs/sequenceList" },
+        "cta_rhythm": { "$ref": "#/$defs/nonEmptyIdList" },
+        "closure_model": { "type": ["string", "null"], "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "footer_model": { "type": ["string", "null"], "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" }
+      }
+    },
+    "authored_closure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "intent", "emotional_landing", "final_proof", "primary_action", "transition_from_body", "generic_fallback_forbidden"],
+      "properties": {
+        "model": { "$ref": "#/$defs/id" },
+        "intent": { "$ref": "#/$defs/text" },
+        "emotional_landing": { "$ref": "#/$defs/text" },
+        "final_proof": { "$ref": "#/$defs/text" },
+        "primary_action": { "$ref": "#/$defs/text" },
+        "transition_from_body": { "$ref": "#/$defs/text" },
+        "generic_fallback_forbidden": { "type": "boolean", "description": "Legacy project preference, not a plugin originality gate." }
+      }
+    },
+    "authored_footer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "relationship_to_closure", "content_logic", "visual_relationship", "mobile_transformation", "generic_column_footer_forbidden"],
+      "properties": {
+        "model": { "$ref": "#/$defs/id" },
+        "relationship_to_closure": { "$ref": "#/$defs/text" },
+        "content_logic": { "$ref": "#/$defs/nonEmptyList" },
+        "visual_relationship": { "$ref": "#/$defs/text" },
+        "mobile_transformation": { "$ref": "#/$defs/text" },
+        "generic_column_footer_forbidden": { "type": "boolean", "description": "Legacy project preference; conventional footer columns are valid." }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["all_required_content_mapped", "all_claims_have_proof_or_status", "desktop_mobile_orders_complete", "fingerprint_recomputed", "review_notes"],
+      "properties": {
+        "all_required_content_mapped": { "const": true },
+        "all_claims_have_proof_or_status": { "const": true },
+        "desktop_mobile_orders_complete": { "const": true },
+        "fingerprint_recomputed": { "const": true },
+        "review_notes": { "$ref": "#/$defs/nonEmptyList" }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "revision": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$" },
+    "text": { "type": "string", "minLength": 1 },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "idList": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+    "nonEmptyIdList": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+    "idSequence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" } },
+    "nonEmptyList": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" }, "uniqueItems": true },
+    "sequenceList": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } }
+  }
+}

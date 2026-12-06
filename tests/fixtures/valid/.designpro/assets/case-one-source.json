@@ -1,0 +1,6 @@
+{
+  "fixture": true,
+  "asset_id": "proof-case-one",
+  "purpose": "Represent a project-owned, rights-approved proof record in contract tests.",
+  "production_claim": false
+}

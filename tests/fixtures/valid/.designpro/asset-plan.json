@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "proof-studio-assets",
+  "project_id": "proof-studio",
+  "project_revision": "p1",
+  "revision": "assets1",
+  "assets": [
+    {
+      "id": "proof-case-one",
+      "type": "data",
+      "role": "proof",
+      "source": {
+        "creator": "Project team",
+        "location": "assets/case-one-source.json",
+        "captured_or_created_at": "2026-07-10",
+        "sha256": "efdc4c65d6dff426f3f9af442a4e1ac7b3ffc69b7fa792635c07eaafd16098fc"
+      },
+      "rights": {
+        "status": "approved",
+        "owner": "Studio",
+        "license_record": "rights/case-one.md",
+        "channels": ["website"],
+        "attribution": null,
+        "expires_at": null
+      },
+      "integrity": {
+        "claim_ids": ["claim-delivery"],
+        "synthetic": false,
+        "sample_state": false,
+        "freshness_review_at": "2026-07-20"
+      },
+      "production": {
+        "state": "ready",
+        "owner": "Studio content owner",
+        "source_dimensions": null,
+        "focal_subject": "Case scope and shipped interface record",
+        "edit_notes": [],
+        "acceptance_test": "Claims, scope, and source record reconcile before rendering",
+        "due_before": "direction-gate"
+      },
+      "derivatives": [
+        {
+          "context": "desktop",
+          "state": "ready",
+          "specification": "3:2 crop preserving interface context"
+        },
+        {
+          "context": "mobile-390",
+          "state": "ready",
+          "specification": "4:5 crop with semantic caption"
+        },
+        {
+          "context": "missing",
+          "state": "ready",
+          "specification": "Reserved frame and evidence summary"
+        }
+      ],
+      "delivery": {
+        "priority": "critical",
+        "format_policy": ["Semantic case data with optional responsive media derivatives"],
+        "layout_reservation": "3:2 desktop and 4:5 mobile",
+        "alt_caption_long_description": ["Describe the shipped interface and scope"],
+        "byte_budget_bytes": 131072,
+        "loading_strategy": "Primary semantic case data loads with the document"
+      },
+      "fallback": {
+        "asset_id": null,
+        "semantic_summary": "Shipped project interface with scope and outcome"
+      },
+      "directions": ["evidence-editorial"]
+    },
+    {
+      "id": "generated-evidence-field",
+      "type": "illustration",
+      "role": "atmosphere",
+      "source": {
+        "creator": "DesignPro+ delegated generation fixture",
+        "location": "assets/generated-evidence-field.svg",
+        "captured_or_created_at": "2026-07-27",
+        "sha256": "47ce3b7c6985b9f6b890fcfcbd95baea439d8b42f6df111e890a446de68e66e9"
+      },
+      "rights": {
+        "status": "approved",
+        "owner": "DesignPro+ test fixture",
+        "license_record": "rights/generated-evidence-field.md",
+        "channels": ["validator tests"],
+        "attribution": null,
+        "expires_at": null
+      },
+      "integrity": {
+        "claim_ids": [],
+        "synthetic": true,
+        "sample_state": false,
+        "freshness_review_at": "2026-07-27"
+      },
+      "production": {
+        "state": "ready",
+        "owner": "Parent DesignPro+ agent",
+        "source_dimensions": "1200x800",
+        "focal_subject": "Abstract evidence marker",
+        "edit_notes": ["Keep the field outside factual proof components"],
+        "acceptance_test": "The approved receipt, source hash, non-proof role, and semantic fallback reconcile",
+        "due_before": "qa"
+      },
+      "derivatives": [
+        {
+          "context": "desktop",
+          "state": "ready",
+          "specification": "Use the complete 3:2 composition"
+        },
+        {
+          "context": "mobile-390",
+          "state": "ready",
+          "specification": "Crop the trajectory but preserve the vermilion marker outside the text column"
+        },
+        {
+          "context": "missing",
+          "state": "ready",
+          "specification": "Remove the decorative field and preserve the evidence index"
+        }
+      ],
+      "delivery": {
+        "priority": "normal",
+        "format_policy": ["Inline SVG fixture; production output should follow the approved format policy"],
+        "layout_reservation": "3:2 desktop field with optional mobile crop",
+        "alt_caption_long_description": ["Decorative abstract trajectory; omit from the accessibility tree when production markup provides no additional meaning"],
+        "byte_budget_bytes": 32768,
+        "loading_strategy": "Load after critical semantic proof"
+      },
+      "fallback": {
+        "asset_id": null,
+        "semantic_summary": "No decorative field; retain the complete evidence index"
+      },
+      "generation": {
+        "brief_id": "generated-evidence-field-brief",
+        "receipt_id": "generated-evidence-field-receipt",
+        "review_status": "approved",
+        "disclosure": "Synthetic atmosphere fixture, not project evidence"
+      },
+      "directions": ["evidence-editorial"]
+    }
+  ],
+  "directions": [
+    {
+      "direction_id": "evidence-editorial",
+      "status": "ready",
+      "primary_proof_ready": true,
+      "critical_assets": ["proof-case-one"],
+      "missing_assets": [],
+      "rights_blocks": [],
+      "production_cost_band": "low",
+      "maintenance_cost_band": "low",
+      "earliest_ready_at": "2026-07-27",
+      "fallback_direction_delta": [],
+      "decision": "Primary proof, rights, derivatives and missing state are ready",
+      "unresolved_tasks": [],
+      "acceptance_test": "Every critical asset resolves, rights are approved, and proof remains semantic"
+    },
+    {
+      "direction_id": "cinematic-spatial",
+      "status": "blocked",
+      "primary_proof_ready": false,
+      "critical_assets": [],
+      "missing_assets": ["spatial-scene-assets"],
+      "rights_blocks": [],
+      "production_cost_band": "high",
+      "maintenance_cost_band": "high",
+      "earliest_ready_at": null,
+      "fallback_direction_delta": ["Replace the spatial field with the evidence index"],
+      "decision": "Reject because the defining assets are unavailable and the fallback becomes the other direction",
+      "unresolved_tasks": [
+        {
+          "owner": "Asset Director",
+          "action": "Obtain project-owned spatial scene assets or reject the direction",
+          "acceptance_test": "Rights-cleared assets pass integrity and fallback review",
+          "due_before": "direction-gate"
+        }
+      ],
+      "acceptance_test": "The direction remains blocked until every defining spatial asset is available"
+    }
+  ]
+}

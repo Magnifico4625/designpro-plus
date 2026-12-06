@@ -1,0 +1,48 @@
+{
+  "name": "designpro-plus",
+  "version": "1.3.1",
+  "description": "Visual-first web design with Direct Build craft, diverse hero geometries, legal local stock media (fetch_media.mjs), deterministic static/rendered linting (design_lint.mjs), scoped knowledge, shaders, and optional Figma collaboration.",
+  "author": {
+    "name": "DesignPro+ Team"
+  },
+  "license": "MIT",
+  "keywords": [
+    "web-design",
+    "creative-development",
+    "cinematic-scroll",
+    "three-js",
+    "webgl",
+    "webgpu",
+    "shader-effects",
+    "d3",
+    "data-visualization",
+    "frontend",
+    "visual-qa"
+  ],
+  "skills": "./skills/",
+  "apps": "./.app.json",
+  "interface": {
+    "displayName": "DesignPro+",
+    "shortDescription": "Individual web design with visual checkpoints",
+    "longDescription": "Combines dated DesignPro+ evidence with scoped external references and cross-page continuity. Offers optional editable Figma concepts for collaborative review on request, using the official Figma connection and user authorization.",
+    "developerName": "DesignPro+ Team",
+    "category": "Productivity",
+    "capabilities": [
+      "Write"
+    ],
+    "brandColor": "#F28C28",
+    "composerIcon": "./assets/designpro-plus-icon.png",
+    "logo": "./assets/designpro-plus-icon.png",
+    "logoDark": "./assets/designpro-plus-icon.png",
+    "defaultPrompt": [
+      "Explore the website design together in an editable Figma draft, then implement the selected direction.",
+      "Design a related set of pages with one reviewed visual direction and justified page-specific departures.",
+      "Explore a new website as a generated north-star concept, then turn the selected visual into responsive code.",
+      "Design and build a distinctive premium website from this brief.",
+      "Create an image-first cinematic storytelling landing page.",
+      "Create and verify a meaningful production-quality interactive 3D website experience.",
+      "Create an accessible bespoke D3 map or data visualization with the right renderer.",
+      "Audit and improve this website without making it generic."
+    ]
+  }
+}

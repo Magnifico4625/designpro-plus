@@ -1,0 +1,4 @@
+interface:
+  display_name: "Production 3D Director"
+  short_description: "Direct and verify production website 3D"
+  default_prompt: "Use $direct-production-3d to choose and build a production-quality interactive 3D website experience."

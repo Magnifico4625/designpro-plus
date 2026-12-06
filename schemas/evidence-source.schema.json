@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://designpro.plus/schemas/evidence-source.schema.json",
+  "title": "Project Evidence Source",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "captured_at",
+    "kind",
+    "title",
+    "url",
+    "digest",
+    "evidence_files",
+    "claims",
+    "protected_signatures",
+    "rights_notes",
+    "reviewer",
+    "status"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "id": { "$ref": "#/$defs/id" },
+    "captured_at": { "type": "string", "format": "date" },
+    "kind": {
+      "enum": ["user-supplied", "live-research", "owned-design-system"]
+    },
+    "title": { "$ref": "#/$defs/text" },
+    "url": { "type": ["string", "null"], "format": "uri" },
+    "digest": { "$ref": "#/$defs/text" },
+    "evidence_files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256", "kind"],
+        "properties": {
+          "path": { "$ref": "#/$defs/path" },
+          "sha256": { "$ref": "#/$defs/sha256" },
+          "kind": {
+            "enum": [
+              "report",
+              "screenshot",
+              "tokens",
+              "brief",
+              "design-system",
+              "measurement"
+            ]
+          }
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/text" },
+      "uniqueItems": true
+    },
+    "protected_signatures": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/text" },
+      "uniqueItems": true
+    },
+    "rights_notes": { "$ref": "#/$defs/text" },
+    "reviewer": { "$ref": "#/$defs/text" },
+    "status": { "enum": ["verified", "provisional", "blocked"] }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "text": { "type": "string", "minLength": 1 },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?![A-Za-z]:)(?![\\\\/])(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$))(?!.*\\\\).+$"
+    },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  }
+}

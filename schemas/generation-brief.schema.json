@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://designpro.plus/schemas/generation-brief.schema.json",
+  "title": "Generation Brief",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "brief_id",
+    "project_id",
+    "project_revision",
+    "direction_id",
+    "direction_revision",
+    "asset_id",
+    "revision",
+    "status",
+    "purpose",
+    "authorization",
+    "generation",
+    "prompt_contract",
+    "output_requirements",
+    "review"
+  ],
+  "properties": {
+    "schema_version": { "enum": ["1.0.0", "1.1.0"] },
+    "use_case": { "enum": ["concept-frame", "production-asset"] },
+    "brief_id": { "$ref": "#/$defs/id" },
+    "project_id": { "$ref": "#/$defs/id" },
+    "project_revision": { "$ref": "#/$defs/revision" },
+    "direction_id": { "$ref": "#/$defs/id" },
+    "direction_revision": { "$ref": "#/$defs/revision" },
+    "asset_id": { "$ref": "#/$defs/id" },
+    "revision": { "$ref": "#/$defs/revision" },
+    "status": { "enum": ["draft", "approved", "superseded"] },
+    "purpose": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "placement",
+        "business_link",
+        "audience_effect",
+        "evidence_boundary"
+      ],
+      "properties": {
+        "role": {
+          "enum": ["identity", "explanation", "atmosphere", "utility"]
+        },
+        "placement": { "$ref": "#/$defs/text" },
+        "business_link": { "$ref": "#/$defs/text" },
+        "audience_effect": { "$ref": "#/$defs/text" },
+        "evidence_boundary": { "$ref": "#/$defs/text" }
+      }
+    },
+    "authorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy_mode",
+        "decision",
+        "approved_by",
+        "approval_record",
+        "approved_at"
+      ],
+      "properties": {
+        "policy_mode": {
+          "enum": ["auto-when-needed", "approval-required"]
+        },
+        "decision": {
+          "enum": ["auto-policy", "user-approved"]
+        },
+        "approved_by": { "$ref": "#/$defs/text" },
+        "approval_record": { "$ref": "#/$defs/text" },
+        "approved_at": { "type": "string", "format": "date-time" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "policy_mode": { "const": "approval-required" }
+            },
+            "required": ["policy_mode"]
+          },
+          "then": {
+            "properties": {
+              "decision": { "const": "user-approved" }
+            }
+          }
+        }
+      ]
+    },
+    "generation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "agent_model",
+        "profile_exception",
+        "reasoning_effort",
+        "image_tool",
+        "candidate_count",
+        "parent_review_required"
+      ],
+      "properties": {
+        "mode": { "enum": ["direct", "delegated"] },
+        "agent_model": { "type": ["string", "null"], "minLength": 1 },
+        "profile_exception": {
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "reasoning_effort": {
+          "enum": ["low", "medium", "high", "xhigh", "unknown"]
+        },
+        "image_tool": { "$ref": "#/$defs/text" },
+        "candidate_count": { "type": "integer", "minimum": 1, "maximum": 8 },
+        "parent_review_required": { "const": true }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "mode": { "const": "delegated" } },
+            "required": ["mode"]
+          },
+          "then": {
+            "properties": {
+              "agent_model": { "type": "string", "minLength": 1 },
+              "reasoning_effort": {
+                "enum": ["low", "medium", "high", "xhigh"]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "prompt_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "positive",
+        "negative",
+        "composition",
+        "focal_subject",
+        "palette_relationship",
+        "typography_policy",
+        "safe_zones",
+        "source_assets"
+      ],
+      "properties": {
+        "positive": { "$ref": "#/$defs/nonEmptyList" },
+        "negative": { "$ref": "#/$defs/nonEmptyList" },
+        "composition": { "$ref": "#/$defs/text" },
+        "focal_subject": { "$ref": "#/$defs/text" },
+        "palette_relationship": { "$ref": "#/$defs/text" },
+        "typography_policy": {
+          "enum": ["no-generated-text-or-logos", "illustrative-source-copy"]
+        },
+        "safe_zones": { "$ref": "#/$defs/nonEmptyList" },
+        "source_assets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "sha256", "use"],
+            "properties": {
+              "path": { "$ref": "#/$defs/path" },
+              "sha256": { "$ref": "#/$defs/sha256" },
+              "use": { "$ref": "#/$defs/text" }
+            }
+          }
+        }
+      }
+    },
+    "output_requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "aspect_ratios",
+        "minimum_width_px",
+        "preferred_formats",
+        "required_variants",
+        "fallback"
+      ],
+      "properties": {
+        "aspect_ratios": { "$ref": "#/$defs/nonEmptyList" },
+        "minimum_width_px": { "type": "integer", "minimum": 320 },
+        "preferred_formats": { "$ref": "#/$defs/nonEmptyList" },
+        "required_variants": { "$ref": "#/$defs/nonEmptyList" },
+        "fallback": { "$ref": "#/$defs/text" }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner", "acceptance_tests", "rejection_triggers"],
+      "properties": {
+        "owner": { "$ref": "#/$defs/text" },
+        "acceptance_tests": { "$ref": "#/$defs/nonEmptyList" },
+        "rejection_triggers": { "$ref": "#/$defs/nonEmptyList" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "schema_version": { "const": "1.0.0" } },
+        "required": ["schema_version"]
+      },
+      "then": {
+        "properties": {
+          "prompt_contract": {
+            "properties": {
+              "typography_policy": { "const": "no-generated-text-or-logos" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "schema_version": { "const": "1.1.0" } },
+        "required": ["schema_version"]
+      },
+      "then": { "required": ["use_case"] }
+    },
+    {
+      "if": {
+        "properties": { "use_case": { "const": "production-asset" } },
+        "required": ["use_case"]
+      },
+      "then": {
+        "properties": {
+          "prompt_contract": {
+            "properties": {
+              "typography_policy": { "const": "no-generated-text-or-logos" }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "revision": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$" },
+    "text": { "type": "string", "minLength": 1 },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?![A-Za-z]:)(?![\\\\/])(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$))(?!.*\\\\).+$"
+    },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "nonEmptyList": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/text" },
+      "uniqueItems": true
+    }
+  }
+}

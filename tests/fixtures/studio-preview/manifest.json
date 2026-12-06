@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "session_id": "fixture-session",
+  "title": "Four direction fixture",
+  "options": [
+    {
+      "id": "route-led",
+      "title": "Route led",
+      "summary": "A linear service route makes progress and responsibility visible.",
+      "preview_path": "options/route-led/index.html"
+    },
+    {
+      "id": "proof-led",
+      "title": "Proof led",
+      "summary": "Evidence arrives before explanation and controls the reading rhythm.",
+      "preview_path": "options/proof-led/index.html"
+    },
+    {
+      "id": "editorial-led",
+      "title": "Editorial led",
+      "summary": "A paced narrative uses contrast and chapters instead of a dashboard.",
+      "preview_path": "options/editorial-led/index.html"
+    },
+    {
+      "id": "spatial-led",
+      "title": "Spatial led",
+      "summary": "A bounded spatial model explains relationships without claiming proof.",
+      "preview_path": "options/spatial-led/index.html"
+    }
+  ]
+}

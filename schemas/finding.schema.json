@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://designpro.plus/schemas/finding.schema.json",
+  "title": "QA and Critic Finding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "finding_id",
+    "run_id",
+    "cell",
+    "affected_cells",
+    "retest_scope",
+    "lane",
+    "severity",
+    "confidence",
+    "status",
+    "claim",
+    "expected",
+    "actual",
+    "evidence",
+    "correction",
+    "review"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "finding_id": { "$ref": "#/$defs/id" },
+    "run_id": { "$ref": "#/$defs/id" },
+    "cell": { "$ref": "#/$defs/cell" },
+    "affected_cells": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/cell" },
+      "uniqueItems": true
+    },
+    "retest_scope": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/cell" },
+      "uniqueItems": true
+    },
+    "lane": { "$ref": "#/$defs/lane" },
+    "severity": { "enum": ["critical", "high", "medium", "low"] },
+    "confidence": { "enum": ["high", "medium", "low", "inconclusive"] },
+    "status": {
+      "enum": [
+        "open",
+        "accepted",
+        "fixed",
+        "verified",
+        "rejected",
+        "inconclusive"
+      ]
+    },
+    "claim": { "$ref": "#/$defs/text" },
+    "expected": { "$ref": "#/$defs/text" },
+    "actual": { "$ref": "#/$defs/text" },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "artifact", "anchor"],
+        "properties": {
+          "kind": {
+            "enum": [
+              "screenshot",
+              "diff",
+              "trace",
+              "measurement",
+              "dom-snapshot",
+              "manual-observation",
+              "source",
+              "report"
+            ]
+          },
+          "artifact": { "$ref": "#/$defs/path" },
+          "anchor": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+    "correction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner", "action", "verification"],
+      "properties": {
+        "owner": { "$ref": "#/$defs/text" },
+        "action": { "$ref": "#/$defs/text" },
+        "verification": { "$ref": "#/$defs/text" }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reviewer", "decision", "rationale"],
+      "properties": {
+        "reviewer": { "type": ["string", "null"], "minLength": 1 },
+        "decision": {
+          "enum": ["pending", "confirmed", "rejected", "inconclusive"]
+        },
+        "rationale": { "$ref": "#/$defs/text" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "decision": { "enum": ["confirmed", "rejected"] }
+            },
+            "required": ["decision"]
+          },
+          "then": {
+            "properties": {
+              "reviewer": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "text": { "type": "string", "minLength": 1 },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?![A-Za-z]:)(?![\\\\/])(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$))(?!.*\\\\).+$"
+    },
+    "lane": {
+      "enum": [
+        "build",
+        "semantic",
+        "accessibility",
+        "responsive",
+        "visual-direction",
+        "asset-integrity",
+        "runtime",
+        "performance",
+        "visual-regression",
+        "design-critique"
+      ]
+    },
+    "cell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "route",
+        "viewport",
+        "state",
+        "input_mode",
+        "motion_mode",
+        "theme",
+        "locale",
+        "network_profile"
+      ],
+      "properties": {
+        "route": { "type": "string", "pattern": "^/" },
+        "viewport": { "$ref": "#/$defs/id" },
+        "state": { "$ref": "#/$defs/text" },
+        "input_mode": {
+          "enum": ["keyboard", "pointer", "touch", "screen-reader", "voice"]
+        },
+        "motion_mode": {
+          "enum": ["full-motion", "reduced-motion", "static-or-no-js"]
+        },
+        "theme": { "$ref": "#/$defs/text" },
+        "locale": { "$ref": "#/$defs/text" },
+        "network_profile": { "$ref": "#/$defs/text" }
+      }
+    }
+  }
+}

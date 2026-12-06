@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://designpro.plus/schemas/cinematic-performance-budgets-0.1.0.json",
+  "title": "Cinematic performance profile catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "default_profile", "profiles"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "default_profile": {"const": "balanced"},
+    "profiles": {
+      "type": "array",
+      "minItems": 3,
+      "items": {"$ref": "#/$defs/profile"}
+    }
+  },
+  "$defs": {
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit",
+        "authority",
+        "provenance",
+        "maturity",
+        "measurement"
+      ],
+      "properties": {
+        "value": {"type": "number", "minimum": 0},
+        "unit": {
+          "enum": [
+            "percent-of-LCP-time-budget",
+            "MB-transferred-per-cinematic-experience",
+            "resources",
+            "megapixels-per-raster-layer",
+            "active-visual-layers",
+            "large-live-filter-layers",
+            "simultaneous-elements",
+            "sections-per-page",
+            "viewport-heights-per-pin",
+            "ms-long-task-threshold",
+            "component-renders-per-animation-frame",
+            "MB-estimated-active-raster-memory",
+            "MB-estimated-active-scene-memory",
+            "ms-p75",
+            "score-p75",
+            "ms-target-at-60Hz"
+          ]
+        },
+        "authority": {"enum": ["external-threshold", "internal-policy"]},
+        "provenance": {"type": "string", "minLength": 5},
+        "maturity": {
+          "enum": ["published-external", "provisional-stage19"]
+        },
+        "measurement": {"type": "string", "minLength": 5}
+      }
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "intent", "budgets"],
+      "properties": {
+        "id": {"enum": ["conservative", "balanced", "showcase"]},
+        "intent": {"type": "string", "minLength": 12},
+        "budgets": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "initial_media",
+            "total_media",
+            "preload_resources",
+            "image_resolution",
+            "concurrent_layers",
+            "active_filters",
+            "will_change",
+            "pinned_sections",
+            "scroll_distance",
+            "main_thread",
+            "react_renders",
+            "gpu_memory",
+            "mobile_memory",
+            "lcp",
+            "cls",
+            "inp",
+            "frame_pacing"
+          ],
+          "properties": {
+            "initial_media": {"$ref": "#/$defs/budget"},
+            "total_media": {"$ref": "#/$defs/budget"},
+            "preload_resources": {"$ref": "#/$defs/budget"},
+            "image_resolution": {"$ref": "#/$defs/budget"},
+            "concurrent_layers": {"$ref": "#/$defs/budget"},
+            "active_filters": {"$ref": "#/$defs/budget"},
+            "will_change": {"$ref": "#/$defs/budget"},
+            "pinned_sections": {"$ref": "#/$defs/budget"},
+            "scroll_distance": {"$ref": "#/$defs/budget"},
+            "main_thread": {"$ref": "#/$defs/budget"},
+            "react_renders": {"$ref": "#/$defs/budget"},
+            "gpu_memory": {"$ref": "#/$defs/budget"},
+            "mobile_memory": {"$ref": "#/$defs/budget"},
+            "lcp": {"$ref": "#/$defs/budget"},
+            "cls": {"$ref": "#/$defs/budget"},
+            "inp": {"$ref": "#/$defs/budget"},
+            "frame_pacing": {"$ref": "#/$defs/budget"}
+          }
+        }
+      }
+    }
+  }
+}

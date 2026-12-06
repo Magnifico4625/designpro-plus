@@ -1,0 +1,15 @@
+{
+  "captured_at": "2026-08-08",
+  "sources": [
+    {"id":"OFF-D3","kind":"official-docs","url":"https://d3js.org/","use":"D3 scope, modules and current 7.9.0 baseline"},
+    {"id":"OFF-D3-GEO","kind":"official-docs","url":"https://d3js.org/d3-geo","use":"Spherical GeoJSON, projections, paths, clipping and winding"},
+    {"id":"OFF-D3-JOIN","kind":"official-docs","url":"https://d3js.org/d3-selection/joining","use":"Data joins and enter/update/exit ownership"},
+    {"id":"OFF-D3-ZOOM","kind":"official-docs","url":"https://d3js.org/d3-zoom","use":"Pan, wheel, pinch, constraints and listener removal"},
+    {"id":"OFF-D3-FORCE","kind":"official-docs","url":"https://d3js.org/d3-force","use":"Force simulation lifecycle"},
+    {"id":"OFF-D3-HIERARCHY","kind":"official-docs","url":"https://d3js.org/d3-hierarchy","use":"Hierarchy layouts"},
+    {"id":"OFF-MAPLIBRE","kind":"official-docs","url":"https://maplibre.org/","use":"Tile-map boundary"},
+    {"id":"OFF-DECKGL","kind":"official-docs","url":"https://deck.gl/","use":"Large geospatial layer boundary"},
+    {"id":"OFF-CESIUM","kind":"official-docs","url":"https://cesium.com/platform/cesiumjs/","use":"Globe and terrain boundary"},
+    {"id":"OFF-REACT-EFFECT","kind":"official-docs","url":"https://react.dev/reference/react/useEffect","use":"Imperative synchronization and cleanup"}
+  ]
+}

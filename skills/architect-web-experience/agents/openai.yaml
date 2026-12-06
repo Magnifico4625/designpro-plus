@@ -1,0 +1,4 @@
+interface:
+  display_name: "Architect Web Experience"
+  short_description: "Author a product-specific page graph and ending"
+  default_prompt: "Use $architect-web-experience to create a distinctive whole-page architecture with a structural fingerprint, mobile recomposition, closure, and footer."

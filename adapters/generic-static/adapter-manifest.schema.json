@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://designpro.plus/adapters/generic-static/adapter-manifest.schema.json",
+  "title": "Generic Static Adapter Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "adapter_id",
+    "revision",
+    "mode",
+    "source_dir",
+    "output_dir",
+    "routes",
+    "commands",
+    "collect"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "adapter_id": { "const": "generic-static" },
+    "revision": { "$ref": "#/$defs/revision" },
+    "mode": { "enum": ["static-directory", "explicit-command"] },
+    "source_dir": { "$ref": "#/$defs/path" },
+    "output_dir": { "$ref": "#/$defs/path" },
+    "routes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "entry"],
+        "properties": {
+          "path": { "type": "string", "pattern": "^/" },
+          "entry": { "$ref": "#/$defs/path" }
+        }
+      }
+    },
+    "commands": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["build", "preview", "stop"],
+      "properties": {
+        "build": { "$ref": "#/$defs/nullableCommand" },
+        "preview": { "$ref": "#/$defs/nullableCommand" },
+        "stop": { "$ref": "#/$defs/nullableCommand" }
+      }
+    },
+    "collect": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/path" },
+      "uniqueItems": true
+    }
+  },
+  "$defs": {
+    "revision": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$" },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?![A-Za-z]:)(?![\\\\/])(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$))(?!.*\\\\).+$"
+    },
+    "command": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "nullableCommand": {
+      "type": ["array", "null"],
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}

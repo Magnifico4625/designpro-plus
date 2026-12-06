@@ -1,0 +1,9 @@
+{
+  "fixture_kind": "designpro-contract-validation",
+  "run_id": "proof-studio-qa-one",
+  "captured_at": "2026-07-27T12:30:00+03:00",
+  "declared_cells": 12,
+  "purpose": "Exercise evidence resolution, hashing, matrix coverage, and cross-artifact validation.",
+  "production_browser_evidence": false,
+  "note": "This synthetic fixture is not a claim that a production website passed visual or accessibility QA."
+}

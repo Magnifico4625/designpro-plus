@@ -1,0 +1,3567 @@
+{
+  "schema_version": "1.0.0",
+  "library_revision": "reference-library-v2-2026-07-26",
+  "source_capture_cutoff": "2026-07-26",
+  "source_count": 41,
+  "taxonomy": {
+    "version": 1,
+    "updated_at": "2026-07-24",
+    "status": "provisional",
+    "dimensions": {
+      "experience_archetypes": {
+        "trust-led-product-story": {
+          "description": "Product story that accumulates credibility before conversion."
+        },
+        "technical-infrastructure-console": {
+          "description": "Engineering-first experience organized like an operational system."
+        },
+        "performance-command-center": {
+          "description": "Live-status experience built around readiness, progress, and action."
+        },
+        "curated-cultural-directory": {
+          "description": "Editorially selected objects organized for discovery, provenance, and belonging."
+        },
+        "product-launch-portfolio": {
+          "description": "A prioritized set of product campaigns governed by one shared module system."
+        },
+        "conversational-assistant-journey": {
+          "description": "A delegated-task experience that turns fragmented context into one conversational action path."
+        },
+        "two-sided-talent-consultancy": {
+          "description": "A relationship-led service that routes hiring organizations and creative talent through distinct but connected journeys."
+        },
+        "creator-output-builder": {
+          "description": "A creation tool that proves value through achievable published outcomes before exposing editing mechanics."
+        },
+        "integrated-work-platform": {
+          "description": "A multi-product work system that proves shared context across interfaces, AI agents, team roles, and enterprise controls."
+        },
+        "consumer-payment-orchestrator": {
+          "description": "A consumer financial hub that unifies funding, transfers, exchange, card use, and regulated account trust around everyday payment jobs."
+        },
+        "self-custody-ecosystem-gateway": {
+          "description": "A consumer wallet that reduces onboarding friction while routing users across custody, transactions, earning, apps and developer ecosystem entry points."
+        },
+        "evidence-led-agency-portfolio": {
+          "description": "A service portfolio that uses fast project recognition on the homepage and deep problem, scope, process and outcome evidence in routed cases."
+        },
+        "immersive-spatial-portfolio": {
+          "description": "A personal or organizational story encoded as a navigable 3D environment where places and objects carry biography, capability and proof."
+        },
+        "identity-sequence-portfolio": {
+          "description": "A personal or organizational identifier becomes the ordered navigation model for biography, principles, proof and conversion chapters."
+        },
+        "learning-ecosystem-journey": {
+          "description": "An education product connects content depths, curriculum taxonomy, training delivery, competency progress and community into one learner journey."
+        },
+        "regulated-practice-operating-system": {
+          "description": "A regulated vertical platform proves how clinical or professional delivery, administration, revenue operations, compliance and support work together as one governed practice system."
+        },
+        "guardrailed-autonomous-workflow": {
+          "description": "An agentic product explains continuous delegated work through explicit user strategy, a finite action loop, permission and escalation boundaries, inspectable states, and a review surface."
+        }
+      },
+      "visual_languages": {
+        "dark-editorial": {
+          "description": "Restrained dark product surfaces paired with editorial display typography."
+        },
+        "industrial-terminal": {
+          "description": "Technical grid, mono operational language, hardware and spectral accents."
+        },
+        "data-native-athletic": {
+          "description": "Athletic energy expressed through telemetry, status color, and condensed display type."
+        },
+        "archival-editorial": {
+          "description": "Paper surfaces, serif hierarchy, rules, and provenance metadata evoke a maintained archive."
+        },
+        "asset-led-product-minimalism": {
+          "description": "Restrained interface chrome gives proprietary product imagery and materials the expressive role."
+        },
+        "thread-led-interface-minimalism": {
+          "description": "Sparse typography, fine connection lines, and familiar messaging surfaces express context flow and orchestration."
+        },
+        "botanical-editorial-modernism": {
+          "description": "Organic macro media, cultivated color, editorial type, and restrained grids express growth without lifestyle cliche."
+        },
+        "kinetic-output-collage": {
+          "description": "A neutral parent shell choreographs many colorful creator worlds through video, overlap, and large editorial labels."
+        },
+        "modular-platform-cinematic-ai": {
+          "description": "A stable product-led SaaS shell contains selected cinematic AI chapters with art-directed human and interface media."
+        },
+        "material-led-consumer-fintech": {
+          "description": "Proprietary sculptural material, warm color and tactile product media replace conventional institutional-finance styling without hiding functional states."
+        },
+        "playful-crypto-brutalism": {
+          "description": "Condensed poster typography, black outlines, vivid modules and comic-like product objects make crypto feel approachable while preserving interface evidence."
+        },
+        "pop-packaging-consumer-brutalism": {
+          "description": "Saturated packaging fields, thick black outlines, poster typography, tactile product photography and compact transaction controls turn a consumer-goods portfolio into a governed campaign world."
+        },
+        "kinetic-grid-editorial": {
+          "description": "A disciplined editorial grid contains rotating media, monumental grotesk type and campaign color without losing structural coherence."
+        },
+        "warm-low-poly-diorama": {
+          "description": "Baked low-poly architecture, warm domestic materials and game-like objects create an approachable spatial world."
+        },
+        "numeric-geometric-editorial": {
+          "description": "Custom glyphs, heavy monochrome symbols, thin construction lines and full-viewport poster composition form one identity system."
+        },
+        "playful-space-learning-system": {
+          "description": "A reusable astronaut world, orbit geometry, saturated learning colors and rounded product surfaces make technical education approachable without removing curriculum structure."
+        },
+        "precision-engineering-editorial": {
+          "description": "White technical fields, disciplined grotesk hierarchy, fine construction grids and restrained signal color frame engineering services as inspectable, low-drama delivery systems."
+        },
+        "soft-clinical-product-editorial": {
+          "description": "Calm light surfaces, restrained violet signals, rounded product frames and legible interface captures make regulated clinical operations approachable without replacing workflow evidence."
+        },
+        "dark-scientific-whimsy": {
+          "description": "Near-black fields, warm-cream grotesk typography, pastel scientific glyphs, rounded systems panels and vivid client media make complex technology feel human without abandoning evidence."
+        },
+        "surreal-collage-space-editorial": {
+          "description": "A near-black cosmic field, tactile grain, retro-futurist cut-outs, physical proof cards and deliberately strange characters form one authored world around otherwise conventional service and evidence routes."
+        },
+        "soft-operational-product-editorial": {
+          "description": "Light editorial fields, rounded DOM-built workflow scenes, calm semantic status color and restrained motion make a consequential consumer product approachable without hiding operational state."
+        },
+        "fine-art-photographic-editorial": {
+          "description": "Museum-like neutral fields, high-contrast editorial typography and art-directed owned photography make visual authorship the primary material and proof system."
+        }
+      },
+      "proof_modes": {
+        "product-interface": {
+          "description": "Product UI is primary evidence."
+        },
+        "layered-trust": {
+          "description": "Proof accumulates through metrics, security, customers, FAQ, and content."
+        },
+        "specifications-and-hardware": {
+          "description": "Architecture, specifications, and physical infrastructure are evidence."
+        },
+        "telemetry-dashboard": {
+          "description": "Domain signals and operational state demonstrate value."
+        },
+        "real-media-demonstration": {
+          "description": "Video or captured product behavior demonstrates capability."
+        },
+        "curated-selection": {
+          "description": "Transparent editorial criteria and maintained inclusion provide trust."
+        },
+        "artifact-provenance": {
+          "description": "Origin, maker, edition, date, material, and context establish object credibility."
+        },
+        "proprietary-product-render": {
+          "description": "Exclusive product imagery demonstrates form, material, finish, and distinguishing features."
+        },
+        "ecosystem-breadth": {
+          "description": "The range of compatible products, services, and routes demonstrates platform scale."
+        },
+        "contextual-task-simulation": {
+          "description": "Realistic requests, assistant responses, connected sources, and resulting actions demonstrate delegated work."
+        },
+        "quantified-service-performance": {
+          "description": "Retention, speed, placement durability, and delivery volume provide operational evidence for a human service."
+        },
+        "owned-community-media": {
+          "description": "Maintained podcasts, events, guides, and networks demonstrate active participation in the served domain."
+        },
+        "finished-output-spectrum": {
+          "description": "A broad set of realistic finished artifacts demonstrates expression range and product potential."
+        },
+        "human-capability-transformation": {
+          "description": "A staged human or product state change makes an abstract capability legible as a concrete outcome."
+        },
+        "transaction-flow-rehearsal": {
+          "description": "Selectable interface states let a prospective user rehearse a bounded financial task and judge effort, control and completion."
+        },
+        "cross-surface-product-proof": {
+          "description": "Mobile, web and extension states demonstrate that one product model remains available across different access surfaces."
+        },
+        "outcome-backed-case-study": {
+          "description": "Project scope, process, artifacts, testing, quantified outcomes and attributable feedback jointly establish service capability."
+        },
+        "environmental-skill-demonstration": {
+          "description": "The medium, rendered world, shaders and interactive objects directly demonstrate creative-development capability."
+        },
+        "curriculum-and-competency-evidence": {
+          "description": "Published topic structure, learning formats, assessment interaction, product screens and progress maps jointly demonstrate how education is organized and experienced."
+        },
+        "authored-visual-portfolio": {
+          "description": "Owned or commissioned visual artifacts, project context, credits and curated sequencing demonstrate taste and authorship while keeping the limits of delivery proof explicit."
+        }
+      },
+      "narrative_models": {
+        "trust-accumulation": {
+          "description": "Repeated proof layers lead to conversion."
+        },
+        "capability-stack": {
+          "description": "Taxonomy and specifications explain a complex product system."
+        },
+        "lifecycle-operating-loop": {
+          "description": "Story follows the natural lifecycle or recurring operating cycle."
+        },
+        "editorial-discovery-loop": {
+          "description": "Search, featured depth, taxonomy, recent entries, and editorial content reinforce discovery."
+        },
+        "portfolio-priority-sequence": {
+          "description": "Current launch priorities appear first; secondary products and exhaustive taxonomy follow later."
+        },
+        "problem-convergence-capability": {
+          "description": "Fragmented inputs are established first, then converged into one system before capabilities and commercial depth are shown."
+        },
+        "growth-ecosystem-proof": {
+          "description": "A shared growth metaphor moves from promise through measurable service outcomes into community authority and action."
+        },
+        "artifact-first-capability-tour": {
+          "description": "Finished outputs establish desire first, then outcome chapters explain capabilities and conversion routes."
+        },
+        "platform-breadth-to-human-transformation": {
+          "description": "Interface breadth establishes credibility before a human-centered transformation reframes the platform promise and returns to operational proof."
+        },
+        "action-verb-to-ecosystem": {
+          "description": "A small set of user actions establishes the mental model before product ecosystem, trust and conversion chapters expand it."
+        },
+        "intimidation-to-ecosystem-access": {
+          "description": "Friendly category reframing leads into task proof, cross-surface access, audience routes, ecosystem breadth and trust support."
+        },
+        "capability-to-case-depth": {
+          "description": "A fast capability and project index establishes breadth before routed cases provide detailed evidence and conversion confidence."
+        },
+        "spatial-biography-tour": {
+          "description": "A guided route through places and objects reveals identity, skills, education, experiments and external routes as sequential chapters."
+        },
+        "identity-string-chapter-sequence": {
+          "description": "Positions in a meaningful number, date, coordinate, code or formula route users through intentionally mapped content chapters."
+        },
+        "time-budget-to-competency": {
+          "description": "Explicit attention budgets progress from quick knowledge through deeper learning and retrieval practice into mapped competency growth."
+        },
+        "inflection-to-repeatable-system": {
+          "description": "A category-specific business inflection and recognizable buyer objections lead into a repeatable service method, measured outcomes, project evidence and qualified conversion."
+        },
+        "authority-to-authorship": {
+          "description": "Attributed external authority introduces the studio, then authored process, selected artifacts, creator identity and named testimony deepen trust before conversion."
+        }
+      },
+      "interaction_profiles": {
+        "media-rich-guided": {
+          "description": "Carousels, accordions, and real media guide a long-form story."
+        },
+        "expandable-taxonomy": {
+          "description": "Accordions expose a complex product or hardware family."
+        },
+        "live-status-command-center": {
+          "description": "Timed metrics, status changes, and persistent actions create operational presence."
+        },
+        "catalog-browse-and-reveal": {
+          "description": "Search, index rows, dossiers, and restrained reveals support deliberate browsing."
+        },
+        "static-launch-modules-with-media-gallery": {
+          "description": "Statically readable product campaigns are followed by a controlled horizontal media experience."
+        },
+        "scroll-synchronized-product-story": {
+          "description": "Sticky interface states and scroll progress reveal how a product handles a multi-step task while preserving a static fallback."
+        },
+        "ambient-canvas-editorial-scroll": {
+          "description": "A cinematic ambient hero gives way to statically readable editorial chapters, media cards, and persistent utility navigation."
+        },
+        "sticky-desktop-stacked-mobile-demo": {
+          "description": "Desktop uses a pinned state-driven demonstration while mobile serializes the same states into normal-flow chapters."
+        },
+        "scroll-aligned-transformation": {
+          "description": "Separately staged layers align during desktop scroll while mobile preserves the semantic final state as a simpler composite."
+        },
+        "sticky-action-spine-with-step-demo": {
+          "description": "Viewport-sticky action verbs establish the capability map before a selectable multi-step interface demonstration proves the task."
+        },
+        "poster-modules-with-horizontal-rails": {
+          "description": "Large outlined campaign modules alternate with product states, sliders and continuously moving ecosystem or conversion rails."
+        },
+        "kinetic-media-index-to-case": {
+          "description": "Timed hero states and a typographic project index provide rapid recognition, while selected routes open into long-form evidence cases."
+        },
+        "scroll-driven-camera-tour": {
+          "description": "Wheel or touch input advances a virtual camera through authored 3D chapters instead of scrolling a document."
+        },
+        "symbolic-index-to-poster-chapters": {
+          "description": "A compact symbolic index opens route-based full-viewport statements and artifacts linked by sequential next-chapter handoffs."
+        },
+        "scroll-staged-learning-expedition": {
+          "description": "Desktop scroll turns learning depths into colored mascot-led stages while mobile serializes the same semantic order into normal-flow modules."
+        },
+        "static-proof-led-service-funnel": {
+          "description": "A mostly static B2B service journey moves from proposition and delivery contract through practices, operating principles, buyer objections and routed case depth before conversion."
+        },
+        "static-interface-system-tour": {
+          "description": "Statically readable interface scenes, process diagrams, comparisons, pricing states and governed disclosures explain a multi-stage product without requiring a synchronized or cinematic runtime."
+        },
+        "editorial-photo-gallery-scroll": {
+          "description": "Timed or selected photographic hero states lead into statically readable editorial chapters, portfolio gateways and long artifact sequences with art-directed mobile crops."
+        }
+      }
+    }
+  },
+  "patterns": [
+    {
+      "id": "interface-as-background-hero",
+      "kind": "hero",
+      "rule": "Use product UI as the environmental hero scene so atmosphere and product proof are the same asset.",
+      "applies_when": [
+        "a real interface is visually legible",
+        "the product itself is a primary differentiator"
+      ],
+      "blocks_when": [
+        "only decorative mockups exist",
+        "interface detail creates privacy or compliance risk"
+      ],
+      "requires": [
+        "production-quality interface capture",
+        "readable foreground contrast"
+      ],
+      "variants": [
+        "full-bleed interface",
+        "cropped interface field",
+        "animated interface background"
+      ],
+      "source_sites": [
+        "slash-com",
+        "landearly-com"
+      ],
+      "evidence_count": 2,
+      "confidence": "medium",
+      "status": "supported",
+      "reviewed_at": "2026-07-19",
+      "related_rules": [
+        "classify-interface-hero-role"
+      ]
+    },
+    {
+      "id": "trust-ladder",
+      "kind": "page-architecture",
+      "rule": "Distribute distinct proof layers across the journey and place conversion after sufficient evidence.",
+      "applies_when": [
+        "purchase is trust-sensitive",
+        "multiple independent proof assets exist"
+      ],
+      "blocks_when": [
+        "proof is unverified",
+        "the page is too short for staged accumulation"
+      ],
+      "requires": [
+        "at least two credible proof types",
+        "claim-to-evidence mapping"
+      ],
+      "variants": [
+        "customer-metric-security ladder",
+        "technical-proof ladder",
+        "regulated-product ladder"
+      ],
+      "source_sites": [
+        "slash-com",
+        "pally-com",
+        "metajive-com",
+        "mameed-com",
+        "lbmsolution-com",
+        "ravenhealth-com",
+        "wizardly-co",
+        "techyscouts-com",
+        "landearly-com",
+        "alan-com",
+        "lemonade-com",
+        "hioscar-com",
+        "christianothstudio-com",
+        "safetywing-com",
+        "feather-insurance-com",
+        "orthodoxchristianity101-com"
+      ],
+      "evidence_count": 16,
+      "confidence": "high",
+      "status": "validated",
+      "reviewed_at": "2026-07-23",
+      "related_rules": [
+        "proof-assets-before-trust-heavy"
+      ]
+    },
+    {
+      "id": "unequal-media-mosaic",
+      "kind": "layout",
+      "rule": "Let card size and media treatment follow content importance and media type instead of enforcing uniform cards.",
+      "applies_when": [
+        "content hierarchy is genuinely uneven",
+        "assets have different aspect ratios or explanatory weight"
+      ],
+      "blocks_when": [
+        "all items have equal priority",
+        "responsive order cannot preserve hierarchy"
+      ],
+      "requires": [
+        "explicit priority ranking",
+        "responsive reading order"
+      ],
+      "variants": [
+        "editorial mosaic",
+        "dominant demo plus supporting cards",
+        "personal-portfolio priority mosaic"
+      ],
+      "source_sites": [
+        "slash-com",
+        "metajive-com",
+        "mameed-com",
+        "rectura-com",
+        "hioscar-com",
+        "christianothstudio-com",
+        "alanschaller-com",
+        "seanhalpin-xyz"
+      ],
+      "evidence_count": 8,
+      "confidence": "high",
+      "status": "validated",
+      "reviewed_at": "2026-07-21",
+      "related_rules": [
+        "content-priority-controls-card-equality",
+        "fixed-canvas-needs-mobile-recomposition"
+      ]
+    },
+    {
+      "id": "compact-metric-bridge",
+      "kind": "page-architecture",
+      "rule": "Use a short metric strip to reset rhythm and connect two dense narrative chapters.",
+      "applies_when": [
+        "verified metrics can be stated compactly",
+        "adjacent sections are visually heavy"
+      ],
+      "blocks_when": [
+        "metrics lack context or substantiation"
+      ],
+      "requires": [
+        "verified values",
+        "clear labels and source context"
+      ],
+      "variants": [
+        "single-row strip",
+        "three-metric bridge"
+      ],
+      "source_sites": [
+        "slash-com",
+        "itscraft-com"
+      ],
+      "evidence_count": 2,
+      "confidence": "medium",
+      "status": "supported",
+      "reviewed_at": "2026-07-16",
+      "related_rules": [
+        "time-bound-metrics-need-scope"
+      ]
+    },
+    {
+      "id": "dual-channel-typography",
+      "kind": "typography",
+      "rule": "Assign expressive type to brand promises and operational type to controls, data, and specifications.",
+      "applies_when": [
+        "brand and operational messages need different voices",
+        "hierarchy can be kept to clear roles"
+      ],
+      "blocks_when": [
+        "font budget is constrained",
+        "extra type roles reduce readability"
+      ],
+      "requires": [
+        "defined role map",
+        "licensed or compatible fonts"
+      ],
+      "variants": [
+        "sans plus mono",
+        "serif plus sans",
+        "condensed plus mono",
+        "display and text family pair"
+      ],
+      "source_sites": [
+        "lambda-ai",
+        "printclubsociety-com",
+        "apple-com",
+        "mameed-com",
+        "9870089044-com"
+      ],
+      "evidence_count": 5,
+      "confidence": "high",
+      "status": "validated",
+      "reviewed_at": "2026-07-15",
+      "related_rules": [
+        "separate-brand-operational-type",
+        "limit-font-roles"
+      ]
+    },
+    {
+      "id": "technical-shell-grid",
+      "kind": "layout",
+      "rule": "Use shared technical rails and dividers across header, body, and footer to make the page feel like one system.",
+      "applies_when": [
+        "product credibility is engineering-led",
+        "dense content benefits from common alignment"
+      ],
+      "blocks_when": [
+        "content is lifestyle-led or soft editorial",
+        "thin-line contrast fails accessibility"
+      ],
+      "requires": [
+        "consistent grid tokens",
+        "responsive rail behavior"
+      ],
+      "variants": [
+        "full-bleed rails",
+        "boxed module grid"
+      ],
+      "source_sites": [
+        "lambda-ai",
+        "lbmsolution-com"
+      ],
+      "evidence_count": 2,
+      "confidence": "medium",
+      "status": "supported",
+      "reviewed_at": "2026-07-17"
+    },
+    {
+      "id": "evidence-through-specifications",
+      "kind": "proof",
+      "rule": "Use architecture, specifications, and physical constraints as primary proof.",
+      "applies_when": [
+        "buyers can evaluate technical facts",
+        "specifications are current and verifiable"
+      ],
+      "blocks_when": [
+        "audience cannot interpret the facts",
+        "claims are aspirational"
+      ],
+      "requires": [
+        "verified specifications",
+        "plain-language interpretation"
+      ],
+      "variants": [
+        "spec table",
+        "architecture diagram",
+        "hardware detail"
+      ],
+      "source_sites": [
+        "lambda-ai",
+        "lbmsolution-com"
+      ],
+      "evidence_count": 2,
+      "confidence": "medium",
+      "status": "supported",
+      "reviewed_at": "2026-07-17"
+    },
+    {
+      "id": "polarity-switch-cta",
+      "kind": "conversion",
+      "rule": "Invert page polarity before the final action to create a clear conversion chapter.",
+      "applies_when": [
+        "the page has established a stable dominant shell",
+        "the final action deserves a rhythm break"
+      ],
+      "blocks_when": [
+        "inversion harms brand consistency or contrast",
+        "multiple competing final actions exist"
+      ],
+      "requires": [
+        "single primary conversion goal",
+        "accessible contrast"
+      ],
+      "variants": [
+        "light-on-dark to dark-on-light",
+        "accent field inversion"
+      ],
+      "source_sites": [
+        "lambda-ai",
+        "outlinkai-com",
+        "landearly-com"
+      ],
+      "evidence_count": 3,
+      "confidence": "high",
+      "status": "validated",
+      "reviewed_at": "2026-07-19"
+    },
+    {
+      "id": "performance-dashboard-as-proof",
+      "kind": "proof",
+      "rule": "Demonstrate value with realistic domain signals and operational states instead of generic analytics decoration.",
+      "applies_when": [
+        "product genuinely computes or tracks domain signals",
+        "representative demo data can be labeled"
+      ],
+      "blocks_when": [
+        "signals are fabricated",
+        "data implies medical or performance certainty without validation"
+      ],
+      "requires": [
+        "credible data model",
+        "clear demo labeling"
+      ],
+      "variants": [
+        "readiness panel",
+        "operational scorecard",
+        "progress dashboard"
+      ],
+      "source_sites": [
+        "elitehockeyhq-com",
+        "slush-app"
+      ],
+      "evidence_count": 2,
+      "confidence": "medium",
+      "status": "supported",
+      "reviewed_at": "2026-07-16",
+      "related_rules": [
+        "dashboard-requires-product-proof"
+      ]
+    },
+    {
+      "id": "low-media-category-native-design",
+      "kind": "visual-strategy",
+      "rule": "Build originality from domain language, signals, and workflow when bespoke photography is unavailable.",
+      "applies_when": [
+        "the domain has a rich operational vocabulary",
+        "real product states can carry the story"
+      ],
+      "blocks_when": [
+        "the domain signals are generic",
+        "the design becomes a themed dashboard"
+      ],
+      "requires": [
+        "domain research",
+        "authentic product states",
+        "strict anti-cliche review"
+      ],
+      "variants": [
+        "data-led",
+        "document-led",
+        "tool-led"
+      ],
+      "source_sites": [
+        "elitehockeyhq-com",
+        "lbmsolution-com"
+      ],
+      "evidence_count": 2,
+      "confidence": "medium",
+      "status": "supported",
+      "reviewed_at": "2026-07-17"
+    },
+    {
+      "id": "taxonomy-as-contents-page",
+      "kind": "navigation",
+      "rule": "Present categories as a readable editorial index with descriptors and current counts.",
+      "applies_when": [
+        "users browse conceptually",
+        "categories are mutually understandable and maintained"
+      ],
+      "blocks_when": [
+        "taxonomy is sparse or overlapping",
+        "counts are stale"
+      ],
+      "requires": [
+        "coverage audit",
+        "count integrity",
+        "empty-state policy"
+      ],
+      "variants": [
+        "numbered rows",
+        "chapter grid",
+        "annotated index"
+      ],
+      "source_sites": [
+        "printclubsociety-com",
+        "process-academy-org",
+        "orthodoxchristianity101-com"
+      ],
+      "evidence_count": 3,
+      "confidence": "medium",
+      "status": "supported",
+      "reviewed_at": "2026-07-17",
+      "related_rules": [
+        "filter-state-needs-result-semantics"
+      ]
+    },
+    {
+      "id": "dual-audience-marketplace-funnel",
+      "kind": "conversion",
+      "rule": "Separate demand-side discovery and supply-side acquisition into distinct conversion chapters.",
+      "applies_when": [
+        "the platform serves buyers/members and suppliers/operators"
+      ],
+      "blocks_when": [
+        "one audience is strategically irrelevant",
+        "paid placement compromises trust without disclosure"
+      ],
+      "requires": [
+        "audience-specific value",
+        "separate actions",
+        "governance for promotion"
+      ],
+      "variants": [
+        "collector then operator",
+        "buyer and seller paths",
+        "member and creator paths"
+      ],
+      "source_sites": [
+        "printclubsociety-com",
+        "itscraft-com"
+      ],
+      "evidence_count": 2,
+      "confidence": "medium",
+      "status": "supported",
+      "reviewed_at": "2026-07-16",
+      "related_rules": [
+        "two-sided-marketplace-needs-routing"
+      ]
+    },
+    {
+      "id": "scroll-staged-editorial-reveal",
+      "kind": "motion",
+      "rule": "Use restrained entry reveals to pace long editorial pages while preserving full static readability.",
+      "applies_when": [
+        "slow browsing supports the product meaning",
+        "content remains complete without animation"
+      ],
+      "blocks_when": [
+        "reveal reduces contrast",
+        "reduced-motion fallback is absent",
+        "users need rapid scanning"
+      ],
+      "requires": [
+        "static fallback",
+        "reduced-motion rule",
+        "contrast validation"
+      ],
+      "variants": [
+        "opacity and translate",
+        "image frame assembly",
+        "row cascade"
+      ],
+      "source_sites": [
+        "printclubsociety-com",
+        "outlinkai-com",
+        "landearly-com"
+      ],
+      "evidence_count": 3,
+      "confidence": "high",
+      "status": "validated",
+      "reviewed_at": "2026-07-19"
+    },
+    {
+      "id": "campaign-module-protocol",
+      "kind": "design-system",
+      "rule": "Allow campaign-specific art direction only inside a stable hierarchy, spacing, CTA, and responsive contract.",
+      "applies_when": [
+        "a homepage must represent several distinct products, campaigns or client projects",
+        "campaign identity matters but parent-brand coherence must remain high"
+      ],
+      "blocks_when": [
+        "each campaign needs a different interaction model",
+        "exceptions cannot be expressed as governed variants"
+      ],
+      "requires": [
+        "shared semantic component roles",
+        "documented light and dark variants",
+        "responsive crop QA"
+      ],
+      "variants": [
+        "full-width priority module",
+        "half-width secondary module",
+        "light and dark polarity"
+      ],
+      "source_sites": [
+        "apple-com",
+        "clickup-com",
+        "jeton-com",
+        "slush-app",
+        "rectura-com"
+      ],
+      "evidence_count": 5,
+      "confidence": "high",
+      "status": "validated",
+      "reviewed_at": "2026-07-18",
+      "related_rules": [
+        "portfolio-needs-module-governance"
+      ]
+    },
+    {
+      "id": "portfolio-promo-grid",
+      "kind": "layout",
+      "rule": "Represent secondary portfolio items as campaign modules rather than reducing them to uniform catalog cards.",
+      "applies_when": [
+        "products, campaigns or client projects need separate positioning",
+        "the portfolio has clear priority tiers"
+      ],
+      "blocks_when": [
+        "users primarily need price or specification comparison",
+        "media production cannot support each module"
+      ],
+      "requires": [
+        "portfolio priority map",
+        "shared module protocol",
+        "single-column mobile order"
+      ],
+      "variants": [
+        "two-column campaign grid",
+        "asymmetric priority grid"
+      ],
+      "source_sites": [
+        "apple-com",
+        "rectura-com",
+        "seanhalpin-xyz"
+      ],
+      "evidence_count": 3,
+      "confidence": "medium",
+      "status": "supported",
+      "reviewed_at": "2026-07-24"
+    },
+    {
+      "id": "compliance-as-structural-layer",
+      "kind": "content-architecture",
+      "rule": "Design commercial qualifications and legal conditions as a readable page chapter tied to the claims they constrain.",
+      "applies_when": [
+        "offers, credits, financing, subscriptions, or eligibility claims exist"
+      ],
+      "blocks_when": [
+        "small print is used to rescue a misleading primary claim"
+      ],
+      "requires": [
+        "claim-to-condition mapping",
+        "readability audit",
+        "legal content owner"
+      ],
+      "variants": [
+        "numbered offer footnotes",
+        "eligibility chapter"
+      ],
+      "source_sites": [
+        "apple-com",
+        "lemonade-com",
+        "hioscar-com",
+        "safetywing-com",
+        "feather-insurance-com"
+      ],
+      "evidence_count": 5,
+      "confidence": "high",
+      "status": "validated",
+      "reviewed_at": "2026-07-23"
+    },
+    {
+      "id": "semantic-metaphor-system",
+      "kind": "visual-strategy",
+      "rule": "Derive copy, imagery, palette, motion, and page transitions from one metaphor that explains how the product or service creates value.",
+      "applies_when": [
+        "a real product mechanism can be expressed spatially, materially, or narratively",
+        "the metaphor remains understandable without brand slogans"
+      ],
+      "blocks_when": [
+        "the metaphor is only a decorative theme",
+        "literal treatment overwhelms usability or proof"
+      ],
+      "requires": [
+        "named product mechanism",
+        "mapping from metaphor to at least three system layers",
+        "anti-cliche review"
+      ],
+      "variants": [
+        "context threads converging into action",
+        "cultivation and growth ecosystem",
+        "navigation or transformation journey"
+      ],
+      "source_sites": [
+        "pally-com",
+        "itscraft-com",
+        "maximeguillon-com",
+        "mameed-com"
+      ],
+      "evidence_count": 4,
+      "confidence": "high",
+      "status": "validated",
+      "reviewed_at": "2026-07-17",
+      "related_rules": [
+        "metaphor-must-map-to-product-mechanism"
+      ]
+    },
+    {
+      "id": "playful-risk-reframing",
+      "kind": "visual-strategy",
+      "rule": "Use friendly material, illustration, and language to lower intimidation in a high-friction category while keeping risk, control, failure, and verification evidence explicit.",
+      "applies_when": [
+        "category fear or technical language blocks initial comprehension",
+        "real control and risk evidence exists"
+      ],
+      "blocks_when": [
+        "playfulness trivializes financial, safety, health, or legal consequences",
+        "illustration replaces proof or disclosure"
+      ],
+      "requires": [
+        "named user fear or friction",
+        "real product states",
+        "plain-language risk and control explanation",
+        "direct route to technical evidence"
+      ],
+      "variants": [
+        "comic consumer finance",
+        "friendly security onboarding",
+        "playful technical education"
+      ],
+      "source_sites": [
+        "slush-app",
+        "alan-com",
+        "lemonade-com"
+      ],
+      "evidence_count": 3,
+      "confidence": "high",
+      "status": "validated",
+      "reviewed_at": "2026-07-20",
+      "related_rules": [
+        "playfulness-must-not-obscure-risk"
+      ]
+    },
+    {
+      "id": "case-study-evidence-stack",
+      "kind": "proof",
+      "rule": "Structure a service case as decision context, role and scope, process, artifacts, validation, outcomes and attributable feedback so aesthetic work becomes business evidence.",
+      "applies_when": [
+        "a service provider must prove delivery capability",
+        "project evidence can be published with permission"
+      ],
+      "blocks_when": [
+        "metrics, roles or client relationships cannot be verified",
+        "case content is assembled from inconsistent project records"
+      ],
+      "requires": [
+        "named problem and audience",
+        "specific role, services and deliverables",
+        "artifact evidence",
+        "scoped outcome or explicit unknown",
+        "client and metric integrity audit"
+      ],
+      "variants": [
+        "enterprise transformation case",
+        "launch and optimization case",
+        "design-system and product case"
+      ],
+      "source_sites": [
+        "metajive-com",
+        "lbmsolution-com",
+        "ravenhealth-com",
+        "wizardly-co"
+      ],
+      "evidence_count": 4,
+      "confidence": "high",
+      "status": "validated",
+      "reviewed_at": "2026-07-17",
+      "related_rules": [
+        "case-study-proof-needs-content-integrity",
+        "service-outcomes-need-attribution-boundary"
+      ]
+    },
+    {
+      "id": "shared-object-chapter-continuity",
+      "kind": "experiential-narrative",
+      "rule": "Carry one owned object or material through several consecutive chapters so visual continuity proves that the sections belong to one causal story rather than a stack of unrelated modules.",
+      "applies_when": [
+        "one object can represent a real mechanism, biography, or transformation",
+        "each chapter changes the object's meaning or context"
+      ],
+      "blocks_when": [
+        "the object is generic decoration",
+        "layering obscures text, actions, or responsive reading order",
+        "the static state cannot preserve chapter meaning"
+      ],
+      "requires": [
+        "owned or licensed source asset",
+        "chapter-to-object state map",
+        "semantic normal-flow reading order",
+        "responsive crops and safe areas",
+        "reduced-motion static state"
+      ],
+      "variants": [
+        "tree across growth chapters",
+        "product object across lifecycle stages",
+        "material transformation across capability chapters"
+      ],
+      "source_sites": [
+        "mameed-com",
+        "wizardly-co"
+      ],
+      "evidence_count": 2,
+      "confidence": "medium",
+      "status": "supported",
+      "reviewed_at": "2026-07-17",
+      "related_rules": [
+        "metaphor-must-map-to-product-mechanism",
+        "scroll-reveal-requires-static-fallback"
+      ]
+    },
+    {
+      "id": "mascot-guided-exploration-system",
+      "kind": "visual-narrative",
+      "rule": "Reuse an owned character as a guide across promise, explanation, product proof and conversion while changing its pose and context to match the active chapter.",
+      "applies_when": [
+        "a complex or intimidating domain benefits from friendly guidance",
+        "the character can support several distinct semantic roles"
+      ],
+      "blocks_when": [
+        "the mascot is stock decoration",
+        "character production is available only for the hero",
+        "the character replaces curriculum, product or outcome proof"
+      ],
+      "requires": [
+        "owned or licensed character system",
+        "chapter-to-role map",
+        "pose and responsive crop library",
+        "decorative alt-text policy",
+        "proof that remains complete without the mascot"
+      ],
+      "variants": [
+        "astronaut through a learning expedition",
+        "guide through a service journey",
+        "companion through onboarding and progress"
+      ],
+      "source_sites": [
+        "process-academy-org",
+        "alan-com"
+      ],
+      "evidence_count": 2,
+      "confidence": "medium",
+      "status": "supported",
+      "reviewed_at": "2026-07-20",
+      "related_rules": [
+        "playfulness-must-not-obscure-risk"
+      ]
+    },
+    {
+      "id": "guardrail-first-autonomy-story",
+      "kind": "page-architecture",
+      "rule": "Explain an autonomous product as a governed operating system: user-set strategy and limits, a finite action loop, per-stage interface evidence, approval or escalation states, integrations, review surfaces, and explicit safety constraints.",
+      "applies_when": [
+        "an AI or automation product performs several consequential actions continuously or across external systems",
+        "users must understand what the system does alone, what waits for them, and how work is reviewed"
+      ],
+      "blocks_when": [
+        "permission, failure, approval, escalation, or stop states cannot be explained",
+        "the public workflow is simulated but presented as live evidence",
+        "the product promise depends on an automation depth the actual handoff does not provide"
+      ],
+      "requires": [
+        "actor-permission-action-evidence-escalation-result-failure map",
+        "finite and named action loop",
+        "guardrail and override interface states",
+        "review, digest, log, or audit surface",
+        "labelled live, sample, simulated, and static evidence states",
+        "mobile and reduced-motion static reading order"
+      ],
+      "variants": [
+        "delegated outreach loop",
+        "agentic operations workflow",
+        "continuous monitoring and approval system"
+      ],
+      "source_sites": [
+        "outlinkai-com",
+        "landearly-com"
+      ],
+      "evidence_count": 2,
+      "confidence": "medium",
+      "status": "supported",
+      "reviewed_at": "2026-07-19",
+      "related_rules": [
+        "ai-autonomy-needs-action-evidence",
+        "live-looking-product-evidence-needs-state-disclosure",
+        "automation-label-must-match-human-boundary"
+      ]
+    }
+  ],
+  "decision_rules": [
+    {
+      "id": "proof-assets-before-trust-heavy",
+      "rule": "Allow a trust-heavy direction only after inventorying real proof assets.",
+      "applies_when": [
+        "trust materially affects conversion"
+      ],
+      "blocks_when": [
+        "proof assets are absent or unverified"
+      ],
+      "source_sites": [
+        "slash-com",
+        "pally-com",
+        "itscraft-com",
+        "lbmsolution-com",
+        "ravenhealth-com",
+        "wizardly-co",
+        "techyscouts-com",
+        "rectura-com",
+        "outlinkai-com",
+        "alan-com",
+        "christianothstudio-com",
+        "alanschaller-com",
+        "reikowakai-com",
+        "safetywing-com",
+        "feather-insurance-com",
+        "genki-world",
+        "nikolaradeski-com",
+        "orthodoxchristianity101-com"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "Test whether claims map to at least two independent evidence types.",
+      "related_patterns": [
+        "trust-ladder"
+      ]
+    },
+    {
+      "id": "budget-media-production",
+      "rule": "Score media-production and maintenance cost before selecting a media-rich direction.",
+      "applies_when": [
+        "video, canvas, 3D, or bespoke product capture is proposed"
+      ],
+      "blocks_when": [
+        "budget or content pipeline cannot sustain it"
+      ],
+      "source_sites": [
+        "slash-com",
+        "lambda-ai",
+        "apple-com",
+        "itscraft-com",
+        "biosites-com",
+        "wizardly-co",
+        "techyscouts-com",
+        "christianothstudio-com",
+        "feastables-com"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "Record production owner, fallback, and recurring update cost."
+    },
+    {
+      "id": "classify-interface-hero-role",
+      "rule": "Classify the product interface as isolated mockup, split visual, or environmental background before composing the hero.",
+      "applies_when": [
+        "a product UI asset exists"
+      ],
+      "blocks_when": [
+        "no legible or safe interface capture exists"
+      ],
+      "source_sites": [
+        "slash-com",
+        "jeton-com",
+        "outlinkai-com"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "Verify hierarchy and readability at desktop and mobile.",
+      "related_patterns": [
+        "interface-as-background-hero"
+      ]
+    },
+    {
+      "id": "complex-motion-requires-fallback",
+      "rule": "Complex canvas, Rive, WebGL, or video behavior requires failure, reduced-motion, and low-power fallbacks.",
+      "applies_when": [
+        "runtime-heavy motion is selected"
+      ],
+      "blocks_when": [
+        "fallback cannot preserve the message"
+      ],
+      "source_sites": [
+        "slash-com",
+        "lambda-ai",
+        "itscraft-com",
+        "biosites-com",
+        "clickup-com",
+        "jeton-com",
+        "slush-app",
+        "mameed-com",
+        "techyscouts-com",
+        "seanhalpin-xyz",
+        "diegosevilla-dev",
+        "zainarts-framer-website"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "Disable motion and confirm the page still communicates the same evidence.",
+      "related_patterns": [
+        "interactive-transaction-rehearsal"
+      ]
+    },
+    {
+      "id": "section-evidence-over-full-page",
+      "rule": "Use named section screenshots as primary evidence when fixed or canvas layers make full-page captures unreliable.",
+      "applies_when": [
+        "fixed, sticky, canvas, or lazy media exists"
+      ],
+      "blocks_when": [
+        "a verified full-page capture is demonstrably accurate"
+      ],
+      "source_sites": [
+        "slash-com",
+        "lambda-ai",
+        "apple-com",
+        "pally-com",
+        "itscraft-com",
+        "biosites-com",
+        "clickup-com",
+        "techyscouts-com",
+        "rectura-com",
+        "outlinkai-com",
+        "alan-com",
+        "safetywing-com",
+        "minrims-com"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "Compare section captures with live viewport states."
+    },
+    {
+      "id": "score-evidence-accessibility-cost",
+      "rule": "Direction scoring must include evidence readiness, accessibility risk, implementation cost, and maintenance cost.",
+      "applies_when": [
+        "comparing design directions"
+      ],
+      "blocks_when": [],
+      "source_sites": [
+        "slash-com",
+        "pally-com",
+        "itscraft-com",
+        "biosites-com",
+        "lbmsolution-com",
+        "ravenhealth-com",
+        "wizardly-co",
+        "techyscouts-com",
+        "rectura-com",
+        "outlinkai-com",
+        "alan-com"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "No direction may win on visual impact alone."
+    },
+    {
+      "id": "category-signals-before-style",
+      "rule": "Identify authentic category signals and proof modes before selecting decorative style.",
+      "applies_when": [
+        "starting a new design direction"
+      ],
+      "blocks_when": [
+        "category cues are based only on competitor mimicry"
+      ],
+      "source_sites": [
+        "lambda-ai",
+        "elitehockeyhq-com",
+        "apple-com",
+        "pally-com",
+        "itscraft-com",
+        "biosites-com",
+        "clickup-com",
+        "process-academy-org",
+        "lbmsolution-com",
+        "ravenhealth-com",
+        "wizardly-co",
+        "techyscouts-com",
+        "rectura-com",
+        "outlinkai-com",
+        "alan-com",
+        "hioscar-com",
+        "christianothstudio-com",
+        "reikowakai-com",
+        "safetywing-com",
+        "feather-insurance-com",
+        "genki-world",
+        "minrims-com"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "List signals, their evidence, and which user decision they support.",
+      "related_patterns": [
+        "inflection-point-to-repeatable-service-loop"
+      ]
+    },
+    {
+      "id": "separate-brand-operational-type",
+      "rule": "Assign explicit brand, body, UI, data, and accent typography roles; merge roles that do not justify a separate font.",
+      "applies_when": [
+        "multiple communication modes exist"
+      ],
+      "blocks_when": [
+        "font budget or readability cannot support separation"
+      ],
+      "source_sites": [
+        "lambda-ai",
+        "elitehockeyhq-com",
+        "apple-com"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "Every family must have a named role and fallback.",
+      "related_patterns": [
+        "dual-channel-typography"
+      ]
+    },
+    {
+      "id": "dashboard-requires-product-proof",
+      "rule": "Dashboard-led directions require credible product-native data and states.",
+      "applies_when": [
+        "operational monitoring is central to value"
+      ],
+      "blocks_when": [
+        "metrics are fabricated or purely decorative"
+      ],
+      "source_sites": [
+        "elitehockeyhq-com",
+        "safetywing-com",
+        "slush-app"
+      ],
+      "confidence": "medium",
+      "status": "supported",
+      "validation": "Label demo data and validate state semantics.",
+      "related_patterns": [
+        "performance-dashboard-as-proof",
+        "competency-map-as-progress-proof"
+      ]
+    },
+    {
+      "id": "social-proof-completeness",
+      "rule": "Omit social proof rather than ship a prominent placeholder or implied endorsement.",
+      "applies_when": [
+        "testimonials, customer labels, or affiliations are shown"
+      ],
+      "blocks_when": [
+        "permission, context, or real content is missing"
+      ],
+      "source_sites": [
+        "elitehockeyhq-com",
+        "pally-com",
+        "jeton-com",
+        "slush-app",
+        "lbmsolution-com",
+        "ravenhealth-com",
+        "outlinkai-com",
+        "landearly-com",
+        "alan-com",
+        "lemonade-com",
+        "hioscar-com",
+        "safetywing-com",
+        "nikolaradeski-com"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "Verify source, permission, and exact claim for every proof item."
+    },
+    {
+      "id": "audit-design-system-drift",
+      "rule": "Run a coherence audit for legacy sections, typography roles, spacing, cards, and CTA behavior.",
+      "applies_when": [
+        "pages combine old and new modules"
+      ],
+      "blocks_when": [],
+      "source_sites": [
+        "elitehockeyhq-com",
+        "apple-com",
+        "pally-com",
+        "itscraft-com",
+        "biosites-com",
+        "clickup-com",
+        "rectura-com"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "Flag every token or component family that changes without semantic reason."
+    },
+    {
+      "id": "limit-font-roles",
+      "rule": "Limit typography to roles that produce measurable hierarchy or semantic value.",
+      "applies_when": [
+        "more than three families or five roles are proposed"
+      ],
+      "blocks_when": [
+        "each additional role is not justified"
+      ],
+      "source_sites": [
+        "elitehockeyhq-com",
+        "lambda-ai",
+        "apple-com",
+        "pally-com",
+        "itscraft-com",
+        "biosites-com",
+        "clickup-com",
+        "rectura-com"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "Remove each extra family in turn and retain it only if meaning degrades.",
+      "related_patterns": [
+        "dual-channel-typography",
+        "poster-card-ecosystem"
+      ]
+    },
+    {
+      "id": "sticky-cta-safety",
+      "rule": "A sticky CTA must have an activation rationale, safe area, mobile overlay test, and action-competition check.",
+      "applies_when": [
+        "persistent conversion UI is proposed"
+      ],
+      "blocks_when": [
+        "it covers content or competes with another primary action"
+      ],
+      "source_sites": [
+        "elitehockeyhq-com",
+        "jeton-com",
+        "slush-app",
+        "rectura-com",
+        "lemonade-com",
+        "feastables-com"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "Test top, middle, form, modal, keyboard, and mobile states."
+    },
+    {
+      "id": "labels-are-not-proof",
+      "rule": "Client, league, partner, or certification labels are not proof without verified relationship context.",
+      "applies_when": [
+        "logo walls or affiliation rails are proposed"
+      ],
+      "blocks_when": [
+        "relationship cannot be substantiated"
+      ],
+      "source_sites": [
+        "elitehockeyhq-com",
+        "slash-com",
+        "biosites-com",
+        "clickup-com",
+        "slush-app",
+        "mameed-com",
+        "9870089044-com",
+        "process-academy-org",
+        "lbmsolution-com",
+        "ravenhealth-com",
+        "wizardly-co",
+        "techyscouts-com",
+        "christianothstudio-com",
+        "rectura-com",
+        "outlinkai-com"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "Store the relationship type and supporting source."
+    },
+    {
+      "id": "score-originality-and-coherence-separately",
+      "rule": "Score visual originality separately from system coherence.",
+      "applies_when": [
+        "evaluating a direction or reference"
+      ],
+      "blocks_when": [],
+      "source_sites": [
+        "elitehockeyhq-com",
+        "apple-com",
+        "pally-com",
+        "itscraft-com",
+        "biosites-com",
+        "clickup-com",
+        "mameed-com",
+        "9870089044-com",
+        "wizardly-co",
+        "techyscouts-com",
+        "rectura-com",
+        "outlinkai-com"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "A high originality score cannot mask legacy drift or inconsistent rules."
+    },
+    {
+      "id": "two-sided-marketplace-needs-routing",
+      "rule": "Two-sided products must route demand-side and supply-side audiences through distinct promises and actions.",
+      "applies_when": [
+        "buyers/members and suppliers/operators share one page"
+      ],
+      "blocks_when": [
+        "one CTA obscures audience intent"
+      ],
+      "source_sites": [
+        "printclubsociety-com",
+        "itscraft-com"
+      ],
+      "confidence": "medium",
+      "status": "supported",
+      "validation": "Trace both journeys from entry to conversion and compare conflicts.",
+      "related_patterns": [
+        "dual-audience-marketplace-funnel"
+      ]
+    },
+    {
+      "id": "editorial-freshness-check",
+      "rule": "Editorial interfaces must verify that issue labels, dates, latest content, and seasonal framing are current.",
+      "applies_when": [
+        "the page claims a current dispatch, issue, or recent feed"
+      ],
+      "blocks_when": [
+        "content operations cannot maintain the cadence"
+      ],
+      "source_sites": [
+        "printclubsociety-com",
+        "itscraft-com",
+        "process-academy-org"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "Compare captured date with every current/latest label."
+    },
+    {
+      "id": "scroll-reveal-requires-static-fallback",
+      "rule": "Scroll reveals and marquees require reduced-motion behavior and a fully readable static state.",
+      "applies_when": [
+        "motion is used for editorial pacing"
+      ],
+      "blocks_when": [
+        "opacity or transforms hide content without a fallback"
+      ],
+      "source_sites": [
+        "printclubsociety-com",
+        "pally-com",
+        "itscraft-com",
+        "biosites-com",
+        "clickup-com",
+        "maximeguillon-com",
+        "mameed-com",
+        "process-academy-org",
+        "lbmsolution-com",
+        "ravenhealth-com",
+        "wizardly-co",
+        "techyscouts-com",
+        "outlinkai-com",
+        "feastables-com",
+        "diegosevilla-dev",
+        "orthodoxchristianity101-com"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "Emulate reduced motion and verify contrast and completeness.",
+      "related_patterns": [
+        "shared-object-chapter-continuity"
+      ]
+    },
+    {
+      "id": "portfolio-needs-module-governance",
+      "rule": "Multi-product homepages need a shared semantic module contract before campaign-specific variants are designed.",
+      "applies_when": [
+        "several products or offers compete on one homepage"
+      ],
+      "blocks_when": [
+        "variants cannot share hierarchy, spacing, CTA, and responsive rules"
+      ],
+      "source_sites": [
+        "apple-com",
+        "clickup-com",
+        "slush-app"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "Audit every campaign against one role map and document each exception.",
+      "related_patterns": [
+        "campaign-module-protocol",
+        "poster-card-ecosystem"
+      ]
+    },
+    {
+      "id": "autoplay-media-needs-control",
+      "rule": "Autoplay galleries require an accessible pause or stop control and verified reduced-motion behavior.",
+      "applies_when": [
+        "media advances without direct user action"
+      ],
+      "blocks_when": [
+        "the control state or static alternative cannot be verified"
+      ],
+      "source_sites": [
+        "apple-com",
+        "itscraft-com",
+        "biosites-com",
+        "ravenhealth-com",
+        "wizardly-co",
+        "techyscouts-com",
+        "christianothstudio-com",
+        "alanschaller-com",
+        "casamami-co",
+        "diegosevilla-dev",
+        "mikafekadu-com",
+        "zainarts-framer-website",
+        "nikolaradeski-com"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "Test keyboard activation, state naming, focus retention, reduced motion, and content completeness."
+    },
+    {
+      "id": "legal-conditions-are-content-architecture",
+      "rule": "Treat eligibility, pricing, financing, subscription, and offer conditions as governed content architecture.",
+      "applies_when": [
+        "primary claims depend on qualifications"
+      ],
+      "blocks_when": [
+        "small print contradicts or rescues the headline claim"
+      ],
+      "source_sites": [
+        "apple-com",
+        "jeton-com",
+        "ravenhealth-com",
+        "outlinkai-com",
+        "alan-com",
+        "lemonade-com",
+        "hioscar-com",
+        "safetywing-com",
+        "feather-insurance-com",
+        "genki-world"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "Build one governed promise matrix across homepage, feature routes, FAQ, pricing, runtime behavior, trust, privacy and terms; reconcile eligibility, billing cadence, renewal, cancellation, automation depth, review responsibility and data inventory before publication."
+    },
+    {
+      "id": "ai-autonomy-needs-action-evidence",
+      "rule": "AI autonomy claims must show the request, permission boundary, evidence source, and resulting action or state.",
+      "applies_when": [
+        "an assistant claims to act across user tools or replace delegated labor"
+      ],
+      "blocks_when": [
+        "examples are purely simulated or hide approval and failure boundaries"
+      ],
+      "source_sites": [
+        "pally-com",
+        "outlinkai-com",
+        "landearly-com"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "Trace one promoted task from user intent through source access, approval, action, and verifiable result.",
+      "related_patterns": [
+        "guardrail-first-autonomy-story"
+      ]
+    },
+    {
+      "id": "long-mobile-story-needs-wayfinding",
+      "rule": "A long mobile product story needs persistent wayfinding, progress, skip routes, or sufficiently frequent local navigation.",
+      "applies_when": [
+        "the mobile page is long and desktop section navigation is removed"
+      ],
+      "blocks_when": [
+        "users cannot reach pricing, proof, or FAQ without extensive linear scrolling"
+      ],
+      "source_sites": [
+        "pally-com",
+        "itscraft-com",
+        "biosites-com",
+        "clickup-com",
+        "slush-app",
+        "maximeguillon-com",
+        "mameed-com",
+        "9870089044-com",
+        "process-academy-org",
+        "lbmsolution-com",
+        "ravenhealth-com",
+        "wizardly-co",
+        "techyscouts-com",
+        "rectura-com",
+        "christianothstudio-com",
+        "outlinkai-com",
+        "alan-com"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "Measure routes to primary sections on mobile and verify keyboard, screen-reader, and touch access."
+    },
+    {
+      "id": "metaphor-must-map-to-product-mechanism",
+      "rule": "Select a unifying metaphor only when it maps to the real value mechanism and can govern copy, media, palette, and motion without obscuring proof.",
+      "applies_when": [
+        "a distinctive visual or narrative metaphor is proposed"
+      ],
+      "blocks_when": [
+        "the metaphor is a category cliche or decorative theme with no product mapping"
+      ],
+      "source_sites": [
+        "pally-com",
+        "itscraft-com",
+        "clickup-com",
+        "maximeguillon-com",
+        "mameed-com"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "Name the product mechanism, map the metaphor to at least three system layers, then remove brand copy and test whether the mapping remains legible.",
+      "related_patterns": [
+        "semantic-metaphor-system",
+        "shared-object-chapter-continuity"
+      ]
+    },
+    {
+      "id": "time-bound-metrics-need-scope",
+      "rule": "Time-bound and precise performance metrics require a visible period, definition, and source or methodology before they can raise trust confidence.",
+      "applies_when": [
+        "a page uses percentages, durations, benchmark comparisons, or phrases such as this year"
+      ],
+      "blocks_when": [
+        "the reporting period or calculation basis is absent"
+      ],
+      "source_sites": [
+        "itscraft-com",
+        "metajive-com",
+        "lbmsolution-com",
+        "ravenhealth-com",
+        "wizardly-co",
+        "techyscouts-com",
+        "outlinkai-com",
+        "alan-com",
+        "lemonade-com",
+        "hioscar-com",
+        "christianothstudio-com",
+        "safetywing-com",
+        "nikolaradeski-com"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "For each metric, record the period, denominator, comparison baseline, owner, and last-reviewed date.",
+      "related_patterns": [
+        "compact-metric-bridge"
+      ]
+    },
+    {
+      "id": "community-proof-needs-relevance",
+      "rule": "Owned community programs count as proof only when their participants, cadence, outputs, and relation to the core service are explicit and current.",
+      "applies_when": [
+        "podcasts, events, networks, reports, or guides are used to establish authority"
+      ],
+      "blocks_when": [
+        "content is stale, vanity-led, or disconnected from service outcomes"
+      ],
+      "source_sites": [
+        "itscraft-com",
+        "process-academy-org"
+      ],
+      "confidence": "medium",
+      "status": "supported",
+      "validation": "Map every community program to a user decision, current evidence, content owner, and update cadence.",
+      "related_patterns": [
+        "community-program-as-domain-authority"
+      ]
+    },
+    {
+      "id": "closed-overlay-content-must-be-inert",
+      "rule": "Closed menus, drawers, and modal forms must be removed from focus and the accessibility tree until they are opened.",
+      "applies_when": [
+        "interactive overlay content remains mounted while visually closed"
+      ],
+      "blocks_when": [
+        "pointer-events or opacity are the only closed-state controls"
+      ],
+      "source_sites": [
+        "itscraft-com",
+        "jeton-com",
+        "metajive-com",
+        "process-academy-org",
+        "lbmsolution-com",
+        "wizardly-co",
+        "techyscouts-com",
+        "rectura-com",
+        "christianothstudio-com",
+        "seanhalpin-xyz",
+        "casamami-co",
+        "nikolaradeski-com",
+        "orthodoxchristianity101-com"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "Inspect the closed accessibility tree, tab order, aria-hidden or inert state, then verify focus restoration after closing."
+    },
+    {
+      "id": "choose-output-or-interface-proof",
+      "rule": "Choose output-first proof when users judge expressive potential; choose interface-first proof when workflow, control, or operational state drives the decision.",
+      "applies_when": [
+        "a product both creates artifacts and provides a working interface"
+      ],
+      "blocks_when": [
+        "the selected proof mode hides the user's primary adoption risk"
+      ],
+      "source_sites": [
+        "slash-com",
+        "pally-com",
+        "biosites-com"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "Name the primary user decision, compare output and interface evidence, and verify that the selected mode resolves the larger adoption uncertainty.",
+      "related_patterns": [
+        "output-first-product-proof"
+      ]
+    },
+    {
+      "id": "scale-claim-needs-count-source",
+      "rule": "Adoption claims such as millions, leading, or most trusted require a precise count or bounded definition, period, and source.",
+      "applies_when": [
+        "scale language is used as conversion proof"
+      ],
+      "blocks_when": [
+        "the claim cannot be independently scoped or reviewed"
+      ],
+      "source_sites": [
+        "biosites-com",
+        "clickup-com",
+        "jeton-com",
+        "slush-app",
+        "lbmsolution-com",
+        "ravenhealth-com",
+        "wizardly-co",
+        "techyscouts-com",
+        "rectura-com",
+        "orthodoxchristianity101-com"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "Record the counted entity, value or range, reporting date, source owner, and public evidence route."
+    },
+    {
+      "id": "carousel-clones-must-be-inert",
+      "rule": "Cloned slides used to create an infinite carousel must be hidden from assistive technology and removed from keyboard order.",
+      "applies_when": [
+        "visual continuity is implemented by duplicating interactive slides"
+      ],
+      "blocks_when": [
+        "users encounter repeated content or duplicate actions in the accessibility tree"
+      ],
+      "source_sites": [
+        "biosites-com",
+        "slush-app",
+        "metajive-com",
+        "process-academy-org",
+        "ravenhealth-com",
+        "rectura-com"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "Compare unique visual items with accessibility-tree items and tab stops; only one semantic copy of each item may remain."
+    },
+    {
+      "id": "localized-document-needs-language",
+      "rule": "Every localized page must declare the matching document language and update it when locale changes.",
+      "applies_when": [
+        "page content is localized or language can change"
+      ],
+      "blocks_when": [
+        "the document language is empty, stale, or mismatched"
+      ],
+      "source_sites": [
+        "biosites-com",
+        "clickup-com",
+        "process-academy-org"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "Compare visible locale with the html lang value and screen-reader pronunciation for every supported language."
+    },
+    {
+      "id": "faq-controls-need-button-semantics",
+      "rule": "Expandable FAQ questions must be keyboard-operable buttons with an explicit expanded state and controlled answer panel.",
+      "applies_when": [
+        "answers expand or collapse in place"
+      ],
+      "blocks_when": [
+        "generic rows, headings, dt, or dd elements receive click behavior without control semantics"
+      ],
+      "source_sites": [
+        "pally-com",
+        "biosites-com",
+        "feastables-com"
+      ],
+      "confidence": "medium",
+      "status": "supported",
+      "validation": "Verify button role, accessible name, aria-expanded, aria-controls, keyboard activation, focus visibility, and answer relationship."
+    },
+    {
+      "id": "playfulness-must-not-obscure-risk",
+      "rule": "A playful direction in a high-stakes category must make risk, user control, failure states, and verification routes at least as legible as the friendly promise.",
+      "applies_when": [
+        "illustration, humor, mascots, or game-like material is used for finance, health, safety, legal, or security products"
+      ],
+      "blocks_when": [
+        "visual friendliness minimizes consequences or replaces evidence"
+      ],
+      "source_sites": [
+        "slush-app",
+        "alan-com",
+        "lemonade-com"
+      ],
+      "confidence": "medium",
+      "status": "supported",
+      "validation": "List the top user risks, locate the control and evidence for each, then test whether they remain discoverable without the playful media or brand copy.",
+      "related_patterns": [
+        "playful-risk-reframing",
+        "mascot-guided-exploration-system"
+      ]
+    },
+    {
+      "id": "mobile-persistent-nav-needs-compact-state",
+      "rule": "Persistent mobile navigation must default to a compact resting state, expose its expanded state semantically, reserve safe area, and never cover the active chapter.",
+      "applies_when": [
+        "global navigation or utility actions remain fixed on small screens"
+      ],
+      "blocks_when": [
+        "the resting layer consumes substantial viewport height, overlaps content, or cannot be collapsed"
+      ],
+      "source_sites": [
+        "slush-app",
+        "mameed-com",
+        "rectura-com",
+        "alan-com",
+        "lemonade-com",
+        "hioscar-com",
+        "christianothstudio-com",
+        "feastables-com",
+        "casamami-co",
+        "diegosevilla-dev",
+        "mikafekadu-com",
+        "zainarts-framer-website",
+        "orthodoxchristianity101-com"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "Measure resting and expanded height as viewport percentages; verify accessible name, aria-expanded, focus order, escape or close behavior, scroll restoration, and overlap at every major section."
+    },
+    {
+      "id": "product-tabs-need-selected-semantics",
+      "rule": "Product surface or capability tabs must expose the selected state, controlled panel, keyboard model, and focus behavior instead of relying on an active CSS class.",
+      "applies_when": [
+        "tabs switch product copy, media, platform, pricing, or capability states"
+      ],
+      "blocks_when": [
+        "selection is visible only through color or class names"
+      ],
+      "source_sites": [
+        "slush-app",
+        "process-academy-org",
+        "ravenhealth-com"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "Verify tablist, tab, and tabpanel relationships, aria-selected, aria-controls, roving tabindex, arrow-key operation, focus visibility, and content persistence without JavaScript.",
+      "related_patterns": [
+        "multi-surface-product-switcher"
+      ]
+    },
+    {
+      "id": "case-study-proof-needs-content-integrity",
+      "rule": "Before a case study can count as proof, every client, metric, caption, testimonial, artifact and FAQ answer must belong to the same project record and use one governed source of truth.",
+      "applies_when": [
+        "project pages combine CMS content, repeated metric components, galleries or generated FAQ summaries"
+      ],
+      "blocks_when": [
+        "wrong-client, stale, duplicated or contradictory content appears anywhere in the case"
+      ],
+      "source_sites": [
+        "metajive-com",
+        "lbmsolution-com",
+        "ravenhealth-com",
+        "wizardly-co",
+        "techyscouts-com",
+        "rectura-com",
+        "christianothstudio-com"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "Build a project entity manifest, then compare every visible client name, metric, caption, asset, quote and FAQ statement against it before publication.",
+      "related_patterns": [
+        "case-study-evidence-stack"
+      ]
+    },
+    {
+      "id": "reduced-motion-must-govern-autoplay",
+      "rule": "A reduced-motion policy must pause autoplay media and timed rotations, remove nonessential transforms, reveal hidden content, and preserve user-controlled playback.",
+      "applies_when": [
+        "video, timed hero states, scroll transitions or animated media are used"
+      ],
+      "blocks_when": [
+        "the preference matches but media keeps playing or content still depends on motion"
+      ],
+      "source_sites": [
+        "metajive-com",
+        "process-academy-org",
+        "lbmsolution-com",
+        "ravenhealth-com",
+        "wizardly-co",
+        "techyscouts-com",
+        "alan-com",
+        "lemonade-com",
+        "christianothstudio-com",
+        "alanschaller-com",
+        "safetywing-com",
+        "seanhalpin-xyz",
+        "feastables-com",
+        "casamami-co",
+        "diegosevilla-dev",
+        "mikafekadu-com",
+        "zainarts-framer-website",
+        "nikolaradeski-com",
+        "orthodoxchristianity101-com"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "Emulate prefers-reduced-motion before load, then verify every autoplay video, timer, transform, hidden state and control against the intended static contract.",
+      "related_patterns": [
+        "kinetic-capability-media-hero"
+      ]
+    },
+    {
+      "id": "contact-routes-must-resolve",
+      "rule": "Every visible contact or conversion route must resolve to the intended scheme, origin, account and destination before publication.",
+      "applies_when": [
+        "telephone, email, messaging, social, booking or form routes are presented"
+      ],
+      "blocks_when": [
+        "a relative URL captures an external destination",
+        "duplicate contact routes resolve differently",
+        "the destination account, scheme or path is unverified"
+      ],
+      "source_sites": [
+        "mameed-com",
+        "9870089044-com",
+        "lbmsolution-com",
+        "ravenhealth-com",
+        "wizardly-co",
+        "techyscouts-com",
+        "rectura-com",
+        "outlinkai-com",
+        "casamami-co",
+        "mikafekadu-com",
+        "zainarts-framer-website"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "Extract every contact href and form endpoint, normalize schemes and origins, compare duplicates, then run a destination and response-status check without submitting user data."
+    },
+    {
+      "id": "persistent-utility-must-reserve-content-space",
+      "rule": "A fixed award, utility, contact or campaign rail must reserve layout space and may not clip active headlines, proof, controls or reading order.",
+      "applies_when": [
+        "a persistent side or corner layer remains visible across content chapters"
+      ],
+      "blocks_when": [
+        "the layer overlaps, truncates or captures interaction from primary content"
+      ],
+      "source_sites": [
+        "9870089044-com",
+        "rectura-com",
+        "feastables-com"
+      ],
+      "confidence": "medium",
+      "status": "supported",
+      "validation": "Measure the fixed layer against every primary heading, artifact and control at all breakpoints, zoom levels and localized text lengths; require a collision-free safe area or compact state."
+    },
+    {
+      "id": "regulated-workflow-needs-evidence-map",
+      "rule": "Before designing a regulated vertical product story, map every consequential workflow claim to a safe interface state, governed document, attributable case, limitation or verifiable route.",
+      "applies_when": [
+        "clinical, legal, financial, security or compliance workflows materially affect adoption"
+      ],
+      "blocks_when": [
+        "the direction relies on category labels, generic dashboards or unsupported assurance language",
+        "evidence cannot be published without exposing sensitive data"
+      ],
+      "source_sites": [
+        "ravenhealth-com",
+        "alan-com"
+      ],
+      "confidence": "medium",
+      "status": "supported",
+      "validation": "Build a workflow matrix with user decision, claim, evidence type, permission, privacy status, source owner, limitation and reviewed date; reject every unsupported row.",
+      "related_patterns": [
+        "workflow-to-proof-map"
+      ]
+    },
+    {
+      "id": "service-outcomes-need-attribution-boundary",
+      "rule": "Separate client context, service deliverables, observed performance and causally attributable outcomes before using business results as service proof.",
+      "applies_when": [
+        "a case or homepage associates funding, valuation, sales, leads, bookings, traffic or category growth with an agency or consultancy engagement"
+      ],
+      "blocks_when": [
+        "client success is presented as caused by the service without a baseline, method or attribution model",
+        "an aggregate metric cannot be traced to governed project records"
+      ],
+      "source_sites": [
+        "wizardly-co",
+        "techyscouts-com",
+        "nikolaradeski-com"
+      ],
+      "confidence": "medium",
+      "status": "supported",
+      "validation": "For each outcome label the client context, delivered intervention, period, baseline, measurement source, confounders and permitted causal wording; downgrade the claim to context or correlation when causality is unsupported.",
+      "related_patterns": [
+        "case-study-evidence-stack",
+        "inflection-point-to-repeatable-service-loop"
+      ]
+    },
+    {
+      "id": "first-party-data-collection-needs-first-party-policy",
+      "rule": "A site collecting personal or project data must link to the data controller's own privacy and terms records instead of a generic policy owned by an unrelated platform.",
+      "applies_when": [
+        "forms, booking, newsletters, applications or account creation collect user data"
+      ],
+      "blocks_when": [
+        "privacy or terms routes point only to a browser, analytics, form or search provider",
+        "the identity, purpose or retention owner for collected data is unclear"
+      ],
+      "source_sites": [
+        "wizardly-co",
+        "techyscouts-com",
+        "rectura-com",
+        "outlinkai-com",
+        "alan-com",
+        "lemonade-com",
+        "hioscar-com",
+        "christianothstudio-com",
+        "reikowakai-com",
+        "safetywing-com",
+        "feather-insurance-com",
+        "diegosevilla-dev",
+        "mikafekadu-com",
+        "nikolaradeski-com",
+        "orthodoxchristianity101-com"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "Inspect every data-entry route, identify the controller and processors, verify first-party privacy and terms destinations, and confirm that consent wording matches the actual purpose and retention policy."
+    },
+    {
+      "id": "award-claim-needs-verifiable-provenance",
+      "rule": "An award count or award-winning claim may raise trust only when each counted recognition can be traced to an awarding body, category, year, winning work and public or governed source record.",
+      "applies_when": [
+        "award quantity, award-winning status or prize recognition is used as conversion proof"
+      ],
+      "blocks_when": [
+        "the awarding body, category, year or winning project is absent",
+        "the count combines nominations, shortlist entries, wins or team-member history without a disclosed definition",
+        "self-submission, paid nomination, juror count or a material affiliation between project creator and awarding body is hidden"
+      ],
+      "source_sites": [
+        "rectura-com",
+        "outlinkai-com",
+        "landearly-com",
+        "diegosevilla-dev",
+        "nikolaradeski-com"
+      ],
+      "confidence": "medium",
+      "status": "supported",
+      "validation": "Build an award registry with awarding body, program, category, result type, year, project, recipient, source URL, self-submission, payment, juror count, creator-awarding-body affiliation, permission and reviewed date; reconcile every visible badge and aggregate count against it."
+    },
+    {
+      "id": "live-looking-product-evidence-needs-state-disclosure",
+      "rule": "A live-looking dashboard, dated metric, publisher or customer record, placement state, or operational-status signal must declare whether it is live, sampled, simulated, or statically maintained, together with source and freshness.",
+      "applies_when": [
+        "marketing or product surfaces use precise dates, counts, scores, entities, state badges, or operational language that a visitor could interpret as current evidence"
+      ],
+      "blocks_when": [
+        "simulated values are presented without a visible disclosure",
+        "a status chip implies telemetry but the linked state is manually maintained",
+        "the source, timestamp, refresh contract, owner, or failure state is unknown"
+      ],
+      "source_sites": [
+        "outlinkai-com",
+        "landearly-com"
+      ],
+      "confidence": "medium",
+      "status": "supported",
+      "validation": "Inventory every live-looking record, classify it as live, sampled, simulated, or static, then verify source, timestamp, refresh interval, owner, stale state, failure state, and visible disclosure.",
+      "related_patterns": [
+        "guardrail-first-autonomy-story"
+      ]
+    },
+    {
+      "id": "automation-label-must-match-human-boundary",
+      "rule": "Name an automated feature according to the deepest action it actually completes, and expose every human review, approval, external submission, and escalation boundary in the primary promise.",
+      "applies_when": [
+        "a feature name uses auto, autopilot, autonomous, agent, apply, send, negotiate, publish, buy, or another completion verb"
+      ],
+      "blocks_when": [
+        "the system only discovers or drafts while the name implies submission or completion",
+        "an external system or human must finish the promoted action but that handoff is hidden"
+      ],
+      "source_sites": [
+        "outlinkai-com",
+        "landearly-com",
+        "lemonade-com"
+      ],
+      "confidence": "high",
+      "status": "validated",
+      "validation": "Trace the promoted verb through trigger, automated steps, approval, external handoff, completion, failure, and audit state; rename or qualify the feature at the first unsupported boundary.",
+      "related_patterns": [
+        "guardrail-first-autonomy-story"
+      ]
+    },
+    {
+      "id": "horizontal-mobile-data-needs-scroll-affordance",
+      "rule": "A horizontally scrollable mobile table or comparison must make hidden columns discoverable, expose a focusable named scroll region, support keyboard movement, and preserve row and column context.",
+      "applies_when": [
+        "structured data remains wider than the mobile content column"
+      ],
+      "blocks_when": [
+        "the clipped edge looks like the end of the content",
+        "the region has no accessible name or keyboard focus",
+        "headers disappear while users inspect later columns"
+      ],
+      "source_sites": [
+        "outlinkai-com",
+        "landearly-com"
+      ],
+      "confidence": "medium",
+      "status": "supported",
+      "validation": "Measure client and scroll width, inspect visual overflow cues, traverse by keyboard and screen reader, verify named-region semantics and header context, then provide a card, selector, or stacked alternative when comparison remains ambiguous."
+    }
+  ],
+  "sources": [
+    {
+      "id": "9870089044-com",
+      "name": "Viresh Pawar Portfolio",
+      "url": "https://9870089044.com/",
+      "captured_at": "2026-07-17",
+      "reviewed_at": "2026-07-17",
+      "taxonomy": {
+        "experience_archetypes": [
+          "identity-sequence-portfolio"
+        ],
+        "visual_languages": [
+          "numeric-geometric-editorial"
+        ],
+        "proof_modes": [
+          "real-media-demonstration",
+          "layered-trust"
+        ],
+        "narrative_models": [
+          "identity-string-chapter-sequence"
+        ],
+        "interaction_profiles": [
+          "symbolic-index-to-poster-chapters"
+        ]
+      },
+      "strongest_patterns": [
+        "identity-string-navigation",
+        "glyph-derived-layout-system",
+        "full-viewport-poster-chapters"
+      ],
+      "evidence_note": "sources/9870089044-com.md",
+      "evidence_note_sha256": "7d11c5afe164886b3f20efa3dae267f0c8fd27cfd6445149796addbb37a2ded5",
+      "report_sha256": "c0ffb98f3f5c7d52a882bedb66ab98255a5feb687cdde1ef6c7d78543b902fbd",
+      "tokens_sha256": "2593ab36354d602e1478e81a18275c4fba32f960a1dfe14e8968d71282660d76"
+    },
+    {
+      "id": "alan-com",
+      "name": "Alan",
+      "url": "https://alan.com/en",
+      "captured_at": "2026-07-20",
+      "reviewed_at": "2026-07-20",
+      "taxonomy": {
+        "experience_archetypes": [
+          "trust-led-product-story"
+        ],
+        "visual_languages": [
+          "soft-clinical-product-editorial"
+        ],
+        "proof_modes": [
+          "product-interface",
+          "layered-trust",
+          "quantified-service-performance",
+          "human-capability-transformation"
+        ],
+        "narrative_models": [
+          "intimidation-to-ecosystem-access",
+          "trust-accumulation"
+        ],
+        "interaction_profiles": [
+          "media-rich-guided"
+        ]
+      },
+      "strongest_patterns": [
+        "mascot-guided-exploration-system",
+        "playful-risk-reframing",
+        "trust-ladder"
+      ],
+      "evidence_note": "sources/alan-com.md",
+      "evidence_note_sha256": "0d92d0676491a45210f9ddd140256256e83bfa9a1c93d287460d2e457ce315b3",
+      "report_sha256": "407adf696ed0b08a3f8211484cbd2896142cf76436b4bf74a02d17db69eb1b51",
+      "tokens_sha256": "9ec7164fa72ae8db3c9551deabe4663a06343a847f3a872e6fe6a26560b75a03"
+    },
+    {
+      "id": "alanschaller-com",
+      "name": "Alan Schaller",
+      "url": "https://www.alanschaller.com/",
+      "captured_at": "2026-07-21",
+      "reviewed_at": "2026-07-21",
+      "taxonomy": {
+        "experience_archetypes": [
+          "evidence-led-agency-portfolio"
+        ],
+        "visual_languages": [
+          "fine-art-photographic-editorial"
+        ],
+        "proof_modes": [
+          "authored-visual-portfolio",
+          "layered-trust"
+        ],
+        "narrative_models": [
+          "authority-to-authorship",
+          "capability-to-case-depth"
+        ],
+        "interaction_profiles": [
+          "editorial-photo-gallery-scroll"
+        ]
+      },
+      "strongest_patterns": [
+        "tonal-shape-led-gallery-rhythm",
+        "unequal-media-mosaic"
+      ],
+      "evidence_note": "sources/alanschaller-com.md",
+      "evidence_note_sha256": "15dce1ef5baa68c0c3e0e5fff850c7384449048fd506b683fab3870f31f892a0",
+      "report_sha256": "e00b5bd314ff503cd74fdde69952f46f7959ded9a6d146fdb69999cfb042f703",
+      "tokens_sha256": "2a4ec451f2375066baa0a1b9597b8895236bda16762af06ba0639f2d35a350c8"
+    },
+    {
+      "id": "apple-com",
+      "name": "Apple",
+      "url": "https://www.apple.com/",
+      "captured_at": "2026-07-15",
+      "reviewed_at": "2026-07-15",
+      "taxonomy": {
+        "experience_archetypes": [
+          "product-launch-portfolio"
+        ],
+        "visual_languages": [
+          "asset-led-product-minimalism"
+        ],
+        "proof_modes": [
+          "proprietary-product-render",
+          "ecosystem-breadth"
+        ],
+        "narrative_models": [
+          "portfolio-priority-sequence"
+        ],
+        "interaction_profiles": [
+          "static-launch-modules-with-media-gallery"
+        ]
+      },
+      "strongest_patterns": [
+        "campaign-module-protocol",
+        "asset-led-minimalism",
+        "portfolio-promo-grid"
+      ],
+      "evidence_note": "sources/apple-com.md",
+      "evidence_note_sha256": "05e2b5bfeb499b0fcf06271c2ef2275f3cccb212be0d30bcedbb46a661871fb8",
+      "report_sha256": "06a234dec8187d5041f6edf76550b4966af1fd34fb47aa59fbb751b7d7794548",
+      "tokens_sha256": "34a229f08e9fc99765e8ace6d5eef0a9ed4c7289387deef44196de8ec0e9ecbd"
+    },
+    {
+      "id": "biosites-com",
+      "name": "Bio Sites",
+      "url": "https://biosites.com/",
+      "captured_at": "2026-07-16",
+      "reviewed_at": "2026-07-16",
+      "taxonomy": {
+        "experience_archetypes": [
+          "creator-output-builder"
+        ],
+        "visual_languages": [
+          "kinetic-output-collage"
+        ],
+        "proof_modes": [
+          "finished-output-spectrum",
+          "real-media-demonstration"
+        ],
+        "narrative_models": [
+          "artifact-first-capability-tour"
+        ],
+        "interaction_profiles": [
+          "sticky-desktop-stacked-mobile-demo"
+        ]
+      },
+      "strongest_patterns": [
+        "output-first-product-proof",
+        "responsive-story-mode-switch",
+        "job-native-template-spectrum"
+      ],
+      "evidence_note": "sources/biosites-com.md",
+      "evidence_note_sha256": "596e2798cb911ff5389a66fb9aad669c9ab8e36e28bb39038305e9aaf834f7b0",
+      "report_sha256": "8a08cf03d1385a077c806854a40346f47706978500fbef50c8a7f015c5e1c729",
+      "tokens_sha256": "1d85ab66b20a2576be116336fd03e23833bbf881506452662bd64b0a5f160475"
+    },
+    {
+      "id": "casamami-co",
+      "name": "Casa Mami",
+      "url": "https://casamami.co/",
+      "captured_at": "2026-07-24",
+      "reviewed_at": "2026-07-24",
+      "taxonomy": {
+        "experience_archetypes": [],
+        "visual_languages": [],
+        "proof_modes": [],
+        "narrative_models": [],
+        "interaction_profiles": [
+          "editorial-photo-gallery-scroll"
+        ]
+      },
+      "strongest_patterns": [],
+      "evidence_note": "sources/casamami-co.md",
+      "evidence_note_sha256": "94c16da9cf8fa896474b495ee94564c1243a61013721f1c300af63ac1b862515",
+      "report_sha256": "f841f586e3e016f669b241ced37f90071739bc53b7bc92c062c566a48262b7a7",
+      "tokens_sha256": "2c74b386c56b4ad20c73bde4723d72eb971b595df3e300adbe0dc1d0a9e42049"
+    },
+    {
+      "id": "christianothstudio-com",
+      "name": "Christian Oth Studio",
+      "url": "https://christianothstudio.com/",
+      "captured_at": "2026-07-21",
+      "reviewed_at": "2026-07-21",
+      "taxonomy": {
+        "experience_archetypes": [
+          "evidence-led-agency-portfolio"
+        ],
+        "visual_languages": [
+          "fine-art-photographic-editorial"
+        ],
+        "proof_modes": [
+          "authored-visual-portfolio",
+          "layered-trust"
+        ],
+        "narrative_models": [
+          "authority-to-authorship",
+          "capability-to-case-depth"
+        ],
+        "interaction_profiles": [
+          "editorial-photo-gallery-scroll"
+        ]
+      },
+      "strongest_patterns": [
+        "editorial-photography-trust-sequence",
+        "trust-ladder",
+        "unequal-media-mosaic"
+      ],
+      "evidence_note": "sources/christianothstudio-com.md",
+      "evidence_note_sha256": "0b55f06b424451213f289358a0e42619032a0c3e07465615a23bc98357946921",
+      "report_sha256": "08c56b3351503fb46c0df4fd78fdcf0baa20b464c270f5adc8729631d6ad4ad0",
+      "tokens_sha256": "1e627c40f67a3bbd54a13284a401697129c9be21436d32ab04ced3a2d26d6af1"
+    },
+    {
+      "id": "clickup-com",
+      "name": "ClickUp",
+      "url": "https://clickup.com/",
+      "captured_at": "2026-07-16",
+      "reviewed_at": "2026-07-16",
+      "taxonomy": {
+        "experience_archetypes": [
+          "integrated-work-platform"
+        ],
+        "visual_languages": [
+          "modular-platform-cinematic-ai"
+        ],
+        "proof_modes": [
+          "product-interface",
+          "layered-trust",
+          "human-capability-transformation"
+        ],
+        "narrative_models": [
+          "platform-breadth-to-human-transformation"
+        ],
+        "interaction_profiles": [
+          "scroll-aligned-transformation"
+        ]
+      },
+      "strongest_patterns": [
+        "scroll-aligned-symbolic-overlay",
+        "responsive-final-state-composite",
+        "campaign-module-protocol"
+      ],
+      "evidence_note": "sources/clickup-com.md",
+      "evidence_note_sha256": "54ad6ebb6e6f945722be9b4008aade66a2a60f133a7cee6d97f9495e6465b6bf",
+      "report_sha256": "0907f67ece456c00e6c2817411790a27d2628eacf0f9cb2375b2610c9ce9552e",
+      "tokens_sha256": "16f168e871189a9e53f48126636a5e53a2d43757aeb5918e7264ea716f7d28fa"
+    },
+    {
+      "id": "diegosevilla-dev",
+      "name": "Diego Sevilla",
+      "url": "https://diegosevilla.dev/",
+      "captured_at": "2026-07-25",
+      "reviewed_at": "2026-07-25",
+      "taxonomy": {
+        "experience_archetypes": [],
+        "visual_languages": [],
+        "proof_modes": [
+          "environmental-skill-demonstration"
+        ],
+        "narrative_models": [],
+        "interaction_profiles": [
+          "ambient-canvas-editorial-scroll"
+        ]
+      },
+      "strongest_patterns": [],
+      "evidence_note": "sources/diegosevilla-dev.md",
+      "evidence_note_sha256": "d233b8eaf7804cab64b6bc86edccd219ef27c0b13c751a02872788c6188b0056",
+      "report_sha256": "4b2374a62a62e426d7ea69a9a420ab6f4e4a955f2412eacbb708cf09107fdf7d",
+      "tokens_sha256": "4af0fb954b05c2f38b0386e3271be614bd14ac941a14759d7ed5120e86e6a320"
+    },
+    {
+      "id": "elitehockeyhq-com",
+      "name": "Elite Hockey HQ",
+      "url": "https://www.elitehockeyhq.com/",
+      "captured_at": "2026-07-15",
+      "reviewed_at": "2026-07-15",
+      "taxonomy": {
+        "experience_archetypes": [
+          "performance-command-center"
+        ],
+        "visual_languages": [
+          "data-native-athletic"
+        ],
+        "proof_modes": [
+          "product-interface",
+          "telemetry-dashboard"
+        ],
+        "narrative_models": [
+          "lifecycle-operating-loop"
+        ],
+        "interaction_profiles": [
+          "live-status-command-center"
+        ]
+      },
+      "strongest_patterns": [
+        "performance-dashboard-as-proof",
+        "season-structured-storytelling",
+        "audience-by-role-grid"
+      ],
+      "evidence_note": "sources/elitehockeyhq-com.md",
+      "evidence_note_sha256": "34f933d01633904f8ace8cca55ac6a164852cda2b90a66552c9513b943dddc8a",
+      "report_sha256": "f1db4a9f50fb4106cc4f667841db72fbd6a80777453f2310af8967e07ed19fb2",
+      "tokens_sha256": "325d2d969276b5454b3ee68e26a932b53347bfb57ff627d4447e21a34b111ebd"
+    },
+    {
+      "id": "feastables-com",
+      "name": "Feastables",
+      "url": "https://feastables.com/",
+      "captured_at": "2026-07-24",
+      "reviewed_at": "2026-07-24",
+      "taxonomy": {
+        "experience_archetypes": [
+          "product-launch-portfolio"
+        ],
+        "visual_languages": [
+          "pop-packaging-consumer-brutalism"
+        ],
+        "proof_modes": [
+          "proprietary-product-render",
+          "layered-trust"
+        ],
+        "narrative_models": [
+          "portfolio-priority-sequence"
+        ],
+        "interaction_profiles": [
+          "poster-modules-with-horizontal-rails",
+          "media-rich-guided"
+        ]
+      },
+      "strongest_patterns": [],
+      "evidence_note": "sources/feastables-com.md",
+      "evidence_note_sha256": "980b92928c8b6f7d2e928146284c8eb81fbfc09a7300bc6f3a1641cd90f3127f",
+      "report_sha256": "fa029248b5c4f576a773dc9216ff6e491295510eb976826287ba4a49dc366e7f",
+      "tokens_sha256": "95e92ea97b5a4e040f68142bda9c3d9a963a4226b67cd9cc44264acebe4ec3c9"
+    },
+    {
+      "id": "feather-insurance-com",
+      "name": "Feather Insurance",
+      "url": "https://feather-insurance.com/",
+      "captured_at": "2026-07-23",
+      "reviewed_at": "2026-07-23",
+      "taxonomy": {
+        "experience_archetypes": [
+          "trust-led-product-story"
+        ],
+        "visual_languages": [],
+        "proof_modes": [
+          "layered-trust"
+        ],
+        "narrative_models": [
+          "trust-accumulation"
+        ],
+        "interaction_profiles": [
+          "media-rich-guided"
+        ]
+      },
+      "strongest_patterns": [
+        "trust-ladder",
+        "compliance-as-structural-layer"
+      ],
+      "evidence_note": "sources/feather-insurance-com.md",
+      "evidence_note_sha256": "71bf0c8d9e8cac9b4b899e98638237aeea848f0fed257c980ecb3c50bc7dfa72",
+      "report_sha256": "3a19756da1939fbeb37aff87b4307e2dc05a1faba9daae4f2b0b32505b40af40",
+      "tokens_sha256": "8b910f03544b4e58efe0dacf41329285e58c8afef15348e97da9f981c5aa6ec4"
+    },
+    {
+      "id": "genki-world",
+      "name": "Genki",
+      "url": "https://genki.world/",
+      "captured_at": "2026-07-23",
+      "reviewed_at": "2026-07-23",
+      "taxonomy": {
+        "experience_archetypes": [
+          "trust-led-product-story"
+        ],
+        "visual_languages": [],
+        "proof_modes": [
+          "layered-trust"
+        ],
+        "narrative_models": [
+          "trust-accumulation"
+        ],
+        "interaction_profiles": [
+          "static-interface-system-tour"
+        ]
+      },
+      "strongest_patterns": [],
+      "evidence_note": "sources/genki-world.md",
+      "evidence_note_sha256": "13537b5c038765cab414965aa7d71a964ab74fa19f2a53cf2682bef5e37d21cd",
+      "report_sha256": "f2671f34ec88d428cecd9ab45a2ed4ccc2244a35f103a0b1e8c6fe10d8623215",
+      "tokens_sha256": "3057ee44c9dffd79c04d27e84a9f5d90c2f2b93afcc1247a4bc5e646215a5fcf"
+    },
+    {
+      "id": "hioscar-com",
+      "name": "Oscar",
+      "url": "https://www.hioscar.com/",
+      "captured_at": "2026-07-20",
+      "reviewed_at": "2026-07-20",
+      "taxonomy": {
+        "experience_archetypes": [
+          "trust-led-product-story"
+        ],
+        "visual_languages": [
+          "soft-clinical-product-editorial"
+        ],
+        "proof_modes": [
+          "layered-trust",
+          "quantified-service-performance"
+        ],
+        "narrative_models": [
+          "intimidation-to-ecosystem-access"
+        ],
+        "interaction_profiles": [
+          "media-rich-guided"
+        ]
+      },
+      "strongest_patterns": [
+        "trust-ladder",
+        "compliance-as-structural-layer",
+        "unequal-media-mosaic"
+      ],
+      "evidence_note": "sources/hioscar-com.md",
+      "evidence_note_sha256": "49f8f80a2d51f00185df5ad0d1c1b0577943d8807b09c18cd7b54c91b3b2e256",
+      "report_sha256": "0199f8b373d22071d84206b2c8f40edc3ca9d9e9f7ec4ea3b0adcb1d7b6ad2d7",
+      "tokens_sha256": "0d34a34f4ddf2386059e1fd1f69a7cd608be9e7a50ed0d18d34535f685677ad9"
+    },
+    {
+      "id": "itscraft-com",
+      "name": "Craft",
+      "url": "https://itscraft.com/",
+      "captured_at": "2026-07-16",
+      "reviewed_at": "2026-07-16",
+      "taxonomy": {
+        "experience_archetypes": [
+          "two-sided-talent-consultancy"
+        ],
+        "visual_languages": [
+          "botanical-editorial-modernism"
+        ],
+        "proof_modes": [
+          "quantified-service-performance",
+          "owned-community-media"
+        ],
+        "narrative_models": [
+          "growth-ecosystem-proof"
+        ],
+        "interaction_profiles": [
+          "ambient-canvas-editorial-scroll"
+        ]
+      },
+      "strongest_patterns": [
+        "semantic-metaphor-system",
+        "dual-audience-marketplace-funnel",
+        "compact-metric-bridge"
+      ],
+      "evidence_note": "sources/itscraft-com.md",
+      "evidence_note_sha256": "a31dc37fd20901b1771d36dedf5bd7b957021f1960c2f3ddcf834e611ce4c035",
+      "report_sha256": "530fc7f866ade265388bc73212a35d1980b76bd4137c154afb702d7c419b0d79",
+      "tokens_sha256": "cab72d66554bd34bc7d765b66b02d6bcf47c47aeca557506601959b7ce734706"
+    },
+    {
+      "id": "jeton-com",
+      "name": "Jeton",
+      "url": "https://www.jeton.com/",
+      "captured_at": "2026-07-16",
+      "reviewed_at": "2026-07-16",
+      "taxonomy": {
+        "experience_archetypes": [
+          "consumer-payment-orchestrator"
+        ],
+        "visual_languages": [
+          "material-led-consumer-fintech"
+        ],
+        "proof_modes": [
+          "product-interface",
+          "transaction-flow-rehearsal",
+          "layered-trust"
+        ],
+        "narrative_models": [
+          "action-verb-to-ecosystem"
+        ],
+        "interaction_profiles": [
+          "sticky-action-spine-with-step-demo"
+        ]
+      },
+      "strongest_patterns": [
+        "action-verb-spine",
+        "interactive-transaction-rehearsal",
+        "proprietary-material-continuity"
+      ],
+      "evidence_note": "sources/jeton-com.md",
+      "evidence_note_sha256": "1d1708f50c70a762f245e5d9b7edc58bc7ac2538ba96ffc84648d82890a923b5",
+      "report_sha256": "fbb5dc1d0bb4b9c7996995746560c9b70bdf5503121832de3e6395992564349b",
+      "tokens_sha256": "c6e8abbcff4543f8e6314f01b5de2f21567ad70bf93ce22f86b8dbef2407e7e7"
+    },
+    {
+      "id": "lambda-ai",
+      "name": "Lambda",
+      "url": "https://lambda.ai/",
+      "captured_at": "2026-07-15",
+      "reviewed_at": "2026-07-16",
+      "taxonomy": {
+        "experience_archetypes": [
+          "technical-infrastructure-console"
+        ],
+        "visual_languages": [
+          "industrial-terminal"
+        ],
+        "proof_modes": [
+          "product-interface",
+          "specifications-and-hardware"
+        ],
+        "narrative_models": [
+          "capability-stack"
+        ],
+        "interaction_profiles": [
+          "expandable-taxonomy"
+        ]
+      },
+      "strongest_patterns": [
+        "dual-channel-typography",
+        "technical-shell-grid",
+        "hardware-taxonomy-accordion"
+      ],
+      "evidence_note": "sources/lambda-ai.md",
+      "evidence_note_sha256": "fea03e16d2cc2e16ac10fd85c9a6f03e1588be68ab8321dc98d960fe236ecba9",
+      "report_sha256": "8435bde69172e12fb19058f847d058e174c4231b765154e10012f8512c7ef9cf",
+      "tokens_sha256": "0e0e47d7f8a4540bc1ec7195ced026c0133d970134e8355f73d779c380213a03"
+    },
+    {
+      "id": "landearly-com",
+      "name": "LandEarly",
+      "url": "https://www.landearly.com/",
+      "captured_at": "2026-07-19",
+      "reviewed_at": "2026-07-19",
+      "taxonomy": {
+        "experience_archetypes": [
+          "guardrailed-autonomous-workflow"
+        ],
+        "visual_languages": [
+          "soft-operational-product-editorial"
+        ],
+        "proof_modes": [
+          "product-interface",
+          "contextual-task-simulation",
+          "human-capability-transformation",
+          "layered-trust"
+        ],
+        "narrative_models": [
+          "problem-convergence-capability",
+          "lifecycle-operating-loop"
+        ],
+        "interaction_profiles": [
+          "static-interface-system-tour"
+        ]
+      },
+      "strongest_patterns": [
+        "mechanism-backed-hard-limit-ledger",
+        "guardrail-first-autonomy-story",
+        "scroll-staged-editorial-reveal",
+        "polarity-switch-cta"
+      ],
+      "evidence_note": "sources/landearly-com.md",
+      "evidence_note_sha256": "2329e0173fb989b0d231ab7f97f3715fe9a7ba3d4f3548e48a90356aac342475",
+      "report_sha256": "ab889181d3dbc78da8221553b30145d0470c67c6452c3d4bdf6edf5764f724c5",
+      "tokens_sha256": "e96f68c12fa118e0ba4ad6fc4333c5bcfc1949e1cbf7940f9d8641537ae52988"
+    },
+    {
+      "id": "lbmsolution-com",
+      "name": "LBM Solutions",
+      "url": "https://lbmsolution.com/",
+      "captured_at": "2026-07-17",
+      "reviewed_at": "2026-07-17",
+      "taxonomy": {
+        "experience_archetypes": [
+          "trust-led-product-story",
+          "evidence-led-agency-portfolio"
+        ],
+        "visual_languages": [
+          "precision-engineering-editorial"
+        ],
+        "proof_modes": [
+          "layered-trust",
+          "outcome-backed-case-study",
+          "specifications-and-hardware"
+        ],
+        "narrative_models": [
+          "trust-accumulation",
+          "capability-to-case-depth"
+        ],
+        "interaction_profiles": [
+          "static-proof-led-service-funnel"
+        ]
+      },
+      "strongest_patterns": [
+        "trust-ladder",
+        "technical-shell-grid",
+        "evidence-through-specifications",
+        "case-study-evidence-stack",
+        "responsive-proof-carrier-substitution"
+      ],
+      "evidence_note": "sources/lbmsolution-com.md",
+      "evidence_note_sha256": "492dba8f373e728b4222ce5be70b896cb214d383f33d988d55f81c325af29a89",
+      "report_sha256": "3d2d0e745fdd26e29105d5deb64d198b59e573b63d5d007b47a8d547056f0796",
+      "tokens_sha256": "fe8d7c190b378297c76b684082877441c28992a3975f64d1a0668b4e08a65a77"
+    },
+    {
+      "id": "lemonade-com",
+      "name": "Lemonade Netherlands (English)",
+      "url": "https://www.lemonade.com/nl/en",
+      "captured_at": "2026-07-20",
+      "reviewed_at": "2026-07-20",
+      "taxonomy": {
+        "experience_archetypes": [
+          "trust-led-product-story"
+        ],
+        "visual_languages": [
+          "soft-operational-product-editorial"
+        ],
+        "proof_modes": [
+          "layered-trust"
+        ],
+        "narrative_models": [
+          "trust-accumulation"
+        ],
+        "interaction_profiles": [
+          "media-rich-guided"
+        ]
+      },
+      "strongest_patterns": [
+        "playful-risk-reframing",
+        "trust-ladder",
+        "compliance-as-structural-layer"
+      ],
+      "evidence_note": "sources/lemonade-com.md",
+      "evidence_note_sha256": "bbfebeee4d5f886e8e6d7ce4d2dd0ba3d944fc5c3b326a5054dd11b1ade3aaac",
+      "report_sha256": "7490472b8067505d398841cc93efbe6a4d97a88082389e92919f7af519bdb0d0",
+      "tokens_sha256": "b646014cde4fb842e530e25cf6b90a2141657c14ef0f4e119a51a75d9dcd1ce6"
+    },
+    {
+      "id": "mameed-com",
+      "name": "Mameed",
+      "url": "https://mameed.com/",
+      "captured_at": "2026-07-17",
+      "reviewed_at": "2026-07-17",
+      "taxonomy": {
+        "experience_archetypes": [
+          "evidence-led-agency-portfolio"
+        ],
+        "visual_languages": [
+          "botanical-editorial-modernism"
+        ],
+        "proof_modes": [
+          "layered-trust",
+          "quantified-service-performance"
+        ],
+        "narrative_models": [
+          "growth-ecosystem-proof"
+        ],
+        "interaction_profiles": [
+          "media-rich-guided"
+        ]
+      },
+      "strongest_patterns": [
+        "semantic-metaphor-system",
+        "shared-object-chapter-continuity",
+        "unequal-media-mosaic"
+      ],
+      "evidence_note": "sources/mameed-com.md",
+      "evidence_note_sha256": "f16817eb2d999ee17b4749b2a36e74246c6e488fda4b8ab3d14c834e5ee49625",
+      "report_sha256": "2ef7239496c20e02e6fd598e27f591e56d3b46a870189f50423211b60767428d",
+      "tokens_sha256": "53aad9e3dd0037b6c62e8c73e0d63631859f381c4921eafe2d42184d92311c87"
+    },
+    {
+      "id": "maximeguillon-com",
+      "name": "Maxime Guillon",
+      "url": "https://www.maximeguillon.com/",
+      "captured_at": "2026-07-17",
+      "reviewed_at": "2026-07-17",
+      "taxonomy": {
+        "experience_archetypes": [
+          "immersive-spatial-portfolio"
+        ],
+        "visual_languages": [
+          "warm-low-poly-diorama"
+        ],
+        "proof_modes": [
+          "environmental-skill-demonstration"
+        ],
+        "narrative_models": [
+          "spatial-biography-tour"
+        ],
+        "interaction_profiles": [
+          "scroll-driven-camera-tour"
+        ]
+      },
+      "strongest_patterns": [
+        "spatial-biography-walkthrough",
+        "skills-as-environmental-props"
+      ],
+      "evidence_note": "sources/maximeguillon-com.md",
+      "evidence_note_sha256": "904f3e236c12abe5dace16201a7b555ca6ff4ff983d8ca5750d9f03817dce825",
+      "report_sha256": "4e35deb89dd3f346d2a380b07f0768960369904780cb41263e02d348fec6c9a6",
+      "tokens_sha256": "f8d21bfe23c949a1c3169b5f8a4544782194ac7f314660259b123cab4ce93d31"
+    },
+    {
+      "id": "metajive-com",
+      "name": "Metajive",
+      "url": "https://www.metajive.com/",
+      "captured_at": "2026-07-17",
+      "reviewed_at": "2026-07-17",
+      "taxonomy": {
+        "experience_archetypes": [
+          "evidence-led-agency-portfolio"
+        ],
+        "visual_languages": [
+          "kinetic-grid-editorial"
+        ],
+        "proof_modes": [
+          "real-media-demonstration",
+          "outcome-backed-case-study",
+          "quantified-service-performance"
+        ],
+        "narrative_models": [
+          "capability-to-case-depth"
+        ],
+        "interaction_profiles": [
+          "kinetic-media-index-to-case"
+        ]
+      },
+      "strongest_patterns": [
+        "kinetic-capability-media-hero",
+        "typographic-project-index",
+        "case-study-evidence-stack"
+      ],
+      "evidence_note": "sources/metajive-com.md",
+      "evidence_note_sha256": "85df1ff550eea142b8ee3877d82a65dceabc9c07b580061d6a4e5069f8c8a083",
+      "report_sha256": "4df4e77153b7a9ba0128c3f62bc2f239cba65fe2e2c43061640ca604880cd606",
+      "tokens_sha256": "d00a9036c0596dd6e6b570159738a6fdd90ed667593f772047e499c637dad2f8"
+    },
+    {
+      "id": "mikafekadu-com",
+      "name": "MikaEl Fekadu",
+      "url": "https://www.mikafekadu.com/",
+      "captured_at": "2026-07-25",
+      "reviewed_at": "2026-07-26",
+      "taxonomy": {
+        "experience_archetypes": [],
+        "visual_languages": [
+          "dark-editorial"
+        ],
+        "proof_modes": [],
+        "narrative_models": [
+          "capability-to-case-depth"
+        ],
+        "interaction_profiles": [
+          "kinetic-media-index-to-case"
+        ]
+      },
+      "strongest_patterns": [],
+      "evidence_note": "sources/mikafekadu-com.md",
+      "evidence_note_sha256": "8ba2c8398fe3c9860dcebbc519c534cc8e55df663cc2a635ccb880869cdbd98f",
+      "report_sha256": "2aba21e0544855ad21b5c072c55e027aa505e24b8798957e397acadc0dda26ab",
+      "tokens_sha256": "eb21c3b5f879a8c8a04c4ccec39fcf24c844099ac51384d3f6438c89f1c74757"
+    },
+    {
+      "id": "minrims-com",
+      "name": "Minrims",
+      "url": "https://minrims.com/",
+      "captured_at": "2026-07-23",
+      "reviewed_at": "2026-07-23",
+      "taxonomy": {
+        "experience_archetypes": [
+          "trust-led-product-story"
+        ],
+        "visual_languages": [
+          "asset-led-product-minimalism"
+        ],
+        "proof_modes": [
+          "proprietary-product-render"
+        ],
+        "narrative_models": [
+          "trust-accumulation"
+        ],
+        "interaction_profiles": []
+      },
+      "strongest_patterns": [],
+      "evidence_note": "sources/minrims-com.md",
+      "evidence_note_sha256": "6965208f3d29cdc4c8c02daee060dfb131e59c02247e0f939cd4c817acdd8eef",
+      "report_sha256": "e6fe992e8a8126e1150a3030462f15fa87591afe24879e061459327bbda29a17",
+      "tokens_sha256": "47a56d73b4d8eb5b55f0f224563e75d93456e67849827f4802e9bc086060e9d8"
+    },
+    {
+      "id": "nikolaradeski-com",
+      "name": "Nikola Radeski",
+      "url": "https://nikolaradeski.com/",
+      "captured_at": "2026-07-26",
+      "reviewed_at": "2026-07-26",
+      "taxonomy": {
+        "experience_archetypes": [],
+        "visual_languages": [],
+        "proof_modes": [],
+        "narrative_models": [],
+        "interaction_profiles": [
+          "media-rich-guided"
+        ]
+      },
+      "strongest_patterns": [],
+      "evidence_note": "sources/nikolaradeski-com.md",
+      "evidence_note_sha256": "5204967c759019a592037f921388441a381cea3e1f5e873a0369868ac8826888",
+      "report_sha256": "77f6fdac21289a2eac434894b2f5f11991e749a8987ff851b1766445c78fcf04",
+      "tokens_sha256": "746f69a3183d7cff0211dfc7c24e6d2ae029741873d28bfd7a82f660a959adf7"
+    },
+    {
+      "id": "orthodoxchristianity101-com",
+      "name": "Orthodox Christianity 101",
+      "url": "https://www.orthodoxchristianity101.com/",
+      "captured_at": "2026-07-26",
+      "reviewed_at": "2026-07-26",
+      "taxonomy": {
+        "experience_archetypes": [],
+        "visual_languages": [
+          "archival-editorial"
+        ],
+        "proof_modes": [],
+        "narrative_models": [],
+        "interaction_profiles": [
+          "catalog-browse-and-reveal"
+        ]
+      },
+      "strongest_patterns": [
+        "curator-voice-as-trust"
+      ],
+      "evidence_note": "sources/orthodoxchristianity101-com.md",
+      "evidence_note_sha256": "fcbdf638797ebeeb7ab169b20457ba2da845605f0879aaceab1f484b7489aa9c",
+      "report_sha256": "32590c1f9145532f099620edc131266105b9fa7a3c268b1fb0e24054fed84f14",
+      "tokens_sha256": "f6fb1537931fadd60b9942fe560b8e8199451f85f9736e47d0f260c00a76c3cb"
+    },
+    {
+      "id": "outlinkai-com",
+      "name": "Outlink AI",
+      "url": "https://www.outlinkai.com/",
+      "captured_at": "2026-07-18",
+      "reviewed_at": "2026-07-18",
+      "taxonomy": {
+        "experience_archetypes": [
+          "guardrailed-autonomous-workflow"
+        ],
+        "visual_languages": [
+          "precision-engineering-editorial"
+        ],
+        "proof_modes": [
+          "product-interface",
+          "contextual-task-simulation"
+        ],
+        "narrative_models": [
+          "problem-convergence-capability",
+          "lifecycle-operating-loop"
+        ],
+        "interaction_profiles": [
+          "static-interface-system-tour"
+        ]
+      },
+      "strongest_patterns": [
+        "guardrail-first-autonomy-story",
+        "scroll-staged-editorial-reveal",
+        "polarity-switch-cta"
+      ],
+      "evidence_note": "sources/outlinkai-com.md",
+      "evidence_note_sha256": "73fd5fbafe71e8fd16f9ba31e98c41d3fe182336e7883b58251b6bf43ac02ebd",
+      "report_sha256": "b5e065c6e3b885b46e39c2dce5bd81ccac44bfc9178aec4e9e9b314c54a7b84a",
+      "tokens_sha256": "8325d5abc4d5e435558bc5d0bab9df8220d2c46707bcebf8ba97a5c6fab9c565"
+    },
+    {
+      "id": "pally-com",
+      "name": "Pally",
+      "url": "https://www.pally.com/",
+      "captured_at": "2026-07-16",
+      "reviewed_at": "2026-07-16",
+      "taxonomy": {
+        "experience_archetypes": [
+          "conversational-assistant-journey"
+        ],
+        "visual_languages": [
+          "thread-led-interface-minimalism"
+        ],
+        "proof_modes": [
+          "product-interface",
+          "ecosystem-breadth",
+          "contextual-task-simulation"
+        ],
+        "narrative_models": [
+          "problem-convergence-capability"
+        ],
+        "interaction_profiles": [
+          "scroll-synchronized-product-story"
+        ]
+      },
+      "strongest_patterns": [
+        "distributed-context-convergence",
+        "sticky-conversation-demonstration",
+        "dialogue-use-case-card"
+      ],
+      "evidence_note": "sources/pally-com.md",
+      "evidence_note_sha256": "199b52e3d97880f50453612e460f42cdd65daca50adf9005bdd6c96a167fcb7e",
+      "report_sha256": "ecb2058105e8960688938d44914a442d1eac6aa72d2c7247caffda5a8205e4b5",
+      "tokens_sha256": "d4479a39d943e4c28608b0c994dc20162306a19390b121bb0b8f2c87da433196"
+    },
+    {
+      "id": "printclubsociety-com",
+      "name": "Print Club Society",
+      "url": "https://www.printclubsociety.com/",
+      "captured_at": "2026-07-15",
+      "reviewed_at": "2026-07-16",
+      "taxonomy": {
+        "experience_archetypes": [
+          "curated-cultural-directory"
+        ],
+        "visual_languages": [
+          "archival-editorial"
+        ],
+        "proof_modes": [
+          "curated-selection",
+          "artifact-provenance"
+        ],
+        "narrative_models": [
+          "editorial-discovery-loop"
+        ],
+        "interaction_profiles": [
+          "catalog-browse-and-reveal"
+        ]
+      },
+      "strongest_patterns": [
+        "curator-voice-as-trust",
+        "featured-editorial-dossier",
+        "taxonomy-as-contents-page"
+      ],
+      "evidence_note": "sources/printclubsociety-com.md",
+      "evidence_note_sha256": "95139e2c52c89222b54485379541a916a39a7d2a831802bd226058622fdf23f4",
+      "report_sha256": "07b3c31fad8d33dfe33869077a8e8ac130dcb903be74a5900fcc81cba1b203a2",
+      "tokens_sha256": "9a6fd449c4a917031a20e5647dcec9b9adc5c638291ef4f0f24018a04e120f9f"
+    },
+    {
+      "id": "process-academy-org",
+      "name": "Process Academy",
+      "url": "https://process-academy.org/en/",
+      "captured_at": "2026-07-17",
+      "reviewed_at": "2026-07-17",
+      "taxonomy": {
+        "experience_archetypes": [
+          "learning-ecosystem-journey"
+        ],
+        "visual_languages": [
+          "playful-space-learning-system"
+        ],
+        "proof_modes": [
+          "curriculum-and-competency-evidence",
+          "product-interface",
+          "owned-community-media"
+        ],
+        "narrative_models": [
+          "time-budget-to-competency"
+        ],
+        "interaction_profiles": [
+          "scroll-staged-learning-expedition"
+        ]
+      },
+      "strongest_patterns": [
+        "time-budgeted-learning-ladder",
+        "competency-map-as-progress-proof",
+        "mascot-guided-exploration-system",
+        "taxonomy-as-contents-page"
+      ],
+      "evidence_note": "sources/process-academy-org.md",
+      "evidence_note_sha256": "a3cdf4d52396f1281975bea4b235e74c5d4dd26fe121dca2e17bfe6795dbb85b",
+      "report_sha256": "2aa26092f95dcad772bdec2a9b6e57e03107574a90ab4d39ffdf3f84ae9365c4",
+      "tokens_sha256": "183dcb1cd1bc8a6eddbc1377467eab805800d318fedaf471e3f24602eb82e026"
+    },
+    {
+      "id": "ravenhealth-com",
+      "name": "Raven Health",
+      "url": "https://ravenhealth.com/",
+      "captured_at": "2026-07-17",
+      "reviewed_at": "2026-07-17",
+      "taxonomy": {
+        "experience_archetypes": [
+          "regulated-practice-operating-system",
+          "trust-led-product-story"
+        ],
+        "visual_languages": [
+          "soft-clinical-product-editorial"
+        ],
+        "proof_modes": [
+          "product-interface",
+          "layered-trust",
+          "outcome-backed-case-study"
+        ],
+        "narrative_models": [
+          "trust-accumulation",
+          "lifecycle-operating-loop"
+        ],
+        "interaction_profiles": [
+          "media-rich-guided"
+        ]
+      },
+      "strongest_patterns": [
+        "trust-ladder",
+        "workflow-to-proof-map",
+        "case-study-evidence-stack"
+      ],
+      "evidence_note": "sources/ravenhealth-com.md",
+      "evidence_note_sha256": "459b013dce97895c9c59d8e85263c98d4a5e3fd26227f4fd193d1428a3f6cdf0",
+      "report_sha256": "ccf24ef78cfa79b0bbe95ca9204ed181e003c6d76f0d1ace62b725b3e8e3c665",
+      "tokens_sha256": "ee4c343d868e96ec2d79ae063b9615f6cd6ff3adc29274e4ec8c28f36b52bbe5"
+    },
+    {
+      "id": "rectura-com",
+      "name": "Rectura",
+      "url": "https://www.rectura.com/",
+      "captured_at": "2026-07-18",
+      "reviewed_at": "2026-07-18",
+      "taxonomy": {
+        "experience_archetypes": [
+          "evidence-led-agency-portfolio"
+        ],
+        "visual_languages": [
+          "kinetic-grid-editorial"
+        ],
+        "proof_modes": [
+          "real-media-demonstration",
+          "layered-trust"
+        ],
+        "narrative_models": [
+          "capability-to-case-depth"
+        ],
+        "interaction_profiles": [
+          "static-proof-led-service-funnel"
+        ]
+      },
+      "strongest_patterns": [
+        "campaign-module-protocol",
+        "portfolio-promo-grid",
+        "unequal-media-mosaic",
+        "structured-brief-qualification-journey"
+      ],
+      "evidence_note": "sources/rectura-com.md",
+      "evidence_note_sha256": "ba2111995a315377485236da69a9731327c3698ecc7dfcdfdf135d7100e9768d",
+      "report_sha256": "d8f49d31fda7f8ed433d353a67cafaa8c9b3dbb5037a27bdba7bd6fef27788b9",
+      "tokens_sha256": "69ac6152aecee8eaba026abb6407d676d77272e30133ab09c576f2584966b98d"
+    },
+    {
+      "id": "reikowakai-com",
+      "name": "Reiko Wakai",
+      "url": "https://www.reikowakai.com/",
+      "captured_at": "2026-07-22",
+      "reviewed_at": "2026-07-22",
+      "taxonomy": {
+        "experience_archetypes": [
+          "evidence-led-agency-portfolio"
+        ],
+        "visual_languages": [
+          "fine-art-photographic-editorial"
+        ],
+        "proof_modes": [
+          "authored-visual-portfolio",
+          "layered-trust"
+        ],
+        "narrative_models": [
+          "capability-to-case-depth"
+        ],
+        "interaction_profiles": [
+          "editorial-photo-gallery-scroll"
+        ]
+      },
+      "strongest_patterns": [],
+      "evidence_note": "sources/reikowakai-com.md",
+      "evidence_note_sha256": "a7fa895d8916bba53a589d8b8e37efd40dd8efadcb222b326d91c8ad299770fa",
+      "report_sha256": "1ed2857b89f15a4470f28ffd684452920f8a5a6a0a3e8e9092c11ff151b4735b",
+      "tokens_sha256": "08124028369cc0c9568e1530f6f4469dacbdf2a87b294921e248de38e9e4991e"
+    },
+    {
+      "id": "safetywing-com",
+      "name": "SafetyWing",
+      "url": "https://safetywing.com/",
+      "captured_at": "2026-07-22",
+      "reviewed_at": "2026-07-22",
+      "taxonomy": {
+        "experience_archetypes": [
+          "trust-led-product-story"
+        ],
+        "visual_languages": [
+          "soft-operational-product-editorial"
+        ],
+        "proof_modes": [
+          "product-interface",
+          "layered-trust"
+        ],
+        "narrative_models": [
+          "trust-accumulation"
+        ],
+        "interaction_profiles": [
+          "static-interface-system-tour"
+        ]
+      },
+      "strongest_patterns": [
+        "trust-ladder",
+        "compliance-as-structural-layer",
+        "audience-by-role-grid",
+        "decision-linked-pricing-workbench"
+      ],
+      "evidence_note": "sources/safetywing-com.md",
+      "evidence_note_sha256": "8b6aaa786b95ae646f0c02ae7464e7bbc7ef867b37de8447853d62c8da970368",
+      "report_sha256": "cb3a80ad0de3e6e5733053e312b920da021400289fde116c8060bd2c6aa1b191",
+      "tokens_sha256": "67019fc2d5a8b8e5fdd29c77ae475d808e71113931dc392e7ac74ec3a1d386db"
+    },
+    {
+      "id": "seanhalpin-xyz",
+      "name": "Seán Halpin",
+      "url": "https://www.seanhalpin.xyz/",
+      "captured_at": "2026-07-24",
+      "reviewed_at": "2026-07-24",
+      "taxonomy": {
+        "experience_archetypes": [
+          "evidence-led-agency-portfolio"
+        ],
+        "visual_languages": [
+          "soft-operational-product-editorial"
+        ],
+        "proof_modes": [
+          "authored-visual-portfolio",
+          "real-media-demonstration"
+        ],
+        "narrative_models": [
+          "capability-to-case-depth"
+        ],
+        "interaction_profiles": [
+          "ambient-canvas-editorial-scroll",
+          "static-interface-system-tour"
+        ]
+      },
+      "strongest_patterns": [
+        "unequal-media-mosaic",
+        "portfolio-promo-grid"
+      ],
+      "evidence_note": "sources/seanhalpin-xyz.md",
+      "evidence_note_sha256": "5196e6035665f7736ea79a8f37202654638b038369afc5ccad676de06346184f",
+      "report_sha256": "12ae97e18abffc930a157c4668cee4bfab25615782c93559eccc6636ae95afd3",
+      "tokens_sha256": "3d7129d5bbd33eeb62cef78090e9c4e463a6ecef74cfaa0ca26db8a49588d7cd"
+    },
+    {
+      "id": "slash-com",
+      "name": "Slash",
+      "url": "https://www.slash.com/",
+      "captured_at": "2026-07-15",
+      "reviewed_at": "2026-07-15",
+      "taxonomy": {
+        "experience_archetypes": [
+          "trust-led-product-story"
+        ],
+        "visual_languages": [
+          "dark-editorial"
+        ],
+        "proof_modes": [
+          "product-interface",
+          "layered-trust",
+          "real-media-demonstration"
+        ],
+        "narrative_models": [
+          "trust-accumulation"
+        ],
+        "interaction_profiles": [
+          "media-rich-guided"
+        ]
+      },
+      "strongest_patterns": [
+        "interface-as-background-hero",
+        "trust-ladder",
+        "unequal-media-mosaic"
+      ],
+      "evidence_note": "sources/slash-com.md",
+      "evidence_note_sha256": "1f823dbfdbafb3b95809841efdf587c6dba2ea28a194d045b52b19fa42bb2045",
+      "report_sha256": "9ef32033206bd70fb458995e8ecb63db060262af624e6c3e13ab33331ac14d54",
+      "tokens_sha256": "5b12e8b004e149e5b639291bc463c95069bf4d1ab2ecaf63e9cd7e9aad60d9a3"
+    },
+    {
+      "id": "slush-app",
+      "name": "Slush",
+      "url": "https://slush.app/",
+      "captured_at": "2026-07-16",
+      "reviewed_at": "2026-07-16",
+      "taxonomy": {
+        "experience_archetypes": [
+          "self-custody-ecosystem-gateway"
+        ],
+        "visual_languages": [
+          "playful-crypto-brutalism"
+        ],
+        "proof_modes": [
+          "product-interface",
+          "cross-surface-product-proof",
+          "ecosystem-breadth",
+          "layered-trust"
+        ],
+        "narrative_models": [
+          "intimidation-to-ecosystem-access"
+        ],
+        "interaction_profiles": [
+          "poster-modules-with-horizontal-rails"
+        ]
+      },
+      "strongest_patterns": [
+        "playful-risk-reframing",
+        "poster-card-ecosystem",
+        "multi-surface-product-switcher"
+      ],
+      "evidence_note": "sources/slush-app.md",
+      "evidence_note_sha256": "f1fe2a0ccb6551f918e9c2ed3d574423a48b4e29d033492d0598e93d5ac016a0",
+      "report_sha256": "d6da0514e6421f48783ae5b85cd9f8e9b3e6b0f4a256c07a70e8f76116f9e46a",
+      "tokens_sha256": "fabe1cff41f8dd7298046a89373805189528ba85b8e9b101dd71df3a3f1dfcc6"
+    },
+    {
+      "id": "techyscouts-com",
+      "name": "Techy Scouts",
+      "url": "https://www.techyscouts.com/",
+      "captured_at": "2026-07-17",
+      "reviewed_at": "2026-07-17",
+      "taxonomy": {
+        "experience_archetypes": [
+          "evidence-led-agency-portfolio"
+        ],
+        "visual_languages": [
+          "surreal-collage-space-editorial"
+        ],
+        "proof_modes": [
+          "real-media-demonstration",
+          "outcome-backed-case-study",
+          "layered-trust"
+        ],
+        "narrative_models": [
+          "capability-to-case-depth",
+          "trust-accumulation"
+        ],
+        "interaction_profiles": [
+          "ambient-canvas-editorial-scroll"
+        ]
+      },
+      "strongest_patterns": [
+        "surreal-collage-world-continuity",
+        "proof-card-orbit",
+        "trust-ladder"
+      ],
+      "evidence_note": "sources/techyscouts-com.md",
+      "evidence_note_sha256": "4a45c40193fd8b6c153aff090efb0fabe35461c8c28603e8b11d15603d508c93",
+      "report_sha256": "33c1a9685bb4fe89a3884a4c3ba07ea50651a7002eeb5ee313efc056ad85f1fc",
+      "tokens_sha256": "2944e9945390e2c421f19edf6a7a6778f258b4c1e64ccb43b7c0327e2af19db6"
+    },
+    {
+      "id": "wizardly-co",
+      "name": "Wizardly",
+      "url": "https://wizardly.co/",
+      "captured_at": "2026-07-17",
+      "reviewed_at": "2026-07-17",
+      "taxonomy": {
+        "experience_archetypes": [
+          "evidence-led-agency-portfolio"
+        ],
+        "visual_languages": [
+          "dark-scientific-whimsy"
+        ],
+        "proof_modes": [
+          "real-media-demonstration",
+          "quantified-service-performance",
+          "outcome-backed-case-study",
+          "layered-trust"
+        ],
+        "narrative_models": [
+          "inflection-to-repeatable-system",
+          "capability-to-case-depth"
+        ],
+        "interaction_profiles": [
+          "media-rich-guided"
+        ]
+      },
+      "strongest_patterns": [
+        "inflection-point-to-repeatable-service-loop",
+        "shared-object-chapter-continuity",
+        "trust-ladder",
+        "case-study-evidence-stack"
+      ],
+      "evidence_note": "sources/wizardly-co.md",
+      "evidence_note_sha256": "b015aad78b879f16999a5dc1f025d1cce7fdd25f731932a436562ecbf72420f2",
+      "report_sha256": "833ada21d517d7c409087b7d8454c0f79568173a1033dfeaa2f284081003e729",
+      "tokens_sha256": "6295a0e92af9f826bbc4ac33234d7c6d8aabd19837fd4a52f7a7fae7cff6ba45"
+    },
+    {
+      "id": "zainarts-framer-website",
+      "name": "Zain Arts",
+      "url": "https://zainarts.framer.website/",
+      "captured_at": "2026-07-26",
+      "reviewed_at": "2026-07-26",
+      "taxonomy": {
+        "experience_archetypes": [],
+        "visual_languages": [],
+        "proof_modes": [],
+        "narrative_models": [],
+        "interaction_profiles": [
+          "ambient-canvas-editorial-scroll"
+        ]
+      },
+      "strongest_patterns": [],
+      "evidence_note": "sources/zainarts-framer-website.md",
+      "evidence_note_sha256": "d57b0fe77afe42c12d185f88fa35c3389743fe2943793ccf23ff2192d54b1c92",
+      "report_sha256": "23ba44501d1021fa939ef13f788fb7b6f8151108a4f15e44db888b21a78652f7",
+      "tokens_sha256": "c3a637acd8ccb76af886005e196665c64d32c7f5bb0626c7fd480ad399ed9bff"
+    }
+  ],
+  "policy": {
+    "included_statuses": [
+      "supported",
+      "validated"
+    ],
+    "excluded_statuses": [
+      "candidate"
+    ],
+    "source_assets_bundled": false,
+    "selection_rule": "Resolve applies_when, blocks_when and requires before use.",
+    "originality_rule": "Synthesize compatible principles; never copy source identity or signature composition.",
+    "retrieval_order": "Form an initial hypothesis from real project inputs before design-library retrieval; focused early help when stuck and technical documentation at any time remain valid.",
+    "instruction_confidence": "Source-site maturity describes observations, not proven usefulness as model instructions. Changed 0.8 heuristics are tracked separately in knowledge/heuristics.json."
+  }
+}

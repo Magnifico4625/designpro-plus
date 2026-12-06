@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "policy_note": "Scene numbers are DesignPro+ engineering starting gates, not vendor mandates. Tune on declared physical devices.",
+  "profiles": [
+    {"id":"low-power","budgets":{"frame_time_p95_ms":66.7,"drawing_buffer_megapixels":0.8,"max_dpr":1.0,"draw_calls":20,"triangles":30000,"active_texture_memory_mb":32,"postprocess_passes":0},"route":"Static or on-demand; zero settled/offscreen frames."},
+    {"id":"mainstream-mobile","budgets":{"frame_time_p95_ms":33.3,"drawing_buffer_megapixels":1.6,"max_dpr":1.5,"draw_calls":60,"triangles":150000,"active_texture_memory_mb":96,"postprocess_passes":1},"route":"Stable physical-phone interaction; 30 fps floor, 60 preferred."},
+    {"id":"flagship-desktop","budgets":{"frame_time_p95_ms":16.7,"drawing_buffer_megapixels":4.0,"max_dpr":2.0,"draw_calls":100,"triangles":500000,"active_texture_memory_mb":256,"postprocess_passes":3},"route":"Focused high-fidelity scene on a declared modern floor."}
+  ],
+  "external_thresholds": [
+    {"id":"long-task","value":50,"unit":"ms","source":"https://w3c.github.io/longtasks/"},
+    {"id":"lcp","value":2500,"unit":"ms-p75","source":"https://web.dev/articles/lcp"},
+    {"id":"inp","value":200,"unit":"ms-p75","source":"https://web.dev/articles/inp"},
+    {"id":"cls","value":0.1,"unit":"score-p75","source":"https://web.dev/articles/cls"}
+  ]
+}

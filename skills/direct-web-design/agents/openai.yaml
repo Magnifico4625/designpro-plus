@@ -1,0 +1,4 @@
+interface:
+  display_name: "Direct Web Design"
+  short_description: "Create and visually test one web direction"
+  default_prompt: "Use $direct-web-design to form one distinctive provisional direction and choose an image concept or coded slice to test it before direction lock."

@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "receipt_id": "proof-studio-correction-one",
+  "project_id": "proof-studio",
+  "project_revision": "p1",
+  "direction_id": "evidence-editorial",
+  "direction_revision": "d1",
+  "asset_plan_revision": "assets1",
+  "source_build_id": "proof-studio-build-zero",
+  "corrected_build_id": "proof-studio-build-one",
+  "corrected_build_revision": "b2",
+  "verified_qa_run_id": "proof-studio-qa-one",
+  "corrected_source_revision": "fixture-r2",
+  "implemented_at": "2026-07-27T12:20:00+03:00",
+  "fixed_findings": ["finding-mobile-proof-order"],
+  "files_changed": ["src/styles.css"],
+  "retest_cells": [
+    {
+      "route": "/",
+      "viewport": "mobile-320",
+      "state": "focus-visible",
+      "input_mode": "keyboard",
+      "motion_mode": "static-or-no-js",
+      "theme": "default",
+      "locale": "en-US",
+      "network_profile": "normal"
+    }
+  ],
+  "verification_evidence": ["evidence/fixture-qa-report.json"],
+  "residual_limitations": ["Final locale count remains unresolved"],
+  "verdict": "approved_with_corrections"
+}

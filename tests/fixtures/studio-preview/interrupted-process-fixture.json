@@ -1,0 +1,7 @@
+{
+  "scenario": "interrupted-process",
+  "injected_exception": "KeyboardInterrupt",
+  "expected_state": "stopped",
+  "expected_reason": "interrupted",
+  "port_release_required": true
+}

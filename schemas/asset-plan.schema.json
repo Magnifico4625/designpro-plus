@@ -1,0 +1,444 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://designpro.plus/schemas/asset-plan.schema.json",
+  "title": "Asset Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "plan_id",
+    "project_id",
+    "project_revision",
+    "revision",
+    "assets",
+    "directions"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "plan_id": { "$ref": "#/$defs/id" },
+    "project_id": { "$ref": "#/$defs/id" },
+    "project_revision": { "$ref": "#/$defs/revision" },
+    "revision": { "$ref": "#/$defs/revision" },
+    "assets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/asset" }
+    },
+    "directions": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/feasibility" }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "revision": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$" },
+    "text": { "type": "string", "minLength": 1 },
+    "nullableText": { "type": ["string", "null"], "minLength": 1 },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?![A-Za-z]:)(?![\\\\/])(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$))(?!.*\\\\).+$"
+    },
+    "resourceLocation": {
+      "anyOf": [
+        { "$ref": "#/$defs/path" },
+        {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        }
+      ]
+    },
+    "nullableResourceLocation": {
+      "anyOf": [
+        { "type": "null" },
+        { "$ref": "#/$defs/resourceLocation" }
+      ]
+    },
+    "stringList": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/text" },
+      "uniqueItems": true
+    },
+    "idList": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/id" },
+      "uniqueItems": true
+    },
+    "nonEmptyIdList": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/id" },
+      "uniqueItems": true
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "role",
+        "source",
+        "rights",
+        "integrity",
+        "production",
+        "derivatives",
+        "delivery",
+        "fallback",
+        "directions"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "type": {
+          "enum": [
+            "image",
+            "video",
+            "audio",
+            "font",
+            "illustration",
+            "3d",
+            "data",
+            "document",
+            "ui-capture"
+          ]
+        },
+        "role": {
+          "enum": ["proof", "identity", "explanation", "atmosphere", "utility"]
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["creator", "location", "captured_or_created_at", "sha256"],
+          "properties": {
+            "creator": { "$ref": "#/$defs/nullableText" },
+            "location": { "$ref": "#/$defs/resourceLocation" },
+            "captured_or_created_at": {
+              "type": ["string", "null"],
+              "format": "date"
+            },
+            "sha256": {
+              "type": ["string", "null"],
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        "rights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "owner",
+            "license_record",
+            "channels",
+            "attribution",
+            "expires_at"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "unknown",
+                "pending",
+                "approved",
+                "restricted",
+                "expired",
+                "blocked"
+              ]
+            },
+            "owner": { "$ref": "#/$defs/nullableText" },
+            "license_record": { "$ref": "#/$defs/nullableResourceLocation" },
+            "channels": { "$ref": "#/$defs/stringList" },
+            "attribution": { "$ref": "#/$defs/nullableText" },
+            "expires_at": { "type": ["string", "null"], "format": "date" }
+          }
+        },
+        "integrity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "claim_ids",
+            "synthetic",
+            "sample_state",
+            "freshness_review_at"
+          ],
+          "properties": {
+            "claim_ids": { "$ref": "#/$defs/idList" },
+            "synthetic": { "enum": [true, false, "unknown"] },
+            "sample_state": { "type": "boolean" },
+            "freshness_review_at": {
+              "type": ["string", "null"],
+              "format": "date"
+            }
+          }
+        },
+        "production": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "owner",
+            "source_dimensions",
+            "focal_subject",
+            "edit_notes",
+            "acceptance_test",
+            "due_before"
+          ],
+          "properties": {
+            "state": { "enum": ["ready", "conditional", "blocked"] },
+            "owner": { "$ref": "#/$defs/nullableText" },
+            "source_dimensions": { "$ref": "#/$defs/nullableText" },
+            "focal_subject": { "$ref": "#/$defs/nullableText" },
+            "edit_notes": { "$ref": "#/$defs/stringList" },
+            "acceptance_test": { "$ref": "#/$defs/text" },
+            "due_before": {
+              "enum": ["direction-gate", "execution", "qa", "delivery"]
+            }
+          }
+        },
+        "derivatives": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["context", "state", "specification"],
+            "properties": {
+              "context": {
+                "enum": [
+                  "desktop",
+                  "tablet",
+                  "mobile-390",
+                  "mobile-320",
+                  "reduced-motion",
+                  "reduced-data",
+                  "missing",
+                  "social",
+                  "locale"
+                ]
+              },
+              "state": { "enum": ["ready", "pending", "not-applicable"] },
+              "specification": { "$ref": "#/$defs/text" }
+            }
+          }
+        },
+        "delivery": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "priority",
+            "format_policy",
+            "layout_reservation",
+            "alt_caption_long_description",
+            "byte_budget_bytes",
+            "loading_strategy"
+          ],
+          "properties": {
+            "priority": { "enum": ["critical", "high", "normal", "deferred"] },
+            "format_policy": { "$ref": "#/$defs/stringList" },
+            "layout_reservation": { "$ref": "#/$defs/nullableText" },
+            "alt_caption_long_description": { "$ref": "#/$defs/stringList" },
+            "byte_budget_bytes": {
+              "type": ["integer", "null"],
+              "minimum": 0
+            },
+            "loading_strategy": { "$ref": "#/$defs/text" }
+          }
+        },
+        "fallback": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["asset_id", "semantic_summary"],
+          "properties": {
+            "asset_id": {
+              "anyOf": [
+                { "$ref": "#/$defs/id" },
+                { "type": "null" }
+              ]
+            },
+            "semantic_summary": { "$ref": "#/$defs/nullableText" }
+          }
+        },
+        "generation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "brief_id",
+            "receipt_id",
+            "review_status",
+            "disclosure"
+          ],
+          "properties": {
+            "brief_id": { "$ref": "#/$defs/id" },
+            "receipt_id": { "$ref": "#/$defs/id" },
+            "review_status": { "const": "approved" },
+            "disclosure": { "$ref": "#/$defs/text" }
+          }
+        },
+        "directions": { "$ref": "#/$defs/nonEmptyIdList" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "rights": {
+                "properties": {
+                  "status": { "enum": ["approved", "restricted"] }
+                }
+              }
+            },
+            "required": ["rights"]
+          },
+          "then": {
+            "properties": {
+              "rights": {
+                "properties": {
+                  "owner": { "type": "string", "minLength": 1 },
+                  "license_record": { "type": "string", "minLength": 1 },
+                  "channels": { "minItems": 1 }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "delivery": {
+                "properties": { "priority": { "const": "critical" } }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "production": {
+                "properties": { "owner": { "type": "string", "minLength": 1 } }
+              },
+              "fallback": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "asset_id": { "type": "string", "minLength": 1 }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "semantic_summary": { "type": "string", "minLength": 1 }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": { "const": "proof" },
+              "integrity": {
+                "properties": { "synthetic": { "const": true } }
+              }
+            },
+            "required": ["role", "integrity"]
+          },
+          "then": {
+            "properties": {
+              "integrity": {
+                "properties": { "sample_state": { "const": true } }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "integrity": {
+                "properties": { "synthetic": { "const": true } }
+              }
+            },
+            "required": ["integrity"]
+          },
+          "then": {
+            "required": ["generation"]
+          }
+        }
+      ]
+    },
+    "feasibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "direction_id",
+        "status",
+        "primary_proof_ready",
+        "critical_assets",
+        "missing_assets",
+        "rights_blocks",
+        "production_cost_band",
+        "maintenance_cost_band",
+        "earliest_ready_at",
+        "fallback_direction_delta",
+        "decision",
+        "unresolved_tasks",
+        "acceptance_test"
+      ],
+      "properties": {
+        "direction_id": { "$ref": "#/$defs/id" },
+        "status": { "enum": ["ready", "conditional", "blocked"] },
+        "primary_proof_ready": { "type": "boolean" },
+        "critical_assets": { "$ref": "#/$defs/idList" },
+        "missing_assets": { "$ref": "#/$defs/idList" },
+        "rights_blocks": { "$ref": "#/$defs/idList" },
+        "production_cost_band": {
+          "enum": ["low", "medium", "high", "unknown"]
+        },
+        "maintenance_cost_band": {
+          "enum": ["low", "medium", "high", "unknown"]
+        },
+        "earliest_ready_at": { "type": ["string", "null"], "format": "date" },
+        "fallback_direction_delta": { "$ref": "#/$defs/stringList" },
+        "decision": { "$ref": "#/$defs/text" },
+        "unresolved_tasks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["owner", "action", "acceptance_test", "due_before"],
+            "properties": {
+              "owner": { "$ref": "#/$defs/text" },
+              "action": { "$ref": "#/$defs/text" },
+              "acceptance_test": { "$ref": "#/$defs/text" },
+              "due_before": {
+                "enum": ["direction-gate", "execution", "qa", "delivery"]
+              }
+            }
+          }
+        },
+        "acceptance_test": { "$ref": "#/$defs/text" }
+      }
+      ,
+      "allOf": [
+        {
+          "if": {
+            "properties": { "status": { "const": "ready" } },
+            "required": ["status"]
+          },
+          "then": {
+            "properties": {
+              "critical_assets": { "minItems": 1 },
+              "unresolved_tasks": { "maxItems": 0 },
+              "missing_assets": { "maxItems": 0 },
+              "rights_blocks": { "maxItems": 0 }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "status": { "const": "conditional" } },
+            "required": ["status"]
+          },
+          "then": {
+            "properties": { "unresolved_tasks": { "minItems": 1 } }
+          }
+        }
+      ]
+    }
+  }
+}

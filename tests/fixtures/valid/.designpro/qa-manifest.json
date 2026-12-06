@@ -1,0 +1,257 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "proof-studio-qa-one",
+  "project_id": "proof-studio",
+  "project_revision": "p1",
+  "direction_id": "evidence-editorial",
+  "direction_revision": "d1",
+  "asset_plan_revision": "assets1",
+  "build_receipt": "proof-studio-build-one",
+  "build_revision": "b2",
+  "adapter": {
+    "id": "generic-static",
+    "version": "1.0.0",
+    "manifest_revision": "a1"
+  },
+  "environment": {
+    "os": "Windows 11",
+    "browser": "Synthetic contract fixture",
+    "browser_version": "not-production-evidence",
+    "timezone": "Europe/Moscow",
+    "font_state": "system"
+  },
+  "routes": [
+    {
+      "path": "/",
+      "required_states": ["default", "focus-visible"]
+    }
+  ],
+  "viewports": [
+    {
+      "id": "mobile-320",
+      "width": 320,
+      "height": 720,
+      "pixel_ratio": 1
+    },
+    {
+      "id": "desktop-1440",
+      "width": 1440,
+      "height": 1000,
+      "pixel_ratio": 1
+    }
+  ],
+  "input_modes": ["keyboard"],
+  "motion_modes": ["full-motion", "reduced-motion", "static-or-no-js"],
+  "themes": ["default"],
+  "locales": ["en-US"],
+  "network_profiles": ["normal"],
+  "required_lanes": [
+    "build",
+    "semantic",
+    "accessibility",
+    "responsive",
+    "visual-direction",
+    "asset-integrity",
+    "performance"
+  ],
+  "baseline": {
+    "revision": null,
+    "environment_class": null,
+    "mask_ledger": []
+  },
+  "budgets": [
+    {
+      "metric": "console-errors",
+      "limit": 0,
+      "actual": 0,
+      "unit": "count",
+      "outcome": "passed"
+    },
+    {
+      "metric": "horizontal-overflow",
+      "limit": false,
+      "actual": false,
+      "unit": "boolean",
+      "outcome": "passed"
+    }
+  ],
+  "commands": [
+    {
+      "id": "fixture-contract-check",
+      "command": "python scripts/validate_artifacts.py tests/fixtures/valid",
+      "started_at": "2026-07-27T12:30:00+03:00",
+      "exit_code": 0,
+      "outcome": "passed",
+      "artifact_refs": ["evidence/fixture-qa-report.json"]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "evidence/fixture-qa-report.json",
+      "kind": "report",
+      "captured_at": "2026-07-27T12:30:00+03:00",
+      "sha256": "4edb825c9aaec454887ace65293427643da0025e3e62f380fda0bf167a9451ea"
+    }
+  ],
+  "cells": [
+    {
+      "route": "/",
+      "viewport": "mobile-320",
+      "state": "default",
+      "input_mode": "keyboard",
+      "motion_mode": "full-motion",
+      "theme": "default",
+      "locale": "en-US",
+      "network_profile": "normal",
+      "status": "passed",
+      "lanes": ["build", "semantic", "accessibility", "responsive", "visual-direction", "asset-integrity", "performance"],
+      "evidence": ["evidence/fixture-qa-report.json"]
+    },
+    {
+      "route": "/",
+      "viewport": "mobile-320",
+      "state": "default",
+      "input_mode": "keyboard",
+      "motion_mode": "reduced-motion",
+      "theme": "default",
+      "locale": "en-US",
+      "network_profile": "normal",
+      "status": "passed",
+      "lanes": ["build", "semantic", "accessibility", "responsive", "visual-direction", "asset-integrity", "performance"],
+      "evidence": ["evidence/fixture-qa-report.json"]
+    },
+    {
+      "route": "/",
+      "viewport": "mobile-320",
+      "state": "default",
+      "input_mode": "keyboard",
+      "motion_mode": "static-or-no-js",
+      "theme": "default",
+      "locale": "en-US",
+      "network_profile": "normal",
+      "status": "passed",
+      "lanes": ["build", "semantic", "accessibility", "responsive", "visual-direction", "asset-integrity", "performance"],
+      "evidence": ["evidence/fixture-qa-report.json"]
+    },
+    {
+      "route": "/",
+      "viewport": "mobile-320",
+      "state": "focus-visible",
+      "input_mode": "keyboard",
+      "motion_mode": "full-motion",
+      "theme": "default",
+      "locale": "en-US",
+      "network_profile": "normal",
+      "status": "passed",
+      "lanes": ["build", "semantic", "accessibility", "responsive", "visual-direction", "asset-integrity", "performance"],
+      "evidence": ["evidence/fixture-qa-report.json"]
+    },
+    {
+      "route": "/",
+      "viewport": "mobile-320",
+      "state": "focus-visible",
+      "input_mode": "keyboard",
+      "motion_mode": "reduced-motion",
+      "theme": "default",
+      "locale": "en-US",
+      "network_profile": "normal",
+      "status": "passed",
+      "lanes": ["build", "semantic", "accessibility", "responsive", "visual-direction", "asset-integrity", "performance"],
+      "evidence": ["evidence/fixture-qa-report.json"]
+    },
+    {
+      "route": "/",
+      "viewport": "mobile-320",
+      "state": "focus-visible",
+      "input_mode": "keyboard",
+      "motion_mode": "static-or-no-js",
+      "theme": "default",
+      "locale": "en-US",
+      "network_profile": "normal",
+      "status": "passed",
+      "lanes": ["build", "semantic", "accessibility", "responsive", "visual-direction", "asset-integrity", "performance"],
+      "evidence": ["evidence/fixture-qa-report.json"]
+    },
+    {
+      "route": "/",
+      "viewport": "desktop-1440",
+      "state": "default",
+      "input_mode": "keyboard",
+      "motion_mode": "full-motion",
+      "theme": "default",
+      "locale": "en-US",
+      "network_profile": "normal",
+      "status": "passed",
+      "lanes": ["build", "semantic", "accessibility", "responsive", "visual-direction", "asset-integrity", "performance"],
+      "evidence": ["evidence/fixture-qa-report.json"]
+    },
+    {
+      "route": "/",
+      "viewport": "desktop-1440",
+      "state": "default",
+      "input_mode": "keyboard",
+      "motion_mode": "reduced-motion",
+      "theme": "default",
+      "locale": "en-US",
+      "network_profile": "normal",
+      "status": "passed",
+      "lanes": ["build", "semantic", "accessibility", "responsive", "visual-direction", "asset-integrity", "performance"],
+      "evidence": ["evidence/fixture-qa-report.json"]
+    },
+    {
+      "route": "/",
+      "viewport": "desktop-1440",
+      "state": "default",
+      "input_mode": "keyboard",
+      "motion_mode": "static-or-no-js",
+      "theme": "default",
+      "locale": "en-US",
+      "network_profile": "normal",
+      "status": "passed",
+      "lanes": ["build", "semantic", "accessibility", "responsive", "visual-direction", "asset-integrity", "performance"],
+      "evidence": ["evidence/fixture-qa-report.json"]
+    },
+    {
+      "route": "/",
+      "viewport": "desktop-1440",
+      "state": "focus-visible",
+      "input_mode": "keyboard",
+      "motion_mode": "full-motion",
+      "theme": "default",
+      "locale": "en-US",
+      "network_profile": "normal",
+      "status": "passed",
+      "lanes": ["build", "semantic", "accessibility", "responsive", "visual-direction", "asset-integrity", "performance"],
+      "evidence": ["evidence/fixture-qa-report.json"]
+    },
+    {
+      "route": "/",
+      "viewport": "desktop-1440",
+      "state": "focus-visible",
+      "input_mode": "keyboard",
+      "motion_mode": "reduced-motion",
+      "theme": "default",
+      "locale": "en-US",
+      "network_profile": "normal",
+      "status": "passed",
+      "lanes": ["build", "semantic", "accessibility", "responsive", "visual-direction", "asset-integrity", "performance"],
+      "evidence": ["evidence/fixture-qa-report.json"]
+    },
+    {
+      "route": "/",
+      "viewport": "desktop-1440",
+      "state": "focus-visible",
+      "input_mode": "keyboard",
+      "motion_mode": "static-or-no-js",
+      "theme": "default",
+      "locale": "en-US",
+      "network_profile": "normal",
+      "status": "passed",
+      "lanes": ["build", "semantic", "accessibility", "responsive", "visual-direction", "asset-integrity", "performance"],
+      "evidence": ["evidence/fixture-qa-report.json"]
+    }
+  ],
+  "finding_ids": ["finding-mobile-proof-order"],
+  "blocked_evidence": [],
+  "outcome": "passed"
+}

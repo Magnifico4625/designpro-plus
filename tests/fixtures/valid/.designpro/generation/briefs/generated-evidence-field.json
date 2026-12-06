@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "brief_id": "generated-evidence-field-brief",
+  "project_id": "proof-studio",
+  "project_revision": "p1",
+  "direction_id": "evidence-editorial",
+  "direction_revision": "d1",
+  "asset_id": "generated-evidence-field",
+  "revision": "gbrief1",
+  "status": "approved",
+  "purpose": {
+    "role": "atmosphere",
+    "placement": "Secondary field behind the evidence index",
+    "business_link": "Makes the evidence-led narrative recognizable without pretending that decorative media is proof",
+    "audience_effect": "Adds restrained authorship while preserving rapid professional scanning",
+    "evidence_boundary": "The field carries no factual claim and is never presented as project evidence"
+  },
+  "authorization": {
+    "policy_mode": "auto-when-needed",
+    "decision": "auto-policy",
+    "approved_by": "Project Contract p1",
+    "approval_record": "Creative policy permits automatic generation only when an approved direction lacks a defined non-proof visual",
+    "approved_at": "2026-07-27T14:20:00+03:00"
+  },
+  "generation": {
+    "mode": "delegated",
+    "agent_model": "gpt-5.6-sol",
+    "profile_exception": null,
+    "reasoning_effort": "medium",
+    "image_tool": "deterministic fixture renderer standing in for imagegen",
+    "candidate_count": 1,
+    "parent_review_required": true
+  },
+  "prompt_contract": {
+    "positive": [
+      "Warm editorial field with one precise vermilion focal marker",
+      "High negative space and a single measured black trajectory"
+    ],
+    "negative": [
+      "No stock-photo language",
+      "No fake interface, metrics, people, logos, words, or evidence"
+    ],
+    "composition": "A wide quiet field with the trajectory crossing the lower two thirds and open copy-safe space above",
+    "focal_subject": "One abstract evidence marker at the trajectory inflection",
+    "palette_relationship": "Warm neutral ground, near-black structure, and one controlled vermilion accent from the direction palette",
+    "typography_policy": "no-generated-text-or-logos",
+    "safe_zones": [
+      "Keep the upper-left 38 percent visually quiet",
+      "Keep the central marker outside the primary text column"
+    ],
+    "source_assets": []
+  },
+  "output_requirements": {
+    "aspect_ratios": ["3:2"],
+    "minimum_width_px": 1200,
+    "preferred_formats": ["svg"],
+    "required_variants": ["desktop", "mobile crop specification"],
+    "fallback": "Remove the atmosphere field and preserve the semantic evidence index"
+  },
+  "review": {
+    "owner": "Parent DesignPro+ agent",
+    "acceptance_tests": [
+      "The result remains clearly non-evidentiary",
+      "The composition preserves the primary text zone",
+      "The field still belongs to the selected direction after brand removal"
+    ],
+    "rejection_triggers": [
+      "Generated text, logos, fake data, or implied project proof",
+      "A generic AI gradient or arbitrary ornamental complexity",
+      "Loss of contrast or reading order at the target crop"
+    ]
+  }
+}

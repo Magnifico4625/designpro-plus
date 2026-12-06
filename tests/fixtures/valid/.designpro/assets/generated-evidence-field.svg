@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="Abstract evidence field">
+  <rect width="1200" height="800" fill="#f2efe8"/>
+  <path d="M120 610C330 220 560 700 790 300S1080 160 1120 190" fill="none" stroke="#1a1a1a" stroke-width="28"/>
+  <circle cx="790" cy="300" r="62" fill="#d94b38"/>
+</svg>

@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://designpro.plus/schemas/cinematic-qa-evidence-0.1.0.json",
+  "title": "Cinematic project QA matrix",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "mode", "checks"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "mode": {"enum": ["template", "project"]},
+    "checks": {
+      "type": "array",
+      "minItems": 38,
+      "items": {"$ref": "#/$defs/check"}
+    }
+  },
+  "$defs": {
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "category",
+        "requirement",
+        "status",
+        "rationale",
+        "required_evidence",
+        "evidence"
+      ],
+      "properties": {
+        "id": {"type": "string", "pattern": "^(design|tech)-[a-z0-9-]+$"},
+        "category": {"enum": ["design", "technical"]},
+        "requirement": {"type": "string", "minLength": 8},
+        "status": {
+          "enum": [
+            "specified",
+            "requires-browser",
+            "blocked",
+            "not-applicable",
+            "measured"
+          ]
+        },
+        "rationale": {"type": "string"},
+        "required_evidence": {"type": "string", "minLength": 5},
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "path"],
+            "properties": {
+              "kind": {"type": "string", "minLength": 3},
+              "path": {"type": "string", "minLength": 3}
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {"enum": ["blocked", "not-applicable"]}
+            },
+            "required": ["status"]
+          },
+          "then": {
+            "properties": {
+              "rationale": {"type": "string", "minLength": 8}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {"const": "measured"}
+            },
+            "required": ["status"]
+          },
+          "then": {
+            "properties": {
+              "evidence": {"type": "array", "minItems": 1}
+            }
+          }
+        }
+      ]
+    }
+  }
+}

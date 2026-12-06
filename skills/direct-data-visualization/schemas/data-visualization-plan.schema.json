@@ -1,0 +1,19 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"DesignPro+ Data Visualization Plan",
+  "type":"object",
+  "required":["schema_version","intent","stack","data","interaction","performance","accessibility","mobile","lifecycle","qa"],
+  "properties":{
+    "schema_version":{"const":"1.0.0"},
+    "intent":{"type":"object","required":["question","pattern_id","rejected_alternatives"]},
+    "stack":{"type":"object","required":["renderer","framework","d3_version","d3_modules","source_ids","ownership"]},
+    "data":{"type":"object","required":["provenance","license","attribution","freshness","missing_values"]},
+    "interaction":{"type":"object","required":["modes","native_scroll_preserved","reset","deep_links"]},
+    "performance":{"type":"object","required":["target_devices","data_rows","visible_marks","measurements","budget"]},
+    "accessibility":{"type":"object","required":["source_html","table_or_list","keyboard","status_text","non_color_encoding","no_js_route"]},
+    "mobile":{"type":"object","required":["renderer","simplification","hover_replacement"]},
+    "lifecycle":{"type":"object","required":["resize","pause","cleanup"]},
+    "qa":{"type":"object","required":["desktop","mobile","data_states"]}
+  },
+  "additionalProperties":false
+}

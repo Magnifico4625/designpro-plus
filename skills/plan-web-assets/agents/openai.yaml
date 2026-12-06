@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plan Web Assets"
+  short_description: "Audit rights, proof, crops, and media readiness"
+  default_prompt: "Use $plan-web-assets to create a production-ready asset plan for this website direction."

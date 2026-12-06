@@ -1,0 +1,31 @@
+{
+  "schema_version": "0.1.0",
+  "project_id": "invalid-example",
+  "intensity": "full-experience",
+  "performance_profile": "unlimited",
+  "semantic_story": {
+    "thesis": "Only visible inside canvas",
+    "primary_action": "",
+    "cta_available_without_timeline": false
+  },
+  "scenes": [
+    {
+      "id": "scene-1",
+      "narrative_purpose": "reveal",
+      "scroll_range": [0, 1],
+      "pinned": true,
+      "layers": [],
+      "motion": {
+        "primary": "unknown-effect",
+        "secondary": []
+      },
+      "desktop": {
+        "mode": "scrubbed"
+      }
+    }
+  ],
+  "runtime": {
+    "renderer": "webgl",
+    "cleanup": []
+  }
+}

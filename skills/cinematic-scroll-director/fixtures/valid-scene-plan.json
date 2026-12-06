@@ -1,0 +1,91 @@
+{
+  "schema_version": "0.1.0",
+  "project_id": "contract-fixture",
+  "intensity": "one-cinematic-storytelling-section",
+  "performance_profile": "balanced",
+  "semantic_story": {
+    "thesis": "A controlled transformation clarifies the product mechanism.",
+    "primary_action": "request-assessment",
+    "cta_available_without_timeline": true,
+    "proof_ids": ["proof-verified-measurement"]
+  },
+  "visual_continuity_ref": "references/visual-continuity.md",
+  "scenes": [
+    {
+      "id": "scene-mechanism",
+      "narrative_purpose": "reveal",
+      "emotional_function": "clarity",
+      "business_message": "The product mechanism is understandable before action.",
+      "cta_relationship": "prepares-action",
+      "scroll_range": [0, 1],
+      "pinned": true,
+      "layers": [
+        {
+          "id": "layer-subject",
+          "role": "subject",
+          "image": {
+            "source": "assets/subject-desktop.avif",
+            "mobile_source": "assets/subject-mobile.avif",
+            "alt": "Product subject changing from its initial to final state"
+          },
+          "depth": 0,
+          "transform_x": {"from": 0, "to": 0},
+          "transform_y": {"from": 0, "to": 0},
+          "scale": {"from": 1, "to": 1.08},
+          "opacity": {"from": 1, "to": 1},
+          "blur_px": {"from": 0, "to": 0},
+          "mask": null,
+          "preload_priority": "critical",
+          "performance_cost": "low"
+        }
+      ],
+      "text_blocks": [
+        {
+          "id": "text-thesis",
+          "role": "heading",
+          "text": "The mechanism becomes visible."
+        },
+        {
+          "id": "text-action",
+          "role": "cta",
+          "text": "Request an assessment"
+        }
+      ],
+      "motion": {
+        "primary": "camera-push-in",
+        "secondary": ["background-drift"]
+      },
+      "transitions": {
+        "enter": "ordinary-flow-to-sticky",
+        "exit": "release-to-proof"
+      },
+      "desktop": {
+        "mode": "sticky-scrub",
+        "message_preserved": true,
+        "cta_reachable": true
+      },
+      "mobile": {
+        "mode": "short-sticky-or-ordered-states",
+        "message_preserved": true,
+        "cta_reachable": true
+      },
+      "reduced_motion": {
+        "mode": "ordered-static-final-composition",
+        "message_preserved": true,
+        "cta_reachable": true
+      },
+      "performance_cost": "low"
+    }
+  ],
+  "runtime": {
+    "renderer": "dom-css",
+    "scroll_source": "native-document-scroll",
+    "owner": "cinematic-section-controller",
+    "cleanup": [
+      "cancel-raf",
+      "remove-listeners",
+      "disconnect-observers"
+    ]
+  },
+  "qa_ref": "catalogs/qa-matrix.json"
+}

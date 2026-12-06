@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://designpro.plus/schemas/studio-plan.schema.json",
+  "title": "Studio Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "plan_id", "project_id", "project_revision", "revision", "mode", "stage", "orchestrator", "assignments", "direction_exploration", "policies"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "plan_id": { "$ref": "#/$defs/id" },
+    "project_id": { "$ref": "#/$defs/id" },
+    "project_revision": { "$ref": "#/$defs/revision" },
+    "revision": { "$ref": "#/$defs/revision" },
+    "mode": { "const": "studio" },
+    "stage": { "enum": ["intake", "blind-exploration", "comparison", "selection", "production", "critique", "complete"] },
+    "orchestrator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agent_id", "runtime_agent_ref", "requested_profile", "actual_profile", "authority"],
+      "properties": {
+        "agent_id": { "$ref": "#/$defs/id" },
+        "runtime_agent_ref": { "$ref": "#/$defs/text" },
+        "requested_profile": { "$ref": "#/$defs/profile" },
+        "actual_profile": { "$ref": "#/$defs/profile" },
+        "authority": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["can_ask_user", "can_select_direction", "can_final_approve", "can_write_canonical"],
+          "properties": {
+            "can_ask_user": { "const": true },
+            "can_select_direction": { "const": true },
+            "can_final_approve": { "const": true },
+            "can_write_canonical": { "const": true }
+          }
+        }
+      }
+    },
+    "assignments": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["assignment_id", "role_id", "role_kind", "agent_id", "runtime_agent_ref", "requested_profile", "actual_profile", "authority", "write_scope", "forbidden_actions"],
+        "properties": {
+          "assignment_id": { "$ref": "#/$defs/id" },
+          "role_id": { "$ref": "#/$defs/id" },
+          "role_kind": { "enum": ["strategist", "creator", "architect", "visual-producer", "prototype-engineer", "reviewer", "qa", "correction"] },
+          "agent_id": { "$ref": "#/$defs/id" },
+          "runtime_agent_ref": { "$ref": "#/$defs/text" },
+          "requested_profile": { "$ref": "#/$defs/profile" },
+          "actual_profile": { "$ref": "#/$defs/profile" },
+          "authority": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["can_propose", "can_write_drafts", "can_block_gate", "can_ask_user", "can_select_direction", "can_final_approve"],
+            "properties": {
+              "can_propose": { "type": "boolean" },
+              "can_write_drafts": { "type": "boolean" },
+              "can_block_gate": { "type": "boolean" },
+              "can_ask_user": { "const": false },
+              "can_select_direction": { "const": false },
+              "can_final_approve": { "const": false }
+            }
+          },
+          "write_scope": { "$ref": "#/$defs/pathList" },
+          "forbidden_actions": { "$ref": "#/$defs/nonEmptyList" }
+        }
+      }
+    },
+    "direction_exploration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["blind_first_pass", "candidate_count", "candidates", "separation_attested"],
+      "properties": {
+        "blind_first_pass": { "const": true },
+        "candidate_count": { "type": "integer", "minimum": 1 },
+        "candidates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["direction_id", "creator_agent_id", "reviewer_agent_id", "divergence_mandate", "output_root"],
+            "properties": {
+              "direction_id": { "$ref": "#/$defs/id" },
+              "creator_agent_id": { "$ref": "#/$defs/id" },
+              "reviewer_agent_id": { "$ref": "#/$defs/id" },
+              "divergence_mandate": { "$ref": "#/$defs/nonEmptyList" },
+              "output_root": { "$ref": "#/$defs/path" }
+            }
+          }
+        },
+        "separation_attested": { "const": true }
+      }
+    },
+    "policies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shared_write_roots_forbidden", "creator_self_review_forbidden", "user_approval_is_non_delegable", "profile_exception_required"],
+      "properties": {
+        "shared_write_roots_forbidden": { "const": true },
+        "creator_self_review_forbidden": { "const": true },
+        "user_approval_is_non_delegable": { "const": true },
+        "profile_exception_required": { "const": true }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "revision": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$" },
+    "text": { "type": "string", "minLength": 1 },
+    "path": { "type": "string", "minLength": 1, "pattern": "^(?![A-Za-z]:)(?![\\\\/])(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$))(?!.*\\\\).+$" },
+    "nonEmptyList": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" }, "uniqueItems": true },
+    "pathList": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/path" }, "uniqueItems": true },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "reasoning_effort"],
+      "properties": {
+        "model": { "$ref": "#/$defs/text" },
+        "reasoning_effort": { "enum": ["low", "medium", "high", "xhigh", "max", "ultra", "unknown"] }
+      }
+    }
+  }
+}

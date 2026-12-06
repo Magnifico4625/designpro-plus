@@ -1,0 +1,4 @@
+interface:
+  display_name: "Critique Web Design"
+  short_description: "Critique concept frames and rendered websites"
+  default_prompt: "Use $critique-web-design to inspect this concept or rendered website, first judging what the visual communicates without its rationale."

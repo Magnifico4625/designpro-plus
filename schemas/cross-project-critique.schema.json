@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://designpro.plus/schemas/cross-project-critique.schema.json",
+  "title": "Cross Project Critique",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "critique_id", "project_id", "project_revision", "direction_id", "direction_revision", "architecture_revision", "subject_creator_agent_id", "reviewer_agent_id", "self_review", "reviewed_at", "current_fingerprint", "comparison_status", "comparison_projects", "method", "collisions", "closure_footer_review", "verdict", "required_actions"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "critique_id": { "$ref": "#/$defs/id" },
+    "project_id": { "$ref": "#/$defs/id" },
+    "project_revision": { "$ref": "#/$defs/revision" },
+    "direction_id": { "$ref": "#/$defs/id" },
+    "direction_revision": { "$ref": "#/$defs/revision" },
+    "architecture_revision": { "$ref": "#/$defs/revision" },
+    "subject_creator_agent_id": { "$ref": "#/$defs/id" },
+    "reviewer_agent_id": { "$ref": "#/$defs/id" },
+    "self_review": { "const": false },
+    "reviewed_at": { "type": "string", "format": "date-time" },
+    "current_fingerprint": { "$ref": "#/$defs/fingerprintRef" },
+    "comparison_status": { "enum": ["sufficient", "insufficient"] },
+    "comparison_projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["project_id", "product_domain", "direction_id", "fingerprint_path", "fingerprint_sha256", "independent_project", "normalized_only", "captured_at"],
+        "properties": {
+          "project_id": { "$ref": "#/$defs/id" },
+          "product_domain": { "$ref": "#/$defs/id" },
+          "direction_id": { "$ref": "#/$defs/id" },
+          "fingerprint_path": { "$ref": "#/$defs/path" },
+          "fingerprint_sha256": { "$ref": "#/$defs/sha256" },
+          "independent_project": { "const": true },
+          "normalized_only": { "const": true },
+          "captured_at": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "method": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "dimensions", "automatic_score_is_decisive", "qualitative_review_required"],
+      "properties": {
+        "algorithm": { "const": "designpro-cross-project-v1" },
+        "dimensions": { "$ref": "#/$defs/nonEmptyList" },
+        "automatic_score_is_decisive": { "const": false },
+        "qualitative_review_required": { "const": true }
+      }
+    },
+    "collisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["comparison_project_id", "dimension", "severity", "evidence", "product_consequence"],
+        "properties": {
+          "comparison_project_id": { "$ref": "#/$defs/id" },
+          "dimension": { "enum": ["section-sequence", "layout-family", "proof-sequence", "rhythm", "closure", "footer", "governing-relationship"] },
+          "severity": { "enum": ["low", "medium", "high"] },
+          "evidence": { "$ref": "#/$defs/text" },
+          "product_consequence": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+    "closure_footer_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["closure_is_authored", "footer_is_integrated", "cross_project_distance", "notes"],
+      "properties": {
+        "closure_is_authored": { "type": "boolean" },
+        "footer_is_integrated": { "type": "boolean" },
+        "cross_project_distance": { "enum": ["distinct", "correctable", "colliding", "unknown"] },
+        "notes": { "$ref": "#/$defs/nonEmptyList" }
+      }
+    },
+    "verdict": { "enum": ["pass", "correct", "rework", "blocked", "insufficient-evidence"] },
+    "required_actions": { "type": "array", "items": { "$ref": "#/$defs/text" }, "uniqueItems": true }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "comparison_status": { "const": "sufficient" } }, "required": ["comparison_status"] },
+      "then": { "properties": { "comparison_projects": { "minItems": 2 } } }
+    },
+    {
+      "if": { "properties": { "comparison_status": { "const": "insufficient" } }, "required": ["comparison_status"] },
+      "then": {
+        "properties": {
+          "comparison_projects": { "maxItems": 1 },
+          "verdict": { "const": "insufficient-evidence" }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "revision": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$" },
+    "text": { "type": "string", "minLength": 1 },
+    "path": { "type": "string", "minLength": 1, "pattern": "^(?![A-Za-z]:)(?![\\\\/])(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$))(?!.*\\\\).+$" },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "nonEmptyList": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" }, "uniqueItems": true },
+    "fingerprintRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "algorithm"],
+      "properties": {
+        "path": { "$ref": "#/$defs/path" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "algorithm": { "const": "designpro-structural-v1" }
+      }
+    }
+  }
+}

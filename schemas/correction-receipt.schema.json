@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://designpro.plus/schemas/correction-receipt.schema.json",
+  "title": "Correction Receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "receipt_id",
+    "project_id",
+    "project_revision",
+    "direction_id",
+    "direction_revision",
+    "asset_plan_revision",
+    "source_build_id",
+    "corrected_build_id",
+    "corrected_build_revision",
+    "verified_qa_run_id",
+    "corrected_source_revision",
+    "implemented_at",
+    "fixed_findings",
+    "files_changed",
+    "retest_cells",
+    "verification_evidence",
+    "residual_limitations",
+    "verdict"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "receipt_id": { "$ref": "#/$defs/id" },
+    "project_id": { "$ref": "#/$defs/id" },
+    "project_revision": { "$ref": "#/$defs/revision" },
+    "direction_id": { "$ref": "#/$defs/id" },
+    "direction_revision": { "$ref": "#/$defs/revision" },
+    "asset_plan_revision": { "type": ["string", "null"], "pattern": "^[A-Za-z0-9._-]+$" },
+    "source_build_id": { "type": ["string", "null"], "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "corrected_build_id": { "type": ["string", "null"], "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "corrected_build_revision": { "type": ["string", "null"], "pattern": "^[A-Za-z0-9._-]+$" },
+    "verified_qa_run_id": { "type": ["string", "null"], "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "corrected_source_revision": { "type": ["string", "null"], "pattern": "^[A-Za-z0-9._-]+$" },
+    "implemented_at": { "type": "string", "format": "date-time" },
+    "fixed_findings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/id" },
+      "uniqueItems": true
+    },
+    "files_changed": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/path" },
+      "uniqueItems": true
+    },
+    "retest_cells": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/cell" },
+      "uniqueItems": true
+    },
+    "verification_evidence": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/path" },
+      "uniqueItems": true
+    },
+    "residual_limitations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/text" },
+      "uniqueItems": true
+    },
+    "verdict": {
+      "enum": ["approved", "approved_with_corrections", "rework", "blocked"]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "fixed_findings": { "minItems": 1 } },
+        "required": ["fixed_findings"]
+      },
+      "then": {
+        "properties": {
+          "files_changed": { "minItems": 1 },
+          "retest_cells": { "minItems": 1 },
+          "verification_evidence": { "minItems": 1 }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "revision": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$" },
+    "text": { "type": "string", "minLength": 1 },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?![A-Za-z]:)(?![\\\\/])(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$))(?!.*\\\\).+$"
+    },
+    "cell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "route",
+        "viewport",
+        "state",
+        "input_mode",
+        "motion_mode",
+        "theme",
+        "locale",
+        "network_profile"
+      ],
+      "properties": {
+        "route": { "type": "string", "pattern": "^/" },
+        "viewport": { "$ref": "#/$defs/id" },
+        "state": { "$ref": "#/$defs/text" },
+        "input_mode": {
+          "enum": ["keyboard", "pointer", "touch", "screen-reader", "voice"]
+        },
+        "motion_mode": {
+          "enum": ["full-motion", "reduced-motion", "static-or-no-js"]
+        },
+        "theme": { "$ref": "#/$defs/text" },
+        "locale": { "$ref": "#/$defs/text" },
+        "network_profile": { "$ref": "#/$defs/text" }
+      }
+    }
+  }
+}

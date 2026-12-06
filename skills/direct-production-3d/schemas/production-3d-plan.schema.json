@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://designpro.plus/schemas/production-3d-plan.schema.json",
+  "title": "DesignPro+ Production 3D Plan",
+  "type": "object",
+  "required": ["schema_version", "admission", "stack", "scene", "application_state", "assets", "performance", "accessibility", "fallbacks", "lifecycle", "qa"],
+  "properties": {
+    "schema_version": {"const": "1.2.0"},
+    "admission": {"type":"object","required":["meaning_statement","lane","rejected_alternatives"]},
+    "stack": {"type":"object","required":["renderer","framework","versions","pattern_ids","source_ids","webgpu_pilot"]},
+    "scene": {"type":"object","required":["complexity","camera_states","material_roles","lights","effect_policy"]},
+    "application_state": {"type":"object","required":["owner","dom_equivalents"]},
+    "assets": {"type":"object","required":["format","ownership","compression","provenance","licenses","attribution"]},
+    "performance": {"type":"object","required":["profile","target_devices","measurements","postprocess"]},
+    "accessibility": {"type":"object","required":["canvas_owns_essential_content","keyboard_equivalents","status_text","indexable_source_html","no_js_route","deep_links"]},
+    "fallbacks": {"type":"array","minItems":4,"items":{"type":"string"},"uniqueItems":true},
+    "lifecycle": {"type":"object","required":["start","pause","resize","context_loss","webgpu_device_loss","dispose"]},
+    "qa": {"type":"object","required":["desktop","mobile","physical_devices"]}
+  },
+  "additionalProperties": false
+}

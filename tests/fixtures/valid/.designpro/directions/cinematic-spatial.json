@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0.0",
+  "direction_id": "cinematic-spatial",
+  "project_id": "proof-studio",
+  "project_revision": "p1",
+  "revision": "d1",
+  "title": "Cinematic spatial portfolio",
+  "status": "rejected",
+  "rejection_reason": "The direction depends on unavailable spatial assets and adds runtime risk without improving proof.",
+  "requires": ["Project-owned spatial assets", "Production-eligible renderer pack"],
+  "blocks_when": ["Spatial assets or eligible runtime pack are unavailable"],
+  "protected_signatures": ["Source-specific camera paths and brand identity"],
+  "thesis": {
+    "product_tension": "Specialist craft can be difficult to feel through static case material",
+    "intended_effect": "Immersive curiosity before detailed evidence",
+    "primary_proof_carrier": "Spatial scenes built from project artifacts",
+    "visual_mechanism": "A navigable three-dimensional project field",
+    "deliberate_contrast": "Ambient spatial introduction against precise case data",
+    "exclusions": ["Generic particles", "Invented project models"]
+  },
+  "creative_reasoning": {
+    "business_logic_link": "Spatial exploration would need to make real project artifacts easier to understand.",
+    "audience_calibration": {
+      "intent": "Evaluate specialist craft and delivery evidence.",
+      "anxiety": "Avoid spectacle that obscures the actual case record.",
+      "digital_literacy": "High product and interface literacy.",
+      "task_frequency": "Occasional high-consideration evaluation.",
+      "exploration_tolerance": "medium",
+      "design_response": "Allow one optional spatial chapter only if it carries owned evidence."
+    },
+    "authored_anchor": {
+      "kind": "spatial-demonstration",
+      "statement": "Project artifacts become an inspectable spatial field.",
+      "business_link": "The field would demonstrate creative-development capability through owned work.",
+      "recognizable_without_brand": "Real project artifacts and constraints would determine the scene.",
+      "why_not_gimmick": "The spatial model must improve case discovery rather than provide atmosphere."
+    },
+    "expressive_technology": {
+      "decision": "required",
+      "intensity": "immersive",
+      "audience_fit": "The audience can understand spatial interaction but will reject unsupported spectacle.",
+      "meaning": "Depth and direct exploration would connect project artifacts.",
+      "quiet_alternative": "A semantic project index.",
+      "more_expressive_alternative": "A full authored world with controlled camera chapters.",
+      "fallback": "Semantic case index and static poster."
+    },
+    "specificity_test": {
+      "brand_removal_result": "The proposal remains generic until owned spatial assets exist.",
+      "unrelated_business_test": "Without project artifacts the same scene could serve any creative studio.",
+      "genericity_risks": [
+        "Generic spatial portfolio",
+        "Decorative camera movement"
+      ]
+    },
+    "visual_prototype": {
+      "status": "rejected",
+      "evidence": [],
+      "review": "No credible visual prototype can be produced without the missing owned spatial assets."
+    }
+  },
+  "contributions": [
+    {
+      "source_id": "lbmsolution-com",
+      "capture_date": "2026-07-20",
+      "contributes": ["Proof remains inspectable after an expressive introduction"],
+      "protected_signatures": ["Brand-specific camera path"],
+      "replacement_strategy": "Use project-owned media and a different narrative model"
+    }
+  ],
+  "system": {
+    "narrative_model": "Spatial introduction to evidence index to delivery to contact",
+    "composition_model": "Stable semantic shell around an optional spatial field",
+    "typography_roles": ["Display", "Reading", "Metadata"],
+    "color_roles": ["Dark canvas", "Primary text", "Spatial light", "Signal"],
+    "geometry_rules": ["Semantic shell remains stable around the optional field"],
+    "material_rules": ["Dark neutral shell and project-owned illuminated surfaces"],
+    "imagery_rules": ["Only project-owned spatial artifacts may carry evidence"],
+    "interaction_grammar": ["Direct semantic navigation plus optional spatial exploration"],
+    "motion_rules": ["Autonomous motion stops in reduced mode and never owns navigation"],
+    "responsive_transformations": ["Mobile replaces the spatial field with an evidence index"]
+  },
+  "execution": {
+    "implementation_profile": "unavailable-spatial-runtime",
+    "required_packs": [],
+    "asset_dependencies": ["spatial-scene-assets"],
+    "implementation_cost": "experimental",
+    "operating_cost": "high",
+    "originality_risks": ["A generic spatial portfolio would substitute spectacle for proof"],
+    "budgets": [
+      {
+        "metric": "semantic-fallback-completeness",
+        "limit": true,
+        "unit": "boolean",
+        "fallback": "Semantic case index"
+      }
+    ],
+    "adapter_capabilities": ["client-only optional renderer", "static route capture"],
+    "fallbacks": ["Semantic case index and project poster"]
+  },
+  "constraints": {
+    "passed": ["constraint-semantic"],
+    "conditional": [],
+    "failed": ["Required project-owned spatial assets are unavailable"]
+  },
+  "asset_feasibility_ref": "assets1",
+  "verification": {
+    "falsifiable_claims": ["Spatial exploration improves case discovery without hiding proof"],
+    "required_states": ["default", "focus-visible"],
+    "required_viewports": [320, 1440],
+    "critique_questions": ["Does the spatial field communicate project evidence or only atmosphere?"]
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0.0",
+  "scope": "Changed 0.8 originality and exploration heuristics only. Unlisted legacy guidance has not yet been assessed as model guidance; its effectiveness is unknown.",
+  "confidence_definition": "Usefulness of the instruction for model behavior, not observational maturity of a source-site pattern.",
+  "heuristics": [
+    {
+      "id": "footer-follows-duties",
+      "rule": "Use footer structure that fits actual navigation, contact and content duties; a conventional footer is valid.",
+      "failure_mode": "Forcing a special footer adds novelty without helping navigation.",
+      "evidence": [
+        {
+          "type": "instruction-inspection",
+          "path": "knowledge/evidence/2026-09-05-methodology-audit.md",
+          "locator": "Originality prescriptions"
+        }
+      ],
+      "confidence": "unknown",
+      "last_validated": null
+    },
+    {
+      "id": "content-determines-section-count",
+      "rule": "Use the section count needed by the content, including a single coherent section.",
+      "failure_mode": "Padding a compact task with sections to satisfy a formal minimum.",
+      "evidence": [
+        {
+          "type": "instruction-inspection",
+          "path": "knowledge/evidence/2026-09-05-methodology-audit.md",
+          "locator": "Originality prescriptions"
+        }
+      ],
+      "confidence": "unknown",
+      "last_validated": null
+    },
+    {
+      "id": "mobile-preserves-priorities",
+      "rule": "Preserve reading priorities and usable controls on mobile; recompose only when helpful.",
+      "failure_mode": "Artificial recomposition to avoid ordinary stacking even when normal flow works.",
+      "evidence": [
+        {
+          "type": "instruction-inspection",
+          "path": "knowledge/evidence/2026-09-05-methodology-audit.md",
+          "locator": "Originality prescriptions"
+        }
+      ],
+      "confidence": "unknown",
+      "last_validated": null
+    },
+    {
+      "id": "image-review-follows-role",
+      "rule": "Judge an image in its assigned role and page composition; require category recognition only when the explanation needs it.",
+      "failure_mode": "Rejecting useful atmosphere or forcing literal category objects into every visual.",
+      "evidence": [
+        {
+          "type": "instruction-inspection",
+          "path": "knowledge/evidence/2026-09-05-methodology-audit.md",
+          "locator": "Originality prescriptions"
+        }
+      ],
+      "confidence": "unknown",
+      "last_validated": null
+    },
+    {
+      "id": "ending-follows-task",
+      "rule": "End at the right point for the content and action; a modest ending or no separate closure is valid.",
+      "failure_mode": "A mandatory large finale repeats the pitch or delays the user task.",
+      "evidence": [
+        {
+          "type": "instruction-inspection",
+          "path": "knowledge/evidence/2026-09-05-methodology-audit.md",
+          "locator": "Originality prescriptions"
+        }
+      ],
+      "confidence": "unknown",
+      "last_validated": null
+    },
+    {
+      "id": "perceived-direction-divergence",
+      "rule": "Judge whether alternatives express meaningfully different solutions; dimension counts are diagnostic only.",
+      "failure_mode": "Changing labels or arbitrary axes to manufacture formally distinct concepts.",
+      "evidence": [
+        {
+          "type": "historical-pilot",
+          "path": "knowledge/evidence/2026-09-05-methodology-audit.md",
+          "locator": "Historical template convergence"
+        }
+      ],
+      "confidence": "unknown",
+      "last_validated": null
+    },
+    {
+      "id": "exploration-by-uncertainty",
+      "rule": "Keep the developed set proportional to uncertainty and user intent; brief exploration is allowed before committing.",
+      "failure_mode": "Prematurely locking the first familiar solution, or generating alternatives just to meet a count.",
+      "evidence": [
+        {
+          "type": "historical-pilot",
+          "path": "knowledge/evidence/2026-09-05-methodology-audit.md",
+          "locator": "Historical template convergence"
+        }
+      ],
+      "confidence": "unknown",
+      "last_validated": null
+    },
+    {
+      "id": "hypothesis-before-design-library",
+      "rule": "Form a provisional idea from real project inputs before retrieving bundled design references; use a focused early lookup if stuck.",
+      "failure_mode": "Selecting a familiar library style before developing a project-specific idea.",
+      "evidence": [
+        {
+          "type": "instruction-inspection",
+          "path": "knowledge/evidence/2026-09-05-methodology-audit.md",
+          "locator": "Hypothesis and library order"
+        }
+      ],
+      "confidence": "unknown",
+      "last_validated": null
+    },
+    {
+      "id": "specificity-tests-are-diagnostic",
+      "rule": "Use brand removal, substitution and fingerprints to inspect recurrence; do not reject useful conventions automatically.",
+      "failure_mode": "Optimizing for a novelty score or removing real brand identity rather than judging the rendered project.",
+      "evidence": [
+        {
+          "type": "historical-pilot",
+          "path": "knowledge/evidence/2026-09-05-methodology-audit.md",
+          "locator": "Historical template convergence"
+        }
+      ],
+      "confidence": "unknown",
+      "last_validated": null
+    }
+  ]
+}

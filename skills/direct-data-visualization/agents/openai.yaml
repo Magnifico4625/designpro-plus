@@ -1,0 +1,6 @@
+interface:
+  display_name: "Data Visualization Director"
+  short_description: "Direct bespoke D3 maps and data interfaces"
+  default_prompt: "Use $direct-data-visualization to choose and build an accessible, evidence-backed D3 visualization."
+policy:
+  allow_implicit_invocation: true

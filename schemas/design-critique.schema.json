@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://designpro.plus/schemas/design-critique.schema.json",
+  "title": "Design Critique Receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "critique_id",
+    "project_id",
+    "project_revision",
+    "direction_id",
+    "direction_revision",
+    "asset_plan_revision",
+    "build_id",
+    "build_revision",
+    "source_revision",
+    "reviewed_at",
+    "reviewer",
+    "evidence",
+    "dimensions",
+    "verdict",
+    "finding_ids"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "critique_id": { "$ref": "#/$defs/id" },
+    "project_id": { "$ref": "#/$defs/id" },
+    "project_revision": { "$ref": "#/$defs/revision" },
+    "direction_id": { "$ref": "#/$defs/id" },
+    "direction_revision": { "$ref": "#/$defs/revision" },
+    "asset_plan_revision": { "type": ["string", "null"], "pattern": "^[A-Za-z0-9._-]+$" },
+    "build_id": { "type": ["string", "null"], "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "build_revision": { "type": ["string", "null"], "pattern": "^[A-Za-z0-9._-]+$" },
+    "source_revision": { "type": ["string", "null"], "pattern": "^[A-Za-z0-9._-]+$" },
+    "reviewed_at": { "type": "string", "format": "date-time" },
+    "reviewer": { "$ref": "#/$defs/text" },
+    "evidence": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "viewport",
+          "width_px",
+          "path",
+          "sha256",
+          "captured_at"
+        ],
+        "properties": {
+          "viewport": { "enum": ["desktop", "mobile"] },
+          "width_px": { "type": "integer", "minimum": 320 },
+          "path": { "$ref": "#/$defs/path" },
+          "sha256": { "$ref": "#/$defs/sha256" },
+          "captured_at": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "product_specificity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["brand_removal_performed"],
+      "properties": {
+        "brand_removal_performed": { "type": "boolean" },
+        "brand_removal_result": { "$ref": "#/$defs/text" },
+        "governing_relationship": { "$ref": "#/$defs/text" },
+        "unrelated_business_result": { "$ref": "#/$defs/text" },
+        "genericity_risks": { "$ref": "#/$defs/stringList" }
+      }
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "brand_specificity",
+        "composition",
+        "typography",
+        "asset_quality",
+        "material_coherence",
+        "narrative",
+        "mobile_authorship",
+        "effect_fit"
+      ],
+      "properties": {
+        "brand_specificity": { "$ref": "#/$defs/dimension" },
+        "composition": { "$ref": "#/$defs/dimension" },
+        "typography": { "$ref": "#/$defs/dimension" },
+        "asset_quality": { "$ref": "#/$defs/dimension" },
+        "material_coherence": { "$ref": "#/$defs/dimension" },
+        "narrative": { "$ref": "#/$defs/dimension" },
+        "mobile_authorship": { "$ref": "#/$defs/dimension" },
+        "effect_fit": { "$ref": "#/$defs/dimension" }
+      }
+    },
+    "verdict": {
+      "enum": [
+        "approved",
+        "approved-with-corrections",
+        "rework",
+        "blocked"
+      ]
+    },
+    "finding_ids": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/id" },
+      "uniqueItems": true
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "revision": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$" },
+    "text": { "type": "string", "minLength": 1 },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?![A-Za-z]:)(?![\\\\/])(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$))(?!.*\\\\).+$"
+    },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "stringList": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/text" },
+      "uniqueItems": true
+    },
+    "dimension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verdict", "notes"],
+      "properties": {
+        "verdict": { "enum": ["pass", "correct", "rework"] },
+        "notes": { "$ref": "#/$defs/text" }
+      }
+    }
+  }
+}

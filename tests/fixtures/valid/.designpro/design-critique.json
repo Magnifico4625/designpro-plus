@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0.0",
+  "critique_id": "proof-studio-design-critique",
+  "project_id": "proof-studio",
+  "project_revision": "p1",
+  "direction_id": "evidence-editorial",
+  "direction_revision": "d1",
+  "asset_plan_revision": "assets1",
+  "build_id": "proof-studio-build-one",
+  "build_revision": "b2",
+  "source_revision": "fixture-r2",
+  "reviewed_at": "2026-07-27T13:30:00+03:00",
+  "reviewer": "Independent fixture design critic",
+  "evidence": [
+    {
+      "viewport": "desktop",
+      "width_px": 1440,
+      "path": "evidence/critique/desktop-proof-studio.svg",
+      "sha256": "83a5d5fae7308199e892954049ad29124400b433056e667e4b2e624d0a89681d",
+      "captured_at": "2026-07-27T13:10:00+03:00"
+    },
+    {
+      "viewport": "mobile",
+      "width_px": 320,
+      "path": "evidence/critique/mobile-proof-studio.svg",
+      "sha256": "6dd18886a16eb83f02bf5d05464ecd5da008d1307cf71654238090fc20823f8c",
+      "captured_at": "2026-07-27T13:12:00+03:00"
+    }
+  ],
+  "product_specificity": {
+    "brand_removal_performed": true,
+    "brand_removal_result": "The hierarchy still reads as a studio proving shipped interface work through inspectable cases.",
+    "governing_relationship": "Every expressive frame changes with the scope, constraints, and shipped evidence of the case it contains.",
+    "unrelated_business_result": "The direction cannot move unchanged to a service without inspectable delivery evidence.",
+    "genericity_risks": [
+      "Editorial asymmetry becomes interchangeable when real case constraints are removed"
+    ]
+  },
+  "dimensions": {
+    "brand_specificity": {
+      "verdict": "pass",
+      "notes": "Case scope and evidence govern the composition after brand removal."
+    },
+    "composition": {
+      "verdict": "pass",
+      "notes": "Desktop and mobile preserve thesis, proof, and action hierarchy."
+    },
+    "typography": {
+      "verdict": "pass",
+      "notes": "Display, reading, and metadata roles remain distinct without ornamental type switching."
+    },
+    "asset_quality": {
+      "verdict": "pass",
+      "notes": "Owned proof remains primary and the synthetic field stays non-evidentiary."
+    },
+    "material_coherence": {
+      "verdict": "pass",
+      "notes": "One paper-like base, evidence surface, and signal accent form a bounded system."
+    },
+    "narrative": {
+      "verdict": "pass",
+      "notes": "The render moves from thesis to inspectable proof before conversion."
+    },
+    "mobile_authorship": {
+      "verdict": "pass",
+      "notes": "Mobile recomposes the same evidence logic instead of stacking a reduced desktop hero."
+    },
+    "effect_fit": {
+      "verdict": "pass",
+      "notes": "The static editorial direction remains complete and optional motion carries no proof."
+    }
+  },
+  "verdict": "approved",
+  "finding_ids": ["finding-mobile-proof-order"]
+}

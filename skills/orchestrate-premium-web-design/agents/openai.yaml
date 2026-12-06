@@ -1,0 +1,4 @@
+interface:
+  display_name: "Orchestrate Premium Web Design"
+  short_description: "Turn a visual direction into a premium website"
+  default_prompt: "Use $orchestrate-premium-web-design in Direct Build mode, choose an image concept or coded checkpoint, then build and inspect the responsive result."
