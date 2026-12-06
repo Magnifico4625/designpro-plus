@@ -701,6 +701,7 @@ function findChromiumExecutable() {
   const explicit = process.env.DESIGNPRO_CHROMIUM_PATH || process.env.CHROME_PATH;
   if (explicit && fs.existsSync(explicit)) return explicit;
   const cacheRoots = [
+    process.env.PLAYWRIGHT_BROWSERS_PATH || null,
     process.env.LOCALAPPDATA ? path.join(process.env.LOCALAPPDATA, "ms-playwright") : null,
     path.join(os.homedir(), ".cache", "ms-playwright"),
   ].filter(Boolean);
@@ -717,7 +718,9 @@ function findChromiumExecutable() {
         path.join("chrome-headless-shell-win64", "chrome-headless-shell.exe"),
         path.join("chrome-win64", "chrome.exe"),
         path.join("chrome-win", "chrome.exe"),
+        path.join("chrome-headless-shell-linux64", "chrome-headless-shell"),
         path.join("chrome-headless-shell-linux", "chrome-headless-shell"),
+        path.join("chrome-linux64", "chrome"),
         path.join("chrome-linux", "chrome"),
       ]) {
         const full = path.join(base, rel);
@@ -730,11 +733,35 @@ function findChromiumExecutable() {
     "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
     "/usr/bin/google-chrome",
     "/usr/bin/chromium",
+    "/usr/bin/chromium-browser",
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
   ]) {
     if (fs.existsSync(sysPath)) return sysPath;
   }
   return null;
+}
+
+async function launchChromiumBrowser(chromium, exe) {
+  const explicitNoSandbox =
+    process.platform === "linux" &&
+    process.env.DESIGNPRO_CHROMIUM_NO_SANDBOX === "1";
+  const baseOpts = explicitNoSandbox
+    ? {
+        headless: true,
+        chromiumSandbox: false,
+        args: ["--disable-setuid-sandbox"],
+      }
+    : { headless: true, chromiumSandbox: true };
+  const attempts = exe ? [{ ...baseOpts, executablePath: exe }, baseOpts] : [baseOpts];
+  let lastErr;
+  for (const opts of attempts) {
+    try {
+      return await chromium.launch(opts);
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr;
 }
 
 function startStaticServer(rootDir, entryHtml) {
@@ -789,7 +816,7 @@ async function runRenderChecks(entryHtml, rootDir, relEntry, opts, findings) {
   }
 
   const exe = findChromiumExecutable();
-  const browser = await chromium.launch({ headless: true, ...(exe ? { executablePath: exe } : {}) });
+  const browser = await launchChromiumBrowser(chromium, exe);
   const server = await startStaticServer(rootDir, entryHtml);
   const baseOrigin = new URL(server.url).origin;
   const summary = { status: "ran", axe_available: Boolean(AxeBuilder), screenshots: [] };

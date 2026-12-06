@@ -7,6 +7,7 @@ import argparse
 import errno
 import html
 import json
+import os
 import posixpath
 import re
 import shutil
@@ -457,7 +458,24 @@ class PreviewRequestHandler(BaseHTTPRequestHandler):
 
 class LocalThreadingHTTPServer(ThreadingHTTPServer):
     daemon_threads = True
-    allow_reuse_address = False
+    # Allow POSIX rebind over TIME_WAIT sockets after shutdown while keeping
+    # Windows strict (where SO_REUSEADDR permits hijacking active listeners).
+    allow_reuse_address = os.name != "nt"
+
+
+def is_loopback_port_released(port: int) -> bool:
+    """Return True when ``127.0.0.1:port`` can be bound cleanly."""
+    probe = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    try:
+        if os.name != "nt":
+            # Allow POSIX rebind over TIME_WAIT sockets while active listeners still raise EADDRINUSE.
+            probe.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        probe.bind(("127.0.0.1", port))
+        return True
+    except OSError:
+        return False
+    finally:
+        probe.close()
 
 
 class PreviewServer:
@@ -617,14 +635,7 @@ class PreviewServer:
                 raise PreviewError("server thread did not stop")
         self._httpd = None
         self._thread = None
-        probe = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        try:
-            probe.bind(("127.0.0.1", int(httpd.server_address[1])))
-            port_released = True
-        except OSError:
-            port_released = False
-        finally:
-            probe.close()
+        port_released = is_loopback_port_released(int(httpd.server_address[1]))
         if self._lifecycle is not None:
             self._lifecycle["state"] = "stopped"
             self._lifecycle["events"].append(

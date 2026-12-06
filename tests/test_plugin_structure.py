@@ -23,7 +23,11 @@ class PluginStructureTests(unittest.TestCase):
     def test_capability_note_hash_drift_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             copy = Path(temp) / "designpro-plus"
-            shutil.copytree(PLUGIN, copy)
+            shutil.copytree(
+                PLUGIN,
+                copy,
+                ignore=shutil.ignore_patterns(".git", "node_modules", "__pycache__"),
+            )
             note = (
                 copy
                 / "knowledge"
@@ -43,7 +47,11 @@ class PluginStructureTests(unittest.TestCase):
     def test_capability_admission_rejects_unapproved_runtime(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             copy = Path(temp) / "designpro-plus"
-            shutil.copytree(PLUGIN, copy)
+            shutil.copytree(
+                PLUGIN,
+                copy,
+                ignore=shutil.ignore_patterns(".git", "node_modules", "__pycache__"),
+            )
             path = copy / "knowledge" / "capability-admissions.json"
             admissions = json.loads(path.read_text(encoding="utf-8"))
             admissions["policy"]["admitted_runtime_ids"].append("three-scene")
@@ -142,8 +150,12 @@ class PluginStructureTests(unittest.TestCase):
         codex_manifest = json.loads(
             (PLUGIN / ".codex-plugin" / "plugin.json").read_text(encoding="utf-8")
         )
-        self.assertEqual(host_manifest.get("version"), "1.3.1")
-        self.assertEqual(codex_manifest.get("version"), "1.3.1")
+        claude_manifest = json.loads(
+            (PLUGIN / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(host_manifest.get("version"), "1.3.2")
+        self.assertEqual(codex_manifest.get("version"), "1.3.2")
+        self.assertEqual(claude_manifest.get("version"), "1.3.2")
         craft_guide_path = PLUGIN / "references" / "direct-build-craft.md"
         self.assertTrue(craft_guide_path.is_file())
         craft_guide = craft_guide_path.read_text(encoding="utf-8")

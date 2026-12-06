@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -371,6 +372,82 @@ class DesignLintTests(unittest.TestCase):
             good_rules = {f["rule"] for f in good_report["findings"]}
             self.assertNotIn("reflex-hero-async-decode", good_rules, good_report["findings"])
             self.assertNotIn("reflex-large-inline-svg-with-photos", good_rules, good_report["findings"])
+
+    def test_no_sandbox_requires_explicit_linux_opt_in(self) -> None:
+        lint_src = LINT_SCRIPT.read_text(encoding="utf-8")
+        self.assertIn("chromiumSandbox: true", lint_src)
+        self.assertIn("chromiumSandbox: false", lint_src)
+        self.assertIn('DESIGNPRO_CHROMIUM_NO_SANDBOX === "1"', lint_src)
+        self.assertIn('process.platform === "linux"', lint_src)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            site = root / "site"
+            site.mkdir()
+            (site / "index.html").write_text(CLEAN_HTML, encoding="utf-8")
+            (site / "styles.css").write_text(CLEAN_CSS, encoding="utf-8")
+            log_path = root / "launch-log.json"
+            fake_pw = root / "fake-pw.mjs"
+            fake_pw.write_text(
+                "import fs from 'node:fs';\n"
+                "let calls = 0;\n"
+                "export const chromium = {\n"
+                "  async launch(opts) {\n"
+                "    const log = fs.existsSync(process.env.FAKE_LAUNCH_LOG)\n"
+                "      ? JSON.parse(fs.readFileSync(process.env.FAKE_LAUNCH_LOG, 'utf8')) : [];\n"
+                "    log.push(opts);\n"
+                "    fs.writeFileSync(process.env.FAKE_LAUNCH_LOG, JSON.stringify(log));\n"
+                "    calls += 1;\n"
+                "    throw new Error('simulated launch error #' + calls);\n"
+                "  }\n"
+                "};\n",
+                encoding="utf-8",
+            )
+
+            base_env = {k: v for k, v in os.environ.items() if k != "DESIGNPRO_CHROMIUM_NO_SANDBOX"}
+            base_env["DESIGNPRO_PLAYWRIGHT_PATH"] = str(fake_pw)
+            base_env["FAKE_LAUNCH_LOG"] = str(log_path)
+            res = subprocess.run(
+                ["node", str(LINT_SCRIPT), str(site), "--render", "--json"],
+                cwd=str(PLUGIN.parent),
+                env=base_env,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=False,
+            )
+            self.assertNotEqual(res.returncode, 0)
+            attempts = json.loads(log_path.read_text(encoding="utf-8"))
+            self.assertGreaterEqual(len(attempts), 1)
+            for opt in attempts:
+                self.assertIs(opt.get("chromiumSandbox"), True, opt)
+                self.assertNotIn("--no-sandbox", opt.get("args", []))
+                self.assertNotIn("--disable-setuid-sandbox", opt.get("args", []))
+
+            log_path.unlink()
+            opt_env = dict(base_env)
+            opt_env["DESIGNPRO_CHROMIUM_NO_SANDBOX"] = "1"
+            opt_res = subprocess.run(
+                ["node", str(LINT_SCRIPT), str(site), "--render", "--json"],
+                cwd=str(PLUGIN.parent),
+                env=opt_env,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=False,
+            )
+            self.assertNotEqual(opt_res.returncode, 0)
+            opt_attempts = json.loads(log_path.read_text(encoding="utf-8"))
+            self.assertGreaterEqual(len(opt_attempts), 1)
+            if sys.platform.startswith("linux"):
+                for opt in opt_attempts:
+                    self.assertIs(opt.get("chromiumSandbox"), False, opt)
+                    self.assertIn("--disable-setuid-sandbox", opt.get("args", []))
+            else:
+                for opt in opt_attempts:
+                    self.assertIs(opt.get("chromiumSandbox"), True, opt)
+                    self.assertNotIn("--no-sandbox", opt.get("args", []))
+                    self.assertNotIn("--disable-setuid-sandbox", opt.get("args", []))
 
 
 if __name__ == "__main__":

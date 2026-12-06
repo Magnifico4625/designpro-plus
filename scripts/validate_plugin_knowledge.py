@@ -414,8 +414,11 @@ def validate_structure() -> list[str]:
             )
 
     scan_suffixes = {".md", ".json", ".yaml", ".py"}
+    ignored_dirs = {".git", "node_modules", "__pycache__"}
     for path in ROOT.rglob("*"):
         if not path.is_file() or path.suffix.lower() not in scan_suffixes:
+            continue
+        if any(part in ignored_dirs for part in path.relative_to(ROOT).parts):
             continue
         text = path.read_text(encoding="utf-8")
         lowered = text.casefold()
