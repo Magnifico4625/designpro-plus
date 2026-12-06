@@ -1,0 +1,11 @@
+# Preserve exact raw bytes for SHA-256 verified corpora, notes, and test fixtures across Windows/macOS/Linux
+knowledge/sources/** -text
+knowledge/capabilities/** -text
+knowledge/external/** -text
+tests/fixtures/valid/.designpro/** -text
+
+# Explicit binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary

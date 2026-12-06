@@ -1,11 +1,14 @@
 <div align="center">
 
+<img src="assets/designpro-plus-icon.png" width="84" alt="DesignPro+ logo">
+
 <h1>DesignPro+</h1>
 
-<p><strong>Visual-first web design plugin for Codex &amp; Antigravity — anti-template Direct Build craft, legal local media acquisition, and deterministic Playwright + axe-core verification.</strong></p>
+<p><strong>Universal visual-first web design plugin for Claude Code, Codex, Antigravity, OpenCode, Cursor, Grok Build &amp; any AI coding agent — anti-template Direct Build craft, legal local media acquisition, and deterministic Playwright + axe-core verification.</strong></p>
 
 <p>
   <img src="https://img.shields.io/badge/version-1.3.1-F28C28?style=flat-square" alt="Version 1.3.1">
+  <img src="https://img.shields.io/badge/Works_With-Any_Agent_Harness-111827?style=flat-square" alt="Works with any agent harness">
   <img src="https://img.shields.io/badge/license-MIT-1F2937?style=flat-square" alt="MIT License">
   <img src="https://img.shields.io/badge/Blind_Arena_R1-10--0--2_(100%25_Decisive)-16A34A?style=flat-square" alt="Round 1 Blind Arena 10-0-2">
   <img src="https://img.shields.io/badge/Blind_Arena_R2-5--1--3_(83.3%25_Decisive)-2563EB?style=flat-square" alt="Round 2 Blind Arena 5-1-3">
@@ -25,7 +28,7 @@
 ![DesignPro+ v1.3.1 Showcase — Four NYC Visual Worlds](assets/showcase/hero-showcase-collage.png)
 
 > **Four NYC brands. Four bespoke visual worlds. Zero shared templates.**<br>
-> Proven across **Codex (`gpt-6.2-sol high`)** and **Antigravity (`Neon High` & `Hydrogen`)**, pairing tailored art direction with automated browser QA so every site ships crisp, accessible, and fast on frame one.
+> Built across **Codex (`gpt-6.2-sol high`)** and **Antigravity (`Neon High` & `Hydrogen`)**, DesignPro+ pairs tailored art direction with deterministic browser QA so every site ships crisp, accessible, and fast on frame one.
 
 ---
 
@@ -34,7 +37,7 @@
 - **Anti-Template Hero Architecture:** Routes each brief through organic visual geometries (`Full-Bleed Editorial`, `Framed Poster / Ledge Banner`, `Typographic Manifesto + Asymmetric Visual`, `Sculptural Stage`, `Data Workbench`) with deliberate light/dark contrast rather than recycling one split-card mold.
 - **Three-Channel Legal Media (`scripts/fetch_media.mjs`):** Downloads verified open-licensed photography locally (`Wikimedia Commons` keyless + optional `Unsplash` / `Pexels`) with automatic `media-manifest.json` + `ATTRIBUTION.md`, or coordinates AI art direction and procedural SVG/Canvas while blocking hotlinks and Pinterest/Instagram CDNs.
 - **Deterministic Playwright + `axe-core` QA (`scripts/design_lint.mjs`):** Verifies design tokens, synchronous above-the-fold hero decoding, desktop (`1440px`) and mobile (`390px`) overflow, WCAG AA contrast, `:focus-visible`, reduced motion, and SVG restraint in 2–3 fast render checkpoints.
-- **Dual-Host Ready (`Codex` + `Antigravity`):** Ships ready to install on both platforms (`plugin.json` + `.codex-plugin/plugin.json` + `rules/AGENTS.md`) with 11 specialized skills, 199 curated shaders, and optional Figma collaboration.
+- **Universal Multi-Harness Architecture:** Ships with native plugin manifests for **Claude Code** (`.claude-plugin/plugin.json`), **Codex** (`.codex-plugin/plugin.json`), and **Antigravity** (`plugin.json` + `rules/AGENTS.md`), plus zero-lock `Agent Skills` (`skills/*/SKILL.md`) and standalone Node/Python CLI tools that run in **OpenCode**, **Cursor**, **Windsurf**, **Grok Build**, or any shell-capable AI coding agent.
 
 ---
 
@@ -119,17 +122,41 @@ Automated quality gates run through Playwright and `axe-core` (runtime errors, o
 
 ## Quick Start
 
-### Install on Antigravity or Codex
+### Option 1 — One-Prompt Universal Install (Any Harness)
 
-```powershell
-# 1. Clone the standalone plugin repository
-git clone https://github.com/Magnifico4625/designpro-plus.git
+Paste this prompt into **Claude Code, Codex, Antigravity, OpenCode, Cursor, Grok Build**, or any AI coding agent with shell access:
 
-# 2. Install into Antigravity (~/.gemini/config/plugins/designpro-plus)
-#    or register inside your local Codex plugins directory
+```text
+Install the DesignPro+ plugin from https://github.com/Magnifico4625/designpro-plus for my current agent harness.
+Clone the repository cleanly and keep the entire `designpro-plus/` folder intact in one root directory (`<designpro-root>`) so relative paths to `references/`, `knowledge/`, and `scripts/` resolve properly (do NOT copy `skills/` alone without sibling folders). Register or link its `skills/` directory and adapter/instructions cleanly for this environment, then verify by running `python -X utf8 <designpro-root>/scripts/validate_plugin_knowledge.py`.
 ```
 
-Requirements for core workflows and CLI utilities: **Node.js 18+** (with `playwright` available for `--render` checks) and **Python 3.10+**.
+### Option 2 — Harness Compatibility & Manual Install
+
+| Harness | Packaging & Entry | Media & Linter Support |
+|---|---|---|
+| **Claude Code** | Native `.claude-plugin/plugin.json` + `skills/` | `fetch_media.mjs` stock media + `design_lint.mjs --render` |
+| **Codex** | Native `.codex-plugin/plugin.json` + `skills/` | Native imagegen / `fetch_media.mjs` + `design_lint.mjs --render` |
+| **Antigravity** | Native `plugin.json` + `rules/AGENTS.md` + `skills/` | `image-generator` subagent / `fetch_media.mjs` + `design_lint.mjs --render` |
+| **OpenCode, Cursor, Windsurf, Grok Build, Any Agent** | Standard `skills/*/SKILL.md` + `references/` + `scripts/` | Shell CLI (`fetch_media.mjs` + `design_lint.mjs --render` + `search_*.py`) |
+
+```powershell
+# Manual clone (keep full folder intact so scripts/ & references/ stay linked)
+git clone https://github.com/Magnifico4625/designpro-plus.git
+cd designpro-plus
+python -X utf8 scripts/validate_plugin_knowledge.py
+```
+
+Requirements for CLI workflows: **Node.js 18+** (with `playwright` available for `--render` checks) and **Python 3.10+**.
+
+### Try It in 30 Seconds
+
+Once installed, trigger `$orchestrate-premium-web-design` (or simply mention DesignPro+) with natural briefs:
+
+- **New landing page:** *"Use DesignPro+ in Direct Build mode to design and build a responsive editorial website for an independent specialty coffee roastery in Portland, with local photography and Playwright QA."*
+- **Targeted redesign:** *"Audit and redesign `./site/index.html` using DesignPro+ without losing existing copy or forms — capture `--before` baseline, apply a bold daylight layout, and verify `--kept` + `0` Axe errors."*
+- **Cinematic scroll storytelling:** *"Use DesignPro+ `cinematic-scroll-director` to build a scroll-paced hardware product launch page with smooth fallbacks and `prefers-reduced-motion` support."*
+- **Interactive 3D or bespoke D3:** *"Route through DesignPro+ `direct-production-3d` / `direct-data-visualization` to build an interactive Three.js product configurator / D3 thematic map with accessible DOM controls."*
 
 ### Daily CLI Toolkit
 
