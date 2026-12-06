@@ -157,6 +157,8 @@ python -X utf8 -m unittest discover -s tests -v
 
 Requirements for CLI workflows: **Node.js 18+** (with `playwright` available for `--render` checks) and **Python 3.10+**.
 
+> **Chromium sandbox contract:** `scripts/design_lint.mjs --render` passes `chromiumSandbox: true` to Playwright by default so Chromium's sandbox stays enabled and never silently falls back to `--no-sandbox` on launch errors. In restricted Linux containers where Chromium's kernel sandbox is unavailable, opt in explicitly with `DESIGNPRO_CHROMIUM_NO_SANDBOX=1` (`chromiumSandbox: false` + `--disable-setuid-sandbox` on Linux only; ignored on Windows and macOS).
+
 ### Try It in 30 Seconds
 
 Once installed, trigger `$orchestrate-premium-web-design` (or simply mention DesignPro+) with natural briefs:

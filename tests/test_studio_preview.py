@@ -18,6 +18,7 @@ FIXTURES = PACK / "tests" / "fixtures" / "studio-preview"
 sys.path.insert(0, str(PACK / "scripts"))
 
 from studio_preview import (  # noqa: E402
+    LocalThreadingHTTPServer,
     PreviewError,
     PreviewServer,
     build_preview,
@@ -208,6 +209,7 @@ class StudioPreviewServerTests(unittest.TestCase):
 
     def test_stop_is_idempotent_and_releases_port(self) -> None:
         port = self.server.port
+        self.assertFalse(is_loopback_port_released(port))
         self.server.stop()
         self.server.stop()
         self.assertTrue(is_loopback_port_released(port))
@@ -303,6 +305,7 @@ class StudioPreviewLifecycleTests(unittest.TestCase):
         self.assertTrue(is_loopback_port_released(port))
 
     def test_port_release_probe_sets_reuseaddr_only_on_posix(self) -> None:
+        self.assertEqual(LocalThreadingHTTPServer.allow_reuse_address, os.name != "nt")
         with mock.patch("studio_preview.os.name", "posix"):
             posix_sock = mock.MagicMock()
             with mock.patch("studio_preview.socket.socket", return_value=posix_sock):

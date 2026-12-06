@@ -375,6 +375,8 @@ class DesignLintTests(unittest.TestCase):
 
     def test_no_sandbox_requires_explicit_linux_opt_in(self) -> None:
         lint_src = LINT_SCRIPT.read_text(encoding="utf-8")
+        self.assertIn("chromiumSandbox: true", lint_src)
+        self.assertIn("chromiumSandbox: false", lint_src)
         self.assertIn('DESIGNPRO_CHROMIUM_NO_SANDBOX === "1"', lint_src)
         self.assertIn('process.platform === "linux"', lint_src)
 
@@ -418,12 +420,14 @@ class DesignLintTests(unittest.TestCase):
             attempts = json.loads(log_path.read_text(encoding="utf-8"))
             self.assertGreaterEqual(len(attempts), 1)
             for opt in attempts:
+                self.assertIs(opt.get("chromiumSandbox"), True, opt)
                 self.assertNotIn("--no-sandbox", opt.get("args", []))
+                self.assertNotIn("--disable-setuid-sandbox", opt.get("args", []))
 
             log_path.unlink()
             opt_env = dict(base_env)
             opt_env["DESIGNPRO_CHROMIUM_NO_SANDBOX"] = "1"
-            subprocess.run(
+            opt_res = subprocess.run(
                 ["node", str(LINT_SCRIPT), str(site), "--render", "--json"],
                 cwd=str(PLUGIN.parent),
                 env=opt_env,
@@ -432,14 +436,18 @@ class DesignLintTests(unittest.TestCase):
                 encoding="utf-8",
                 check=False,
             )
+            self.assertNotEqual(opt_res.returncode, 0)
             opt_attempts = json.loads(log_path.read_text(encoding="utf-8"))
             self.assertGreaterEqual(len(opt_attempts), 1)
             if sys.platform.startswith("linux"):
                 for opt in opt_attempts:
-                    self.assertIn("--no-sandbox", opt.get("args", []))
+                    self.assertIs(opt.get("chromiumSandbox"), False, opt)
+                    self.assertIn("--disable-setuid-sandbox", opt.get("args", []))
             else:
                 for opt in opt_attempts:
+                    self.assertIs(opt.get("chromiumSandbox"), True, opt)
                     self.assertNotIn("--no-sandbox", opt.get("args", []))
+                    self.assertNotIn("--disable-setuid-sandbox", opt.get("args", []))
 
 
 if __name__ == "__main__":

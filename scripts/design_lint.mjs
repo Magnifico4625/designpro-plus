@@ -746,8 +746,12 @@ async function launchChromiumBrowser(chromium, exe) {
     process.platform === "linux" &&
     process.env.DESIGNPRO_CHROMIUM_NO_SANDBOX === "1";
   const baseOpts = explicitNoSandbox
-    ? { headless: true, args: ["--no-sandbox", "--disable-setuid-sandbox"] }
-    : { headless: true };
+    ? {
+        headless: true,
+        chromiumSandbox: false,
+        args: ["--disable-setuid-sandbox"],
+      }
+    : { headless: true, chromiumSandbox: true };
   const attempts = exe ? [{ ...baseOpts, executablePath: exe }, baseOpts] : [baseOpts];
   let lastErr;
   for (const opts of attempts) {

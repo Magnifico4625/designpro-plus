@@ -458,7 +458,9 @@ class PreviewRequestHandler(BaseHTTPRequestHandler):
 
 class LocalThreadingHTTPServer(ThreadingHTTPServer):
     daemon_threads = True
-    allow_reuse_address = False
+    # Allow POSIX rebind over TIME_WAIT sockets after shutdown while keeping
+    # Windows strict (where SO_REUSEADDR permits hijacking active listeners).
+    allow_reuse_address = os.name != "nt"
 
 
 def is_loopback_port_released(port: int) -> bool:
