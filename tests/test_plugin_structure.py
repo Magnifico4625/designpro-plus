@@ -142,8 +142,12 @@ class PluginStructureTests(unittest.TestCase):
         codex_manifest = json.loads(
             (PLUGIN / ".codex-plugin" / "plugin.json").read_text(encoding="utf-8")
         )
-        self.assertEqual(host_manifest.get("version"), "1.3.1")
-        self.assertEqual(codex_manifest.get("version"), "1.3.1")
+        claude_manifest = json.loads(
+            (PLUGIN / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(host_manifest.get("version"), "1.3.2")
+        self.assertEqual(codex_manifest.get("version"), "1.3.2")
+        self.assertEqual(claude_manifest.get("version"), "1.3.2")
         craft_guide_path = PLUGIN / "references" / "direct-build-craft.md"
         self.assertTrue(craft_guide_path.is_file())
         craft_guide = craft_guide_path.read_text(encoding="utf-8")

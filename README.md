@@ -7,7 +7,7 @@
 <p><strong>Universal visual-first web design plugin for Claude Code, Codex, Antigravity, OpenCode, Cursor, Grok Build &amp; any AI coding agent — anti-template Direct Build craft, legal local media acquisition, and deterministic Playwright + axe-core verification.</strong></p>
 
 <p>
-  <img src="https://img.shields.io/badge/version-1.3.1-F28C28?style=flat-square" alt="Version 1.3.1">
+  <img src="https://img.shields.io/badge/version-1.3.2-F28C28?style=flat-square" alt="Version 1.3.2">
   <img src="https://img.shields.io/badge/Works_With-Any_Agent_Harness-111827?style=flat-square" alt="Works with any agent harness">
   <img src="https://img.shields.io/badge/license-MIT-1F2937?style=flat-square" alt="MIT License">
   <img src="https://img.shields.io/badge/Blind_Arena_R1-10--0--2_(100%25_Decisive)-16A34A?style=flat-square" alt="Round 1 Blind Arena 10-0-2">
@@ -131,7 +131,9 @@ Install the DesignPro+ plugin from https://github.com/Magnifico4625/designpro-pl
 Clone the repository cleanly and keep the entire `designpro-plus/` folder intact in one root directory (`<designpro-root>`) so relative paths to `references/`, `knowledge/`, and `scripts/` resolve properly (do NOT copy `skills/` alone without sibling folders). Register or link its `skills/` directory and adapter/instructions cleanly for this environment, then verify by running `python -X utf8 <designpro-root>/scripts/validate_plugin_knowledge.py`.
 ```
 
-### Option 2 — Harness Compatibility & Manual Install
+### Option 2 — Clone &amp; Validate
+
+The steps below clone and validate the repository files locally — they **do not register or install the plugin in an agent host**. Use Option 1 or your host's native installer (`claude plugin`, `codex plugin`, `agy plugin`) for runtime registration.
 
 | Harness | Packaging & Entry | Media & Linter Support |
 |---|---|---|
@@ -141,7 +143,7 @@ Clone the repository cleanly and keep the entire `designpro-plus/` folder intact
 | **OpenCode, Cursor, Windsurf, Grok Build, Any Agent** | Standard `skills/*/SKILL.md` + `references/` + `scripts/` | Shell CLI (`fetch_media.mjs` + `design_lint.mjs --render` + `search_*.py`) |
 
 ```powershell
-# Manual clone (keep full folder intact so scripts/ & references/ stay linked)
+# Clone & validate package integrity locally (does not register plugin in a host)
 git clone https://github.com/Magnifico4625/designpro-plus.git
 cd designpro-plus
 python -X utf8 scripts/validate_plugin_knowledge.py
@@ -185,13 +187,13 @@ python -X utf8 scripts/search_knowledge.py "editorial hospitality" --limit 3
 | **Operating Modes** | **Direct Build** (fast 2–3 file entry, default), **Governed Production** (risk-triggered contracts & receipts), **Studio** (explicit parallel blind exploration) |
 | **Craft & Media Guides** | [references/direct-build-craft.md](references/direct-build-craft.md) (`Floor / Reflex / Finish`, 6 hero geometries, SVG restraint) & [references/media-sourcing.md](references/media-sourcing.md) |
 | **Procedural & Interactive** | [references/shader-effects.md](references/shader-effects.md) (`199` curated entries), Three.js/WebGL & D3 directors, optional [references/figma-collaboration.md](references/figma-collaboration.md) |
-| **Self-Tests & Validators** | `validate_plugin_knowledge.py` (`16` admitted capability notes, `18` JSON schemas) and full Python unit suite (`154/154` passing) |
+| **Self-Tests & Validators** | `validate_plugin_knowledge.py` (`16` admitted capability notes, `18` JSON schemas) and full Python unit suite (`156/156` passing) |
 
 ---
 
 ## Release Notes & License
 
-- [RELEASE-1.3.md](RELEASE-1.3.md) — `v1.3.0` / `v1.3.1` legal stock media pipeline, hero geometry diversity, synchronous hero LCP decode, SVG restraint
+- [RELEASE-1.3.md](RELEASE-1.3.md) — `v1.3.0` / `v1.3.1` / `v1.3.2` legal stock media pipeline, hero geometry diversity, synchronous hero LCP decode, SVG restraint, cross-OS `.gitattributes`, synced host manifests & POSIX runtime fixes
 - [RELEASE-1.2.md](RELEASE-1.2.md) — `v1.2.0` / `v1.2.1` Direct Build Fast-Path, deterministic Playwright/`axe-core` linter, Hero Archetypes
 - [RELEASE-1.1.md](RELEASE-1.1.md) — `199`-entry shader catalog & bounded procedural integration
 - [RELEASE-1.0.md](RELEASE-1.0.md) — core 11-skill architecture, knowledge corpus, specialist directors

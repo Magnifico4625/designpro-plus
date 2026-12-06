@@ -2,10 +2,12 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import socket
 import sys
 import tempfile
 import unittest
+from unittest import mock
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -19,6 +21,7 @@ from studio_preview import (  # noqa: E402
     PreviewError,
     PreviewServer,
     build_preview,
+    is_loopback_port_released,
     run_server,
     validate_manifest,
 )
@@ -207,11 +210,7 @@ class StudioPreviewServerTests(unittest.TestCase):
         port = self.server.port
         self.server.stop()
         self.server.stop()
-        probe = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        try:
-            probe.bind(("127.0.0.1", port))
-        finally:
-            probe.close()
+        self.assertTrue(is_loopback_port_released(port))
 
 
 class StudioPreviewLifecycleTests(unittest.TestCase):
@@ -291,6 +290,38 @@ class StudioPreviewLifecycleTests(unittest.TestCase):
         self.assertEqual(receipt["state"], "stopped")
         self.assertEqual(receipt["events"][-1]["reason"], fixture["expected_reason"])
         self.assertTrue(receipt["events"][-1]["port_released"])
+
+    def test_port_release_probe_rejects_active_listener_and_passes_after_close(self) -> None:
+        listener = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        listener.bind(("127.0.0.1", 0))
+        listener.listen()
+        port = listener.getsockname()[1]
+        try:
+            self.assertFalse(is_loopback_port_released(port))
+        finally:
+            listener.close()
+        self.assertTrue(is_loopback_port_released(port))
+
+    def test_port_release_probe_sets_reuseaddr_only_on_posix(self) -> None:
+        with mock.patch("studio_preview.os.name", "posix"):
+            posix_sock = mock.MagicMock()
+            with mock.patch("studio_preview.socket.socket", return_value=posix_sock):
+                self.assertTrue(is_loopback_port_released(45123))
+            posix_sock.setsockopt.assert_called_once_with(
+                socket.SOL_SOCKET,
+                socket.SO_REUSEADDR,
+                1,
+            )
+            posix_sock.bind.assert_called_once_with(("127.0.0.1", 45123))
+            posix_sock.close.assert_called_once_with()
+
+        with mock.patch("studio_preview.os.name", "nt"):
+            nt_sock = mock.MagicMock()
+            with mock.patch("studio_preview.socket.socket", return_value=nt_sock):
+                self.assertTrue(is_loopback_port_released(45124))
+            nt_sock.setsockopt.assert_not_called()
+            nt_sock.bind.assert_called_once_with(("127.0.0.1", 45124))
+            nt_sock.close.assert_called_once_with()
 
 
 if __name__ == "__main__":

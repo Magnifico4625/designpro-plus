@@ -1,7 +1,7 @@
 {
   "name": "designpro-plus",
   "displayName": "DesignPro+",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "description": "Visual-first web design with Direct Build craft, diverse hero geometries, legal local stock media (fetch_media.mjs), deterministic static/rendered linting (design_lint.mjs), scoped knowledge, shaders, and optional Figma collaboration.",
   "logo": "assets/designpro-plus-icon.png",
   "author": {
