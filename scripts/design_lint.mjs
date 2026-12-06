@@ -742,14 +742,13 @@ function findChromiumExecutable() {
 }
 
 async function launchChromiumBrowser(chromium, exe) {
-  const attempts = [];
-  if (exe) attempts.push({ headless: true, executablePath: exe });
-  attempts.push({ headless: true });
-  if (process.platform === "linux") {
-    const linuxArgs = ["--no-sandbox", "--disable-setuid-sandbox"];
-    if (exe) attempts.push({ headless: true, executablePath: exe, args: linuxArgs });
-    attempts.push({ headless: true, args: linuxArgs });
-  }
+  const explicitNoSandbox =
+    process.platform === "linux" &&
+    process.env.DESIGNPRO_CHROMIUM_NO_SANDBOX === "1";
+  const baseOpts = explicitNoSandbox
+    ? { headless: true, args: ["--no-sandbox", "--disable-setuid-sandbox"] }
+    : { headless: true };
+  const attempts = exe ? [{ ...baseOpts, executablePath: exe }, baseOpts] : [baseOpts];
   let lastErr;
   for (const opts of attempts) {
     try {

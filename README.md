@@ -142,11 +142,17 @@ The steps below clone and validate the repository files locally — they **do no
 | **Antigravity** | Native `plugin.json` + `rules/AGENTS.md` + `skills/` | `image-generator` subagent / `fetch_media.mjs` + `design_lint.mjs --render` |
 | **OpenCode, Cursor, Windsurf, Grok Build, Any Agent** | Standard `skills/*/SKILL.md` + `references/` + `scripts/` | Shell CLI (`fetch_media.mjs` + `design_lint.mjs --render` + `search_*.py`) |
 
-```powershell
+```bash
 # Clone & validate package integrity locally (does not register plugin in a host)
 git clone https://github.com/Magnifico4625/designpro-plus.git
 cd designpro-plus
+python -m pip install pyyaml jsonschema
 python -X utf8 scripts/validate_plugin_knowledge.py
+
+# Optional: install Playwright, Chromium & axe-core for --render checks and full unit suite
+npm install --no-save playwright @axe-core/playwright
+npx playwright install chromium
+python -X utf8 -m unittest discover -s tests -v
 ```
 
 Requirements for CLI workflows: **Node.js 18+** (with `playwright` available for `--render` checks) and **Python 3.10+**.
@@ -187,7 +193,7 @@ python -X utf8 scripts/search_knowledge.py "editorial hospitality" --limit 3
 | **Operating Modes** | **Direct Build** (fast 2–3 file entry, default), **Governed Production** (risk-triggered contracts & receipts), **Studio** (explicit parallel blind exploration) |
 | **Craft & Media Guides** | [references/direct-build-craft.md](references/direct-build-craft.md) (`Floor / Reflex / Finish`, 6 hero geometries, SVG restraint) & [references/media-sourcing.md](references/media-sourcing.md) |
 | **Procedural & Interactive** | [references/shader-effects.md](references/shader-effects.md) (`199` curated entries), Three.js/WebGL & D3 directors, optional [references/figma-collaboration.md](references/figma-collaboration.md) |
-| **Self-Tests & Validators** | `validate_plugin_knowledge.py` (`16` admitted capability notes, `18` JSON schemas) and full Python unit suite (`156/156` passing) |
+| **Self-Tests & Validators** | `validate_plugin_knowledge.py` (`16` admitted capability notes, `18` JSON schemas) and full Python unit suite (`157/157` passing) |
 
 ---
 
